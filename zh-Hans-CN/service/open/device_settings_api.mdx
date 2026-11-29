@@ -28,6 +28,8 @@ import { TypeTable } from 'src/shadcn/components/type-table';
 
 ### 更新设置
 
+更新睡眠时段时，一起选择是否启用、开始时间和结束时间。两个时间必须不同，并按设备所在时区解释。保留当前时段时，将这三项留空。
+
 <ApiPlayground
 	baseUrl="https://dot.mindreset.tech"
 	endpoint="/api/authV2/open/device/:deviceId/settings"
@@ -43,17 +45,13 @@ import { TypeTable } from 'src/shadcn/components/type-table';
 		alias: { type: 'string', name: '设备名称', example: 'Office Dot' },
 		location: { type: 'string', name: '设备位置', example: 'Desk' },
 		timezone: { type: 'string', name: '时区', example: 'Asia/Shanghai' },
-		interval: {
-			type: 'object',
-			name: '切换间隔',
-			example: JSON.stringify({ powerMs: 900000, batteryMs: 10800000 }, null, 2),
-		},
-		sleep: {
-			type: 'object',
-			name: '睡眠设置',
-			example: JSON.stringify({ enabled: true, start: '23:00', end: '07:00' }, null, 2),
-		},
+		'interval.powerMs': { type: 'number', name: '接入电源时的切换间隔（毫秒）', step: 60000, min: 60000, max: 43200000, example: 900000 },
+		'interval.batteryMs': { type: 'number', name: '使用电池时的切换间隔（毫秒）', step: 60000, min: 60000, max: 43200000, example: 10800000 },
+		'sleep.enabled': { type: 'boolean', name: '睡眠时段', example: true },
+		'sleep.start': { type: 'datetime', formats: ['time'], name: '睡眠开始时间', example: '23:00' },
+		'sleep.end': { type: 'datetime', formats: ['time'], name: '睡眠结束时间', example: '07:00' },
 	}}
+	bodyFieldsTogether={[[ 'sleep.enabled', 'sleep.start', 'sleep.end' ]]}
 	auth={true}
 	defaultOpen={false}
 />

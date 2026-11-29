@@ -3,6 +3,7 @@
     "defaultOpen": true,
     "pages": [
         "../get_api",
+        "create_oauth_client",
         "../skill",
         "../get_device_id",
         "../list_devices_api",

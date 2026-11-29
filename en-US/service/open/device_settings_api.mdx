@@ -28,6 +28,8 @@ Use the Device Settings API to read or update settings for a device owned by the
 
 ### Update Settings
 
+To update the sleep window, choose whether to enable it and set both times. Choose different start and end times in the device's time zone. Leave all three fields unset to keep the current sleep window.
+
 <ApiPlayground
 	baseUrl="https://dot.mindreset.tech"
 	endpoint="/api/authV2/open/device/:deviceId/settings"
@@ -43,17 +45,13 @@ Use the Device Settings API to read or update settings for a device owned by the
 		alias: { type: 'string', name: 'Device name', example: 'Office Dot' },
 		location: { type: 'string', name: 'Device location', example: 'Desk' },
 		timezone: { type: 'string', name: 'Time zone', example: 'Asia/Shanghai' },
-		interval: {
-			type: 'object',
-			name: 'Switching interval',
-			example: JSON.stringify({ powerMs: 900000, batteryMs: 10800000 }, null, 2),
-		},
-		sleep: {
-			type: 'object',
-			name: 'Sleep settings',
-			example: JSON.stringify({ enabled: true, start: '23:00', end: '07:00' }, null, 2),
-		},
+		'interval.powerMs': { type: 'number', name: 'Switching interval on external power (ms)', step: 60000, min: 60000, max: 43200000, example: 900000 },
+		'interval.batteryMs': { type: 'number', name: 'Switching interval on battery power (ms)', step: 60000, min: 60000, max: 43200000, example: 10800000 },
+		'sleep.enabled': { type: 'boolean', name: 'Sleep window', example: true },
+		'sleep.start': { type: 'datetime', formats: ['time'], name: 'Sleep start time', example: '23:00' },
+		'sleep.end': { type: 'datetime', formats: ['time'], name: 'Sleep end time', example: '07:00' },
 	}}
+	bodyFieldsTogether={[[ 'sleep.enabled', 'sleep.start', 'sleep.end' ]]}
 	auth={true}
 	defaultOpen={false}
 />

@@ -28,6 +28,8 @@ import { TypeTable } from 'src/shadcn/components/type-table';
 
 ### 設定を更新
 
+スリープ時間帯を変更する場合は、オンまたはオフを選び、開始時刻と終了時刻を設定してください。時刻はデバイスのタイムゾーンで指定し、開始時刻と終了時刻には異なる値を使用します。現在の設定を維持する場合は、3 項目とも未設定のままにします。
+
 <ApiPlayground
 	baseUrl="https://dot.mindreset.tech"
 	endpoint="/api/authV2/open/device/:deviceId/settings"
@@ -43,17 +45,13 @@ import { TypeTable } from 'src/shadcn/components/type-table';
 		alias: { type: 'string', name: 'デバイス名', example: 'Office Dot' },
 		location: { type: 'string', name: 'デバイスの場所', example: 'Desk' },
 		timezone: { type: 'string', name: 'タイムゾーン', example: 'Asia/Shanghai' },
-		interval: {
-			type: 'object',
-			name: '切り替え間隔',
-			example: JSON.stringify({ powerMs: 900000, batteryMs: 10800000 }, null, 2),
-		},
-		sleep: {
-			type: 'object',
-			name: 'スリープ設定',
-			example: JSON.stringify({ enabled: true, start: '23:00', end: '07:00' }, null, 2),
-		},
+		'interval.powerMs': { type: 'number', name: '外部電源使用時の切り替え間隔（ミリ秒）', step: 60000, min: 60000, max: 43200000, example: 900000 },
+		'interval.batteryMs': { type: 'number', name: 'バッテリー使用時の切り替え間隔（ミリ秒）', step: 60000, min: 60000, max: 43200000, example: 10800000 },
+		'sleep.enabled': { type: 'boolean', name: 'スリープ時間帯', example: true },
+		'sleep.start': { type: 'datetime', formats: ['time'], name: 'スリープ開始時刻', example: '23:00' },
+		'sleep.end': { type: 'datetime', formats: ['time'], name: 'スリープ終了時刻', example: '07:00' },
 	}}
+	bodyFieldsTogether={[[ 'sleep.enabled', 'sleep.start', 'sleep.end' ]]}
 	auth={true}
 	defaultOpen={false}
 />
