@@ -1,0 +1,28 @@
+---
+title: Glint（微光）
+description: 小纸 Pico 的开源社区阅读固件，支持微信读书扫码登录、下载后离线阅读，以及导入 EPUB 和 TXT。
+---
+
+出门前把微信书架上的书下载到小纸，路上没网也能接着读。重新联网后，小纸会同步阅读进度和时长。
+
+Glint（微光）是一款适用于小纸 Pico（Read Pico）的开源社区阅读固件，支持微信读书和本地 EPUB、TXT。
+
+<Cards>
+  <Card href="https://xiixiixixi.github.io/glint-reader/" title="微光网页安装器">用电脑连接小纸 Pico，按网页提示安装固件。</Card>
+  <Card href="https://github.com/xiixiixixi/glint-reader/blob/v0.2.0/docs/INSTALL.md" title="第一次安装指南">查看安装、字库下载和常见问题。</Card>
+  <Card href="https://github.com/xiixiixixi/glint-reader/releases" title="版本和离线下载">查看更新记录与离线安装包。</Card>
+</Cards>
+
+## 可以怎么读
+
+- **读微信书架**：在小纸上打开「微信读书」，用手机上的微信读书 App 扫码登录。下载一本书后，点「打开阅读」，离线也能翻页。
+- **读自己的电子书**：把 EPUB 或 TXT 放进存储卡的 `books/` 文件夹，从「本地图书」打开。阅读位置保存在设备上。
+- **看阅读记录传到了哪一步**：首页分开显示微信读书账号的今日阅读时长，以及这台小纸的上传状态。请求发出但没收到明确回执的记录，会显示为「未确认」。
+
+## 安装
+
+1. 准备一台小纸 Pico、一根支持数据传输的 USB 线和一台电脑。如果旧固件里有只存在机身的书，先导出备份。
+2. 用桌面版 Chrome 或 Edge 打开[微光网页安装器](https://xiixiixixi.github.io/glint-reader/)，连上小纸，按网页提示安装。等网页提示完成再拔线。
+3. 重启后可在「传书配网」里连接 Wi-Fi。如需完整中文字库，插好存储卡，再到「设置 → 字体 → 下载完整字库」。下载完成后，离线也能用。
+
+<GithubInfo owner="xiixiixixi" repo="glint-reader" />
