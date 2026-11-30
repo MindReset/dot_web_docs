@@ -4,6 +4,7 @@
         "start",
         "demo_firmware",
         "firmware",
+        "submit",
         "faq"
     ],
     "defaultOpen": true

@@ -1,0 +1,76 @@
+---
+title: Glint
+new: true
+description: Read your WeRead library and local EPUB or TXT books on Read Pico, download books for offline reading, and sync WeRead progress and reading time when connected.
+---
+
+Thank you to [xiixiixixi](https://github.com/xiixiixixi) for providing a system for Read Pico.
+
+Glint is an open-source community reading system. Sign in to WeRead by scanning a QR code with your phone, download books for offline reading, or open your own EPUB and TXT files from a microSD card. When connected again, the device syncs WeRead positions and reading time and shows the upload status on the home screen.
+
+## Before you start
+
+Prepare a sufficiently charged Read Pico, a computer running desktop Chrome or Edge, and a USB-C data cable. Close other webpages, flashing tools, or terminals using the device's serial port.
+
+Prepare a microSD card for books and the complete font library. Read Pico supports cards up to 512 GB, formatted as FAT32. Before installing, export books stored only in the previous system's internal storage and save any data you want to keep.
+
+## Install through the website
+
+<Steps>
+<Step>
+
+### Open the website and connect the device
+
+Open the [Glint website](https://xiixiixixi.github.io/glint-reader/) in desktop Chrome or Edge and review the available version and installation notes.
+
+Connect Read Pico with a USB data cable and turn it on. Click the installation button, select the device in the browser's serial-port dialog, and follow the prompts to start writing. The page selects the installation files and write addresses.
+
+</Step>
+<Step>
+
+### Wait for installation to finish
+
+Keep USB connected, the page open, and the computer awake until the completion message appears. After restarting, the device shows Glint's black cat before opening the home screen.
+
+</Step>
+<Step>
+
+### Download fonts and start reading
+
+Insert the card and open 传书配网 (Transfer and Network) on the home screen to connect to Wi-Fi. Open 设置 → 字体 → 下载完整字库 (Settings → Fonts → Download Complete Font Library). The download is about 16 MB. Stay on the font page until downloading and verification finish. The installed fonts can be used offline.
+
+For offline setup, download the font archive on a computer, extract it, copy the entire `fonts` folder to the card root, and enable it on the device's font page. [Offline font package](https://github.com/xiixiixixi/glint-reader/releases/latest/download/Glint-fonts.zip)
+
+Put your EPUB and TXT files in `books/` on the card and open them from 本地图书 (Local Books). Browser uploads are also available through Transfer and Network.
+
+</Step>
+</Steps>
+
+## Main features
+
+### WeRead library and offline reading
+
+Open 微信读书 (WeRead) on the device and scan its QR code with the WeRead app on your phone. Tap a book to download it, then tap 打开阅读 (Open for Reading). Downloaded books can be read offline.
+
+### Local books and layout
+
+Read EPUB and TXT, save your reading position, and view EPUB illustrations. Settings → Fonts offers three weights, 清爽 (Light), 标准 (Standard), and 醒目 (Bold), and each book can have its own text size. Use the left and right keys to turn pages. Briefly press the power key to sleep, then press it again to return to the same page.
+
+### Progress and reading-time sync
+
+The home screen shows 云端今日阅读 (Today's Cloud Reading Time) for the account and 本机阅读同步 (Device Reading Sync) for this device. Device records show uploaded time, time waiting to upload, and uploads with an unconfirmed result. Pending records are sent when connected.
+
+Books downloaded from the WeRead library use their download index to sync records even when opened from Local Books. Imported books retain local progress. If the home screen shows 待开通统计 (Statistics Setup Required), complete WeRead's statistics authorization with the same account. [WeRead statistics authorization](https://weread.qq.com/r/weread-skills)
+
+## Other installation options
+
+Download `Glint-reader.zip` from the project's Releases for offline installation, or clone or fork the source and build and flash it with ESP-IDF v6.1. Follow the project guide for the package's write parameters and installation steps. [Installation guide](https://github.com/xiixiixixi/glint-reader/blob/main/docs/INSTALL.md)
+
+<GithubInfo owner="xiixiixixi" repo="glint-reader" />
+
+## Installation and usage help
+
+<Cards>
+  <Card href="/docs/read_0/faq/firmware_install" title="Installation and Usage FAQ">Find help with memory cards, serial connections, and unresponsive devices after installation.</Card>
+  <Card href="/docs/read_0/firmware" title="Restore the Official Demo System">Follow the build and flash instructions to restore the official demo system.</Card>
+</Cards>

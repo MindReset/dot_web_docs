@@ -35,7 +35,7 @@ A project keeps its device software ID when you rename it. Archiving hides the p
 
 ## Manage software IDs with the API
 
-[Get an organization API key or OAuth access token](/docs/service/open/organization/credentials). The credential identifies the organization. The API binds each new project to Read Pico.
+[Get an organization API key or OAuth access token](/docs/service/open/organization/credentials). The credential identifies the organization. The target you select determines which device the project supports.
 
 ### Find a project
 
@@ -49,7 +49,7 @@ The response is an array of projects with `firmwareId`, `name`, and `target`. Ar
 
 ### Create a device software ID
 
-Enter a software name of up to 80 characters and use a new `requestId` UUID for each creation. If a request times out, retry with the same UUID. A request that already succeeded returns the original project.
+Enter a software name and select its target device. Read Pico is currently the only supported target. A Quote/0 target returns HTTP `400` with `ORGANIZATION_SOFTWARE_UNSUPPORTED_DEVICE`.
 
 <ApiPlayground
   endpoint="/api/authV2/organization/software/projects/create"
@@ -57,7 +57,7 @@ Enter a software name of up to 80 characters and use a new `requestId` UUID for 
   auth="organization"
   bodyParams={{
     name: { type: "string", name: "Software name", required: true, default: "Desk Clock", example: "Desk Clock" },
-    requestId: { type: "string", name: "Request ID", required: true, generateUuid: true },
+    targets: { type: "object", name: "Target device", required: true, default: '[{"series":"read","model":"read_0","edition":1}]' },
   }}
 />
 
@@ -70,15 +70,17 @@ Enter a software name of up to 80 characters and use a new `requestId` UUID for 
       description: 'The software name. Use 1 to 80 characters on a single line.',
       required: true,
     },
-    requestId: {
-      type: 'string (UUID)',
-      description: 'A UUID for this creation request. Use Generate UUID and reuse the same value when retrying that request.',
+    targets: {
+      type: 'Array<{ series: string; model: string; edition: number }>',
+      description: 'The devices this software supports. Use [{"series":"read","model":"read_0","edition":1}] for Read Pico.',
       required: true,
     },
   }}
 />
 
-Copy the returned `firmwareId`, then [upload a version](/docs/service/open/organization_software/upload). Use the same ID for each new version.
+The response contains the server-assigned `firmwareId`, the project `name`, and its `target`. Use the same `firmwareId` to [upload subsequent versions](/docs/service/open/organization_software/upload).
+
+When updating an existing script, replace `requestId` in the request body with `targets`. Each successful submission creates a project. If the result is uncertain, check the project list before submitting again.
 
 ### Archive a device software ID
 

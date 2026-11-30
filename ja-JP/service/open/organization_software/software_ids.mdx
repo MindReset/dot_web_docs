@@ -35,7 +35,7 @@ import { TypeTable } from 'src/shadcn/components/type-table';
 
 ## API でソフトウェア ID を管理する
 
-[組織の認証情報](/docs/service/open/organization/credentials)から API キーまたは OAuth アクセストークンを取得します。組織は認証情報から判定されます。API で作成したプロジェクトの対象デバイスは Read Pico です。
+[組織の認証情報](/docs/service/open/organization/credentials)から API キーまたは OAuth アクセストークンを取得します。組織は認証情報から判定されます。プロジェクトは作成時に選択したデバイスに紐づきます。
 
 ### 作成済みのプロジェクトを確認する
 
@@ -49,7 +49,7 @@ import { TypeTable } from 'src/shadcn/components/type-table';
 
 ### デバイスソフトウェア ID を作成する
 
-ソフトウェア名は 80 文字以内で入力し、新規作成ごとに新しい UUID を `requestId` に指定します。タイムアウト時は同じ UUID で再試行します。作成済みの場合は元のプロジェクトが返ります。
+ソフトウェア名と対象デバイスを指定します。現在の対応機種は Read Pico のみです。Quote/0 を指定すると、HTTP `400` とエラーコード `ORGANIZATION_SOFTWARE_UNSUPPORTED_DEVICE` が返ります。
 
 <ApiPlayground
   endpoint="/api/authV2/organization/software/projects/create"
@@ -57,7 +57,7 @@ import { TypeTable } from 'src/shadcn/components/type-table';
   auth="organization"
   bodyParams={{
     name: { type: "string", name: "ソフトウェア名", required: true, default: "Desk Clock", example: "Desk Clock" },
-    requestId: { type: "string", name: "リクエスト ID", required: true, generateUuid: true },
+    targets: { type: "object", name: "対象デバイス", required: true, default: '[{"series":"read","model":"read_0","edition":1}]' },
   }}
 />
 
@@ -70,15 +70,17 @@ import { TypeTable } from 'src/shadcn/components/type-table';
       description: 'ソフトウェアの名前。1～80 文字で、改行を含めずに指定します。',
       required: true,
     },
-    requestId: {
-      type: 'string (UUID)',
-      description: '作成リクエストを識別する UUID。「UUID を生成」で取得し、同じリクエストを再試行するときは同じ値を指定します。',
+    targets: {
+      type: 'Array<{ series: string; model: string; edition: number }>',
+      description: 'ソフトウェアの対象デバイス。Read Pico の場合は [{"series":"read","model":"read_0","edition":1}] を指定します。',
       required: true,
     },
   }}
 />
 
-取得した `firmwareId` をコピーし、[バージョンをアップロード](/docs/service/open/organization_software/upload)します。以降のバージョンでも同じ ID を使います。
+応答にはサーバーが割り当てた `firmwareId`、ソフトウェア名 `name`、対象デバイス `target` が含まれます。以降の[バージョンのアップロード](/docs/service/open/organization_software/upload)には同じ `firmwareId` を使います。
+
+既存のスクリプトを更新する場合は、リクエストボディの `requestId` を `targets` に置き換えてください。送信に成功するたびに新しいプロジェクトが作成されます。結果が確認できない場合は、再送信する前にプロジェクト一覧を確認してください。
 
 ### デバイスソフトウェア ID をアーカイブする
 

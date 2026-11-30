@@ -1,0 +1,70 @@
+---
+title: Submit Your System
+description: Build a system for Read Pico, share it through a documentation PR, and use the Open Platform to host and publish releases.
+---
+
+Share the system you built for Read Pico with more users. A documentation PR lets you introduce its features, show its interface, and explain installation and usage in Getting Started and Software Co-Creation. You can also use the Dot. Open Platform to host software files, manage versions, and distribute downloads.
+
+<Steps>
+<Step>
+
+### Develop and check your system
+
+Start from the official Read Pico demo system to change the interface, add features, or reuse its board support and drivers. Before sharing, check installation and the main features on a device. Document SD card requirements, update methods, and known limitations.
+
+Follow the licenses of the official repository and any components you reuse or distribute.
+
+<Cards>
+  <Card href="/docs/read_0/firmware" title="DIY Your System">Get the official demo source and find the development environment, build, flashing, and driver guides.</Card>
+</Cards>
+
+</Step>
+<Step>
+
+### Publish your system files
+
+You can keep your existing release channel or use organization services on the Dot. Open Platform. Dot. hosts your software files and manages versions and release channels, so you do not need to set up object storage, a CDN, or a download service for software distribution.
+
+1. [Apply to create an organization](/docs/service/open/organization/membership). Once approved, manage projects under My Organizations → your organization → Software.
+2. [Create a device software ID](/docs/service/open/organization_software/software_ids) with Read Pico as the target device. Keep the same `firmwareId` for later versions.
+3. [Upload your compiled files](/docs/service/open/organization_software/upload) and release notes. Provide a merged flash image, a separate-image archive, or an OTA application file as needed. See the upload guide for file formats and size limits.
+4. [Publish a version](/docs/service/open/organization_software/publish). Alpha and beta versions can be published directly. Stable releases are published automatically after Dot. approves them.
+5. Add download links to your website or flashing tool. Integrate [version queries](/docs/service/open/organization_software/version_query), file downloads, verification, and installation into your system to provide OTA updates. See [Downloads and Updates](/docs/service/open/organization_software/download) for the workflow.
+
+For CI or release scripts, use [organization credentials](/docs/service/open/organization/credentials) to call the API.
+
+Organization services are optional. If you already have a working installation link, you can submit your system's documentation directly.
+
+</Step>
+<Step>
+
+### Write your system's introduction
+
+Use an existing page, such as CrossMux, as a reference. Explain what users can do with your system and what makes it distinctive. Include:
+
+- The system name, author or team, and website or project link.
+- Main features, suitable use cases, and interface images you have permission to share.
+- Clear installation steps, update methods, SD card requirements, and known limitations.
+- Help and feedback links. If the source is public, use `GithubInfo` for the repository entry.
+
+Create `read_0/start/your_system.mdx` in the corresponding language directory with `title` and `description` frontmatter. Add `your_system` to the `meta.json` in the same directory so the page appears in Getting Started.
+
+In that language's `service/co_create/software/read/meta.json`, add `[Your System](/docs/read_0/start/your_system)` so Software Co-Creation links to the same page.
+
+The documentation has Simplified Chinese, English, and Japanese editions. You may submit one language first and note the remaining translations in your PR. See the [contribution guide](https://github.com/MindReset/dot_web_docs/blob/main/CONTRIBUTING.md) for formatting and images.
+
+</Step>
+<Step>
+
+### Open a documentation PR
+
+Fork the documentation repository below, commit your page and navigation changes, and open a Pull Request against the original repository. Follow the PR template to describe your system, changed languages, sources, and checks you actually performed. Include an accessible installation or download link so reviewers can understand and try your system.
+
+Administrators will review the documentation and links, and discuss any changes in the PR. Once approved and merged, your system's introduction will be included in the documentation. Use another PR to update the same page when features, installation instructions, or links change.
+
+<GithubInfo owner="MindReset" repo="dot_web_docs" />
+
+</Step>
+</Steps>
+
+Thank you for your time and contributions. We look forward to growing Read Pico's software ecosystem with you, helping more people find a system that suits them.

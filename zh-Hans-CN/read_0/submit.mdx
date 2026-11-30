@@ -1,0 +1,70 @@
+---
+title: 提交你的系统
+description: 为小纸 Pico 开发系统，通过文档 PR 分享给社区，并使用开放平台托管和发布版本。
+---
+
+把你为小纸 Pico 开发的系统分享给更多用户。通过文档 PR，你可以在「开始使用」和「软件共创」中介绍系统的特色、展示界面，并提供安装与使用方法。需要云端发布时，也可以使用 Dot. 开放平台托管软件文件、管理版本并分发下载。
+
+<Steps>
+<Step>
+
+### 开发并验证你的系统
+
+你可以基于小纸 Pico 官方演示系统修改界面、增加功能，或复用其中的板级支持和驱动。在分享之前，先在设备上确认安装与主要功能可用，并记录存储卡要求、更新方式和已知限制。
+
+复用和分发代码时，请遵循官方仓库及所用组件的许可证。
+
+<Cards>
+  <Card href="/docs/read_0/firmware" title="DIY 你的系统">获取官方演示系统源码，了解开发环境、编译、刷写与驱动入口。</Card>
+</Cards>
+
+</Step>
+<Step>
+
+### 发布系统文件
+
+你可以沿用自己的发布渠道，也可以选择 Dot. 开放平台的组织服务。由 Dot. 托管软件文件、管理版本和发布渠道，无需自建用于软件分发的对象存储、CDN 和下载服务。
+
+1. [申请创建组织](/docs/service/open/organization/membership)。审核通过后，在「我的组织 → 你的组织 → 软件」管理项目。
+2. [创建设备软件 ID](/docs/service/open/organization_software/software_ids)，目标设备选择小纸 Pico。后续版本沿用同一个 `firmwareId`。
+3. [上传编译好的系统文件](/docs/service/open/organization_software/upload)，按需提供完整烧录镜像、分离烧录包或 OTA 应用文件，并填写版本说明。文件格式和大小限制见上传指南。
+4. [发布版本](/docs/service/open/organization_software/publish)。内测和公测可直接发布，正式版提交 Dot. 审核，通过后自动发布。
+5. 将下载入口接到你的官网或刷写工具。在系统中接入[版本查询](/docs/service/open/organization_software/version_query)，完成文件下载、校验与安装，即可提供 OTA 更新。具体流程见[下载与更新](/docs/service/open/organization_software/download)。
+
+如果通过 CI 或发布脚本管理版本，可以使用[组织凭据](/docs/service/open/organization/credentials)调用 API。
+
+使用组织服务是可选的。已有可用的安装入口，也可以直接提交系统介绍。
+
+</Step>
+<Step>
+
+### 编写系统介绍
+
+在文档仓库中参考已有的系统页面，例如 CrossMux，介绍用户能用你的系统做什么，以及它有哪些独特之处。建议包含：
+
+- 系统名称、作者或团队，以及官网或项目入口。
+- 主要功能、适合的使用场景，以及有权公开展示的界面图片。
+- 清楚的安装步骤、更新方式、存储卡要求和已知限制。
+- 使用帮助和问题反馈入口；有公开源码时，用 `GithubInfo` 组件放置仓库入口。
+
+在对应语言目录的 `read_0/start/your_system.mdx` 中新增页面，填写 `title` 和 `description`。在同目录的 `meta.json` 中追加 `your_system`，让页面出现在「开始使用」列表中。
+
+再在该语言的 `service/co_create/software/read/meta.json` 中加入 `[你的系统](/docs/read_0/start/your_system)`，让「软件共创」指向同一篇文档。
+
+文档提供简体中文、英文和日文版本。可以先提交一种语言，并在 PR 中说明还需补充的翻译。格式与图片用法见[文档贡献指南](https://github.com/MindReset/dot_web_docs/blob/main/CONTRIBUTING.md)。
+
+</Step>
+<Step>
+
+### 提交文档 PR
+
+Fork 下方的文档仓库，提交页面和导航修改，再向原仓库发起 Pull Request。按照 PR 模板填写系统简介、修改的语言、资料来源，以及实际检查过的内容。提供可访问的安装或下载入口，方便审核者了解和体验你的系统。
+
+管理员会审核文档与入口，如需调整会在 PR 中沟通。审核通过并合并后，你的系统介绍会收录到文档中。后续功能、安装方式或链接发生变化时，也可以通过 PR 更新原页面。
+
+<GithubInfo owner="MindReset" repo="dot_web_docs" />
+
+</Step>
+</Steps>
+
+感谢你的投入与贡献。期待和你一起丰富小纸 Pico 的软件生态，让更多用户找到适合自己的系统。

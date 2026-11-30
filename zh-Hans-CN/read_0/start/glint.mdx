@@ -1,28 +1,76 @@
 ---
 title: Glint（微光）
-description: 小纸 Pico 的开源社区阅读固件，支持微信读书扫码登录、下载后离线阅读，以及导入 EPUB 和 TXT。
+new: true
+description: 在小纸 Pico 上阅读微信书架和本地 EPUB、TXT，下载后离线阅读，并在联网后同步微信读书进度与时长。
 ---
 
-出门前把微信书架上的书下载到小纸，路上没网也能接着读。重新联网后，小纸会同步阅读进度和时长。
+感谢 [xiixiixixi](https://github.com/xiixiixixi) 为小纸 Pico 提供系统。
 
-Glint（微光）是一款适用于小纸 Pico（Read Pico）的开源社区阅读固件，支持微信读书和本地 EPUB、TXT。
+Glint（微光）是一款开源社区阅读系统。你可以用手机扫码登录微信读书，将书籍下载到小纸 Pico 后离线阅读，也可以从存储卡打开自己的 EPUB、TXT。重新联网后，设备会同步微信读书的阅读位置和时长，并在首页显示上传状态。
 
-<Cards>
-  <Card href="https://xiixiixixi.github.io/glint-reader/" title="微光网页安装器">用电脑连接小纸 Pico，按网页提示安装固件。</Card>
-  <Card href="https://github.com/xiixiixixi/glint-reader/blob/v0.2.0/docs/INSTALL.md" title="第一次安装指南">查看安装、字库下载和常见问题。</Card>
-  <Card href="https://github.com/xiixiixixi/glint-reader/releases" title="版本和离线下载">查看更新记录与离线安装包。</Card>
-</Cards>
+## 开始之前
 
-## 可以怎么读
+准备电量充足的小纸 Pico、使用桌面版 Chrome 或 Edge 的电脑，以及支持数据传输的 USB-C 数据线。关闭其他占用设备串口的网页、刷写工具或终端。
 
-- **读微信书架**：在小纸上打开「微信读书」，用手机上的微信读书 App 扫码登录。下载一本书后，点「打开阅读」，离线也能翻页。
-- **读自己的电子书**：把 EPUB 或 TXT 放进存储卡的 `books/` 文件夹，从「本地图书」打开。阅读位置保存在设备上。
-- **看阅读记录传到了哪一步**：首页分开显示微信读书账号的今日阅读时长，以及这台小纸的上传状态。请求发出但没收到明确回执的记录，会显示为「未确认」。
+请准备 microSD 存储卡，用于保存书籍和完整字库。小纸 Pico 最大支持 512 GB，格式为 FAT32。安装前请导出仅保存在旧系统机身内置空间中的书籍，并保存需要保留的数据。
 
-## 安装
+## 通过官网安装
 
-1. 准备一台小纸 Pico、一根支持数据传输的 USB 线和一台电脑。如果旧固件里有只存在机身的书，先导出备份。
-2. 用桌面版 Chrome 或 Edge 打开[微光网页安装器](https://xiixiixixi.github.io/glint-reader/)，连上小纸，按网页提示安装。等网页提示完成再拔线。
-3. 重启后可在「传书配网」里连接 Wi-Fi。如需完整中文字库，插好存储卡，再到「设置 → 字体 → 下载完整字库」。下载完成后，离线也能用。
+<Steps>
+<Step>
+
+### 打开官网并连接设备
+
+在电脑的 Chrome 或 Edge 中打开 [Glint（微光）官网](https://xiixiixixi.github.io/glint-reader/)，查看页面提供的版本和安装提示。
+
+用 USB 数据线连接小纸 Pico 并开机。点击安装按钮，在浏览器弹出的串口列表中选择设备，再按页面提示开始写入。安装文件和写入位置由网页选择。
+
+</Step>
+<Step>
+
+### 等待安装完成
+
+保持 USB 连接、网页打开和电脑唤醒，等待页面显示安装完成。重启后，设备会先显示 Glint 的黑猫画面，再进入首页。
+
+</Step>
+<Step>
+
+### 下载字库并开始阅读
+
+插好存储卡，从首页进入「传书配网」连接 Wi-Fi，再打开「设置 → 字体 → 下载完整字库」。下载约 16 MB，留在字体页面，等待下载与校验完成。字库安装后可离线使用。
+
+网络不便时，可在电脑上下载离线字体包，解压后将整个 `fonts` 文件夹复制到存储卡根目录，再到设备字体页启用。[离线字体包](https://github.com/xiixiixixi/glint-reader/releases/latest/download/Glint-fonts.zip)
+
+将自己的 EPUB、TXT 放入存储卡的 `books/` 文件夹，从「本地图书」打开。也可在「传书配网」中按提示通过浏览器上传。
+
+</Step>
+</Steps>
+
+## 主要功能
+
+### 微信书架与离线阅读
+
+在设备上打开「微信读书」，用手机上的微信读书 App 扫描二维码登录。轻点书名下载，完成后点击「打开阅读」，之后可离线继续阅读。
+
+### 本地图书与阅读排版
+
+支持 EPUB 和 TXT、保存阅读位置，以及浏览 EPUB 插图。在「设置 → 字体」中可以选择「清爽」「标准」「醒目」三种字重，每本书可单独调整字号。左右按键用于翻页，短按电源键休眠，再次短按回到原页。
+
+### 阅读进度与时长同步
+
+首页分别显示账号的「云端今日阅读」和这台设备的「本机阅读同步」。本机记录包括已上传、待上传和结果未确认的状态，联网后会补传待上传记录。
+
+从微信书架下载的图书，即使从「本地图书」打开，也会按下载索引同步记录。自行导入的电子书保存本地进度。若首页提示「待开通统计」，可使用同一账号完成微信读书统计授权。[微信读书统计授权](https://weread.qq.com/r/weread-skills)
+
+## 其他安装方式
+
+可从项目 Releases 下载 `Glint-reader.zip` 离线安装，也可克隆或 Fork 源码，使用 ESP-IDF v6.1 自行编译和刷写。安装包内的写入参数及操作步骤见项目安装指南。[安装指南](https://github.com/xiixiixixi/glint-reader/blob/main/docs/INSTALL.md)
 
 <GithubInfo owner="xiixiixixi" repo="glint-reader" />
+
+## 安装与使用帮助
+
+<Cards>
+  <Card href="/docs/read_0/faq/firmware_install" title="安装与使用常见问题">查看存储卡、串口连接和安装后卡顿等问题的处理方法。</Card>
+  <Card href="/docs/read_0/firmware" title="恢复官方演示系统">按编译与刷写步骤恢复官方演示系统。</Card>
+</Cards>

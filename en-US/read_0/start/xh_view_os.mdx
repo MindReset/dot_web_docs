@@ -1,22 +1,71 @@
 ---
 title: XH View OS For Pico
 description: Read TXT and EPUB, manage your library, and transfer files on Read Pico, or try paired reading across two devices.
-new: true
 ---
 
 Thank you to XH Lab for providing a system for Read Pico.
 
-XH View OS For Pico is third-party system firmware available as a preview. You can read TXT and EPUB, search the library, customize the reading layout, and transfer books over Wi-Fi, a device hotspot, or USB card mode. The system also includes TF card apps, Home Link controls, and hardware diagnostics.
+XH View OS For Pico is a third-party reading system. Read TXT and EPUB, search your library, and customize the reading layout. You can also pair two Read Pico devices to read the same book across two pages.
 
-## Build and flash
+## Before you start
 
-Prepare ESP-IDF v6.1 and a USB data cable. The project provides firmware source on GitHub for you to build and flash over USB. Back up any books, notes, and settings you want to keep before flashing.
+Prepare a sufficiently charged Read Pico, a computer running desktop Chrome or Edge, and a USB-C data cable. Prepare a microSD card up to 512 GB, formatted as FAT32.
 
-Follow the project's [build and flash instructions](https://github.com/XHFO/XH-View-OS-For-Pico#build--flash). For paired reading, use the source and build profile in the [Duo guide](https://github.com/XHFO/XH-View-OS-For-Pico/blob/main/docs/DUAL-READER.md) and install the same version on both devices.
+First installation rebuilds the internal Flash partitions and clears internal settings. It does not format the external card. Save any data you want to keep before installing.
 
-## Paired reading
+## Install through the website
 
-With the Duo preview, insert a writable card into each Read Pico and connect both to the same Wi-Fi network. Pair the devices in the reading and input settings. The devices use Wi-Fi to sync books and a shared font, and Bluetooth to coordinate opening books, page spreads, and page turns. See the Duo guide for setup steps and limitations.
+<Steps>
+<Step>
+
+### Open the website and choose a version
+
+Open the [XH View OS For Pico website](https://xhfo.net/projects/read-pico/manage/#firmware) on your computer. In the installation area, choose the stable or test channel and review the version notes. The Duo preview is in the test channel; both devices must use the same version.
+
+Choose 首次安装 (First Installation) when switching from another system. If XH View OS is already installed, choose 更新已有系统 (Update Existing System) to keep the current partitions and internal settings.
+
+</Step>
+<Step>
+
+### Connect and install
+
+Connect Read Pico with a USB data cable. If USB disk mode is active, safely eject the card on your computer, then exit that mode on the device while keeping the cable connected.
+
+Confirm the device information on the page. Click 连接设备并检查 (Connect and Check), select the device's serial port in the browser dialog, and follow the prompts to start writing after the check finishes.
+
+Keep USB connected, the page open, and the computer awake until writing and verification finish. Restart the device as instructed.
+
+</Step>
+<Step>
+
+### Add books and start reading
+
+Create `books/` and `fonts/` at the card root for TXT and EPUB books and TTF fonts. Insert the card and open a book from the bookshelf.
+
+You can also open the device's transfer page and upload books and fonts through a browser over your local network or the device hotspot.
+
+</Step>
+</Steps>
+
+## Main features
+
+### Bookshelf and local reading
+
+Read TXT and EPUB, search, sort, and manage books, change text size and fonts, and save progress for each book.
+
+### Paired reading
+
+Insert a writable card into each device. In 设置 → 阅读与输入 → 双机阅读 (Settings → Reading and Input → Paired Reading), select a primary and a secondary device and follow the pairing prompts. Use the same Wi-Fi network or a direct hotspot created by the primary.
+
+The devices sync books and fonts over Wi-Fi and coordinate opening books, page spreads, and page turns over Bluetooth. See the [Duo guide](https://github.com/XHFO/XH-View-OS-For-Pico/blob/main/docs/DUAL-READER.md) for pairing steps and version requirements.
+
+### Transfers and apps
+
+Manage card contents over your local network, the device hotspot, or USB disk mode. The system also includes TF card apps, Home Link controls, and hardware diagnostics. App packages can be downloaded and updated separately through the website.
+
+## Other installation options
+
+Clone or fork the source and use ESP-IDF v6.1 to build and flash over USB. Follow the project's [build and flash instructions](https://github.com/XHFO/XH-View-OS-For-Pico#build--flash). For Duo builds, use the configuration in the Duo guide.
 
 <GithubInfo owner="XHFO" repo="XH-View-OS-For-Pico" />
 
