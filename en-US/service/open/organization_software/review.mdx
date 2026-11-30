@@ -28,17 +28,7 @@ The request’s `releaseNotes` replaces the entire set of notes. Send the existi
   auth="organization"
   bodyParams={{
     firmwareId: { type: "string", name: "Device software ID", required: true, example: "000000000000000000000101" },
-    version: { type: "string", name: "Version", required: true, example: "1.2.0" },
-    status: {
-      example: "RELEASED",
-      type: "select",
-      name: "Release channel",
-      required: true,
-      default: "RELEASED",
-      options: [
-        { value: "RELEASED", label: "Stable" },
-      ],
-    },
+    version: { type: "version", statusKey: "status", channel: "RELEASED", name: "Version", required: true, example: "1.2.0" },
     "revision.versionId": { type: "string", name: "Version ID", required: true, example: "000000000000000000000104" },
     "revision.reviewId": { type: "string", name: "Review ID", required: true, example: "00000000-0000-4000-8000-000000000105" },
     "revision.retainFiles": {

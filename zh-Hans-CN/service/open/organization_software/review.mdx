@@ -28,17 +28,7 @@ import { TypeTable } from 'src/shadcn/components/type-table';
   auth="organization"
   bodyParams={{
     firmwareId: { type: "string", name: "设备软件 ID", required: true, example: "000000000000000000000101" },
-    version: { type: "string", name: "版本号", required: true, example: "1.2.0" },
-    status: {
-      example: "RELEASED",
-      type: "select",
-      name: "发布渠道",
-      required: true,
-      default: "RELEASED",
-      options: [
-        { value: "RELEASED", label: "正式发布" },
-      ],
-    },
+    version: { type: "version", statusKey: "status", channel: "RELEASED", name: "版本号", required: true, example: "1.2.0" },
     "revision.versionId": { type: "string", name: "版本 ID", required: true, example: "000000000000000000000104" },
     "revision.reviewId": { type: "string", name: "审核 ID", required: true, example: "00000000-0000-4000-8000-000000000105" },
     "revision.retainFiles": {

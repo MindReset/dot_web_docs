@@ -17,13 +17,13 @@ import { TypeTable } from 'src/shadcn/components/type-table';
 
 ## 文件和版本号
 
-每个版本至少上传一种软件文件。单个文件最大为 32 MiB，发布说明可选。要让设备取得 OTA 下载信息，请上传 OTA 应用固件。
+每个版本至少上传一种软件文件。单个文件最大为 32 MiB，发布说明可选。要让设备取得 OTA 下载信息，请上传 OTA 应用文件。
 
 | 文件 | 格式 | 用途 |
 | --- | --- | --- |
 | 分离烧录包 | `.tgz`、`.tar.gz` | 将多个镜像分别烧录到指定地址。 |
 | 完整烧录镜像 | `.bin` | 首次烧录或恢复设备。 |
-| OTA 应用固件 | `.bin` | 更新已安装的软件。 |
+| OTA 应用文件 | `.bin` | 更新已安装的软件。 |
 
 版本号使用表中的 SemVer 格式，最多 31 个字符。内测的序号从 `alpha.1` 起，公测从 `beta.1` 起。每个设备软件 ID 的各渠道独立递增，上传前可[检查可用版本号](/docs/service/open/organization_software/organization_versions)。
 
@@ -69,19 +69,7 @@ import { TypeTable } from 'src/shadcn/components/type-table';
   auth="organization"
   bodyParams={{
     firmwareId: { type: "string", name: "设备软件 ID", required: true, example: "000000000000000000000101" },
-    version: { type: "string", name: "版本号", required: true, default: "1.2.0-beta.1", example: "1.2.0-beta.1" },
-    status: {
-      example: "TESTING",
-      type: "select",
-      name: "发布渠道",
-      required: true,
-      default: "TESTING",
-      options: [
-        { value: "ALPHA", label: "内测" },
-        { value: "TESTING", label: "公测" },
-        { value: "RELEASED", label: "正式发布" },
-      ],
-    },
+    version: { type: "version", statusKey: "status", name: "版本号", required: true, default: "1.2.0-beta.1", example: "1.2.0-beta.1" },
     "artifacts.ota": { type: "file", name: "OTA 应用文件", accept: ".bin" },
     "artifacts.archive": { type: "file", name: "分离烧录包", accept: ".tgz,.tar.gz" },
     "artifacts.merged": { type: "file", name: "完整烧录镜像", accept: ".bin" },

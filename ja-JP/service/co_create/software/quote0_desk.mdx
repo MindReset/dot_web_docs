@@ -5,7 +5,7 @@ description: "ローカル Python サービスと公式 API を使い、NFC タ�
 
 <GithubInfo owner="BruceLanLan" repo="quote0-desk" />
 
-quote0-desk は、Quote/0 を一方向の表示パネルから NFC で操作できるデスクデバイスへ拡張します。表示中のコンテンツカードにスマートフォンをタップすると、ローカルサービスが対応する操作を実行し、新しい結果をすぐに画面へ送信します。すべて公式の Text API と Image API を使用し、ファームウェアの書き換えや変更は行いません。
+quote0-desk は、Quote/0 を一方向の表示パネルから NFC で操作できるデスクデバイスへ拡張します。表示中のコンテンツカードにスマートフォンをタップすると、ローカルサービスが対応する操作を実行し、新しい結果をすぐに画面へ送信します。すべて公式の Text API と Image API を使用し、デバイスソフトウェアの書き換えや変更は行いません。
 
 <CustomCloudImage osSrc="dot/docs/dashboard_1786093380914.png" alt="Quote/0 のデバイス状態と用途別コンテンツカードを表示する quote0-desk ローカルコンソール" className="mx-auto w-full max-w-xl rounded-xl object-contain" />
 
@@ -16,7 +16,7 @@ quote0-desk は、Quote/0 を一方向の表示パネルから NFC で操作で�
 - **ローカル Web コンソール**：デバイス状態と現在の画面を確認し、カードごとのプレビューや送信、NFC アドレス、自動切り替えを設定
 - **バックグラウンド常駐**：macOS ではサービスと Cloudflare Tunnel を LaunchAgent として登録し、異常終了後の再起動とトンネルアドレスの更新を自動化
 - **Claude と Agent 向けツール**：独立した MCP Server からカード固有の操作を呼び出し、buddy-bridge や Hermes Agent とも任意で連携
-- **公式 API のみを使用**：Dot が公開するデバイス状態、Loop、Text API、Image API のみを利用し、ファームウェアにはアクセスしません
+- **公式 API のみを使用**：Dot が公開するデバイス状態、Loop、Text API、Image API のみを利用し、デバイスソフトウェアにはアクセスしません
 
 ### 事前準備
 

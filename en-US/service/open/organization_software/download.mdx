@@ -4,7 +4,7 @@ description: Download and verify OTA files, full flash images, and split flash p
 new: true
 ---
 
-Devices can query published versions, download and verify an OTA file, and install the update through their firmware. Your website can also offer files for first-time wired flashing or recovery.
+Devices can query published versions, download and verify an OTA file, and install the update through their device software. Your website can also offer files for first-time wired flashing or recovery.
 
 ## OTA update steps
 
@@ -30,7 +30,7 @@ Confirm that the device series, model, and hardware edition in the query respons
 <Step>
 ### Install the update
 
-Once verification passes, install the file through the firmware's OTA update process.
+Once verification passes, install the file through the device software's OTA update process.
 
 </Step>
 </Steps>
@@ -77,7 +77,7 @@ Offer a full flash image or split flash package from a published version for fir
 | --- | --- |
 | `downloads.merged` | Full flash image (`.bin`). |
 | `downloads.archive` | Split flash package (`.tgz` or `.tar.gz`). |
-| `downloads.ota` | OTA application firmware (`.bin`). |
+| `downloads.ota` | OTA application image (`.bin`). |
 
 `downloads` contains the files provided for the version. Verify the file against `size` and `sha256` in the matching `artifacts` entry, such as `artifacts.merged`.
 

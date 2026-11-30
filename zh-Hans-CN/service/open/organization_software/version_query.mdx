@@ -35,7 +35,7 @@ export const releaseNotesParam = {
     status: {
       example: "TESTING",
       type: "select",
-      name: "发布渠道",
+      name: "查询渠道",
       default: "TESTING",
       options: [
         { value: "ALPHA", label: "内测" },
@@ -43,8 +43,8 @@ export const releaseNotesParam = {
         { value: "RELEASED", label: "正式发布" },
       ],
     },
-    currentVersion: { type: "string", name: "已安装版本", default: "1.1.0", example: "1.1.0" },
-    version: { type: "string", name: "指定版本" },
+    currentVersion: { type: "version", name: "已安装版本", default: "1.1.0", example: "1.1.0" },
+    version: { type: "version", name: "指定版本" },
     releaseNotes: releaseNotesParam,
   }}
 />
@@ -94,7 +94,7 @@ export const releaseNotesParam = {
     status: {
       example: "TESTING",
       type: 'select',
-      name: "发布渠道",
+      name: "查询渠道",
       required: true,
       default: "TESTING",
       options: [
@@ -103,8 +103,8 @@ export const releaseNotesParam = {
         { value: "RELEASED", label: "正式发布" },
       ],
     },
-    currentVersion: { type: 'string', name: "已安装版本", default: '1.1.0', example: "1.1.0" },
-    version: { type: "string", name: "指定版本" },
+    currentVersion: { type: 'version', name: "已安装版本", default: '1.1.0', example: "1.1.0" },
+    version: { type: "version", name: "指定版本" },
     releaseNotes: releaseNotesParam,
   }}
 />
@@ -215,7 +215,7 @@ HTTP `200 OK`。示例请求 `releaseNotes: ["zh-Hans-CN"]` 并选中 `1.2.0-bet
 
 ```json
 {
-  "message": "Invalid firmware query."
+  "message": "Invalid device software query."
 }
 ```
 

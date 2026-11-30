@@ -1,9 +1,9 @@
 ---
 title: DIY Your System
-description: Develop CW32L010 firmware through Clock's SWD interface, with power and wiring guidance and an approach to an e-paper clock.
+description: Develop CW32L010 device software through Clock's SWD interface, with power and wiring guidance and an approach to an e-paper clock.
 ---
 
-Write your own firmware and flash it through the SWD interface on the circuit board to try custom clock displays, button interactions, and low-power applications. Clock has no visual design editor; custom displays require firmware development.
+Write your own device software and flash it through the SWD interface on the circuit board to try custom clock displays, button interactions, and low-power applications. Clock has no visual design editor; custom displays require device software development.
 
 ## Chip documentation
 
@@ -33,7 +33,7 @@ Disconnect power before wiring. Remove the CR2032 battery before using an extern
 Prepare a CW32L010-compatible SWD debugger, wires, and a compiler and debugger environment that supports the chip.
 
 - [CW-DAPLINK](https://www.whxy.com/kaifagongju.html) is the chip manufacturer's SWD debugging tool for use with Keil or IAR. Its interface voltage reference comes from the target board.
-- Download the CW32L010 standard peripheral library from the [official firmware library page](https://www.whxy.com/gujianku.html).
+- Download the CW32L010 standard peripheral library from the [official peripheral library page](https://www.whxy.com/gujianku.html).
 - Use the [CW32L010 reference manual](https://www.whxy.com/yonghushouce.html) to configure peripherals such as RTC, GPIO, and low-power modes.
 
 ## Build and flash
@@ -42,14 +42,14 @@ Before development, verify the display controller, resolution, pin assignments, 
 
 1. Start with a CW32L010 chip example project. Select the actual chip variant and configure the startup file, memory size, and flash programming algorithm.
 2. Select SWD debugging, connect the signals above, and confirm that the debugger can identify the chip.
-3. Adapt the buttons, clock, and display driver to Clock's hardware connections, then build the firmware.
+3. Adapt the buttons, clock, and display driver to Clock's hardware connections, then build the device software.
 4. Once you have a recovery method, flash the build and check timekeeping, buttons, and screen refresh against the behavior you implemented.
 
 <Callout type="warn" title="Keep a recovery option">
 
-Flashing replaces the existing firmware. If you want to restore the factory behavior later, obtain recovery firmware or a usable backup before flashing.
+Flashing replaces the existing device software. If you want to restore the factory behavior later, obtain recovery device software or a usable backup before flashing.
 
-Read protection may prevent firmware backups. Lowering the protection level may erase the entire chip; see the [chip datasheet](https://www.whxy.com/uploads/files/20250604/CW32L010_DataSheet_EN_V1.0.pdf) for the exact behavior.
+Read protection may prevent device software backups. Lowering the protection level may erase the entire chip; see the [chip datasheet](https://www.whxy.com/uploads/files/20250604/CW32L010_DataSheet_EN_V1.0.pdf) for the exact behavior.
 
 </Callout>
 
@@ -60,7 +60,7 @@ Read protection may prevent firmware backups. Lowering the protection level may 
 | Date and time | Use the fitted 32.768 kHz LSE as the RTC timebase and schedule wakeups to suit the display |
 | Button input | Debounce SET and BACK and distinguish short from long presses |
 | E-paper display | Follow the actual controller's initialization sequence and timing, handling fast and full refreshes separately |
-| Sunrise and sunset changes | Calculate or store switching times in firmware and update the display on schedule |
+| Sunrise and sunset changes | Calculate or store switching times in device software and update the display on schedule |
 | Low power | Enter a low-power mode after timekeeping, button handling, and display updates; wake as needed |
 | Memory use | Plan drawing buffers around the actual SRAM size; use line or block output if needed and store fixed fonts and images in Flash |
 

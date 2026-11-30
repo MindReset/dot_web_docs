@@ -69,19 +69,7 @@ This public beta request includes one OTA file and release notes in all three la
   auth="organization"
   bodyParams={{
     firmwareId: { type: "string", name: "Device software ID", required: true, example: "000000000000000000000101" },
-    version: { type: "string", name: "Version", required: true, default: "1.2.0-beta.1", example: "1.2.0-beta.1" },
-    status: {
-      example: "TESTING",
-      type: "select",
-      name: "Release channel",
-      required: true,
-      default: "TESTING",
-      options: [
-        { value: "ALPHA", label: "Alpha" },
-        { value: "TESTING", label: "Beta" },
-        { value: "RELEASED", label: "Stable" },
-      ],
-    },
+    version: { type: "version", statusKey: "status", name: "Version", required: true, default: "1.2.0-beta.1", example: "1.2.0-beta.1" },
     "artifacts.ota": { type: "file", name: "OTA application file", accept: ".bin" },
     "artifacts.archive": { type: "file", name: "Split flash package", accept: ".tgz,.tar.gz" },
     "artifacts.merged": { type: "file", name: "Full flash image", accept: ".bin" },

@@ -1,6 +1,6 @@
 ---
 title: MSA-2026-04-001
-description: Hardcoded bearer token in OTA firmware enabling arbitrary firmware record tampering
+description: Hardcoded bearer token in OTA device software enabling arbitrary device software record tampering
 ---
 
 **Release Date**: Apr 30, 2026  
@@ -13,7 +13,7 @@ description: Hardcoded bearer token in OTA firmware enabling arbitrary firmware 
 
 ## Overview
 
-On 2026-04-30T09:03:00Z, we received a security report identifying that the OTA firmware of the `rand` device series contained a hardcoded bearer token. This token was accepted by the backend API endpoint `/api/authV2/panel/device/firmware/post`. Using this extracted credential, an attacker could create or overwrite arbitrary firmware records in the database — a capability that could facilitate large-scale supply chain attacks or device botnet takeover.
+On 2026-04-30T09:03:00Z, we received a security report identifying that the OTA device software of the `rand` device series contained a hardcoded bearer token. This token was accepted by the backend API endpoint `/api/authV2/panel/device/firmware/post`. Using this extracted credential, an attacker could create or overwrite arbitrary device software records in the database — a capability that could facilitate large-scale supply chain attacks or device botnet takeover.
 
 These vulnerabilities have been fully remediated through credential rotation, endpoint privilege isolation, and removal of write access from device-class bearer tokens.
 
@@ -22,27 +22,27 @@ These vulnerabilities have been fully remediated through credential rotation, en
 | Item               | Details                                                                    |
 | :----------------- | :------------------------------------------------------------------------- |
 | Affected Product   | Dot Server-side API                                                        |
-| Affected Version   | Production firmware query/post endpoints prior to the fix                  |
+| Affected Version   | Production device software query/post endpoints prior to the fix                  |
 | Fixed Version      | Server-side fix                                                            |
 | Affected Component | `/api/authV2/panel/device/firmware/query`, `/api/authV2/panel/device/firmware/post` |
 | Attack Vector      | Network                                                                    |
-| Required Privilege | None (token extractable from publicly available `rand` firmware binary)    |
+| Required Privilege | None (token extractable from publicly available `rand` device software binary)    |
 
 ## Technical Description
 
-The `rand` device firmware included a hardcoded bearer token used for OTA version checking. This same token was validated against the shared system-level `BEARER_KEY`, which was accepted by all system-bearer-protected endpoints — including the administrative firmware write endpoint.
+The `rand` device software included a hardcoded bearer token used for OTA version checking. This same token was validated against the shared system-level `BEARER_KEY`, which was accepted by all system-bearer-protected endpoints — including the administrative device software write endpoint.
 
 ### Identified Vulnerability
 
-#### Unauthorized Firmware Record Write
+#### Unauthorized Device Software Record Write
 
-More critically, the `/api/authV2/panel/device/firmware/post` endpoint also accepted the same shared `BEARER_KEY`. An attacker could use the extracted token to create or overwrite firmware records for any series and edition, including injecting arbitrary `path`, `sha256`, `size`, `version`, and additional custom fields into the database. These tampered records would be served to real devices upon the next OTA query, potentially delivering malicious firmware.
+More critically, the `/api/authV2/panel/device/firmware/post` endpoint also accepted the same shared `BEARER_KEY`. An attacker could use the extracted token to create or overwrite device software records for any series and edition, including injecting arbitrary `path`, `sha256`, `size`, `version`, and additional custom fields into the database. These tampered records would be served to real devices upon the next OTA query, potentially delivering malicious device software.
 
 Proof-of-concept provided in the report demonstrated successful insertion of a fake edition-2 record under `rand/rand_0` with attacker-controlled field values, which was subsequently returned by the query endpoint.
 
 ## Potential Consequences
 
-- **Supply chain attack**: By poisoning firmware records, an attacker could cause devices to receive and install attacker-controlled firmware paths, enabling remote code execution at scale.
+- **Supply chain attack**: By poisoning device software records, an attacker could cause devices to receive and install attacker-controlled device software paths, enabling remote code execution at scale.
 - **Device botnet takeover**: A successful supply chain injection could allow weaponization of deployed devices for DDoS, cryptomining, or data exfiltration.
 
 ## Remediation
@@ -58,7 +58,7 @@ Proof-of-concept provided in the report demonstrated successful insertion of a f
 
 ## User Action
 
-- **No action required.** The vulnerability is fully remediated server-side. No client or firmware update is needed to address this issue.
+- **No action required.** The vulnerability is fully remediated server-side. No client or device software update is needed to address this issue.
 
 ## Acknowledgements
 

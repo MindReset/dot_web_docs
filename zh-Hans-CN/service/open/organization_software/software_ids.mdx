@@ -57,7 +57,7 @@ import { TypeTable } from 'src/shadcn/components/type-table';
   auth="organization"
   bodyParams={{
     name: { type: "string", name: "软件名称", required: true, default: "Desk Clock", example: "Desk Clock" },
-    targets: { type: "object", name: "目标设备", required: true, default: '[{"series":"read","model":"read_0","edition":1}]' },
+    targets: { type: "device", name: "目标设备", catalog: "organization", asArray: true, maxSelection: 2, required: true, default: { series: "read", model: "read_0", edition: 1 } },
   }}
 />
 

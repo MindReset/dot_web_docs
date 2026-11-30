@@ -21,14 +21,14 @@ ToucanEcho リポジトリで開発されている ECHO は、macOS 向けのデ
 - macOS と Xcode
 - `/usr/bin/env python3` から起動できる Python 3
 - Agent の応答に使う DeepSeek API Key。サービス URL とモデルは変更可能
-- ECHO Q/0 Display BLE Protocol v1 を実装した Quote/0 または ESP32-C3 のファームウェア
+- ECHO Q/0 Display BLE Protocol v1 を実装した Quote/0 または ESP32-C3 のデバイスソフトウェア
 
 Xcode で `echo.xcodeproj` を開き、`ECHO` Scheme を実行して、設定画面からモデルサービスを構成します。デバイス側は BLE Central / GATT Client として Mac に接続し、Manifest と 32 個のビットマップ Chunk を読み取り、検証と電子ペーパーの更新を完了してから転送結果を返します。
 
-<Callout type="warn" title="デバイス側ファームウェアが必要">
+<Callout type="warn" title="デバイスソフトウェアが必要">
   現在のリポジトリが提供するのは macOS アプリ、BLE
-  プロトコル、ファームウェア接続仕様です。Quote/0
-  の標準ファームウェアとそのまま接続できることは示されていません。デバイス側で必要な GATT
+  プロトコル、デバイスソフトウェア接続仕様です。Quote/0
+  の標準デバイスソフトウェアとそのまま接続できることは示されていません。デバイス側で必要な GATT
   Service、Long Read、Chunk
   検証、パネル更新処理を実装する必要があります。電子ペーパーは読み取り専用の伴走画面で、確認、拒否、承認は Mac
   で行います。

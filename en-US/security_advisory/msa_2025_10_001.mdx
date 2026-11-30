@@ -33,11 +33,11 @@ We have fixed the issue server-side and scheduled client-side hardening. No user
 ## Technical Description
 
 - Root Cause: The STS issuance endpoint lacked proper authentication/authorization and scope restriction, allowing any caller to obtain temporary credentials with write permissions to the storage bucket.
-- Impact Detail: With the issued credentials, attackers could upload arbitrary files to targeted paths (e.g., firmware directories), enabling supply chain compromise through malicious firmware delivery.
+- Impact Detail: With the issued credentials, attackers could upload arbitrary files to targeted paths (e.g., device software directories), enabling supply chain compromise through malicious device software delivery.
 
 ## Potential Consequences
 
-- Supply-chain compromise via malicious firmware:
+- Supply-chain compromise via malicious device software:
 - Device takeover and arbitrary code execution
 - Botnet formation (DDoS, cryptomining)
 - Sensitive data exfiltration
@@ -46,7 +46,7 @@ We have fixed the issue server-side and scheduled client-side hardening. No user
 ## Remediation
 
 - Disabled unauthenticated access to `/api/qcloud/sts`; enforced strict authentication and authorization checks.
-- Restricted STS policies to least-privilege, path-scoped, and time-bounded credentials with upload-only where appropriate; eliminated write access to protected firmware paths from client-issued credentials.
+- Restricted STS policies to least-privilege, path-scoped, and time-bounded credentials with upload-only where appropriate; eliminated write access to protected device software paths from client-issued credentials.
 
 ## Impact Assessment
 

@@ -18,7 +18,7 @@ Use `POST /api/authV2/organization/software/query` in a release script or server
     status: {
       example: "TESTING",
       type: "select",
-      name: "Release channel",
+      name: "Channel to query",
       default: "TESTING",
       options: [
         { value: "ALPHA", label: "Alpha" },
@@ -26,8 +26,8 @@ Use `POST /api/authV2/organization/software/query` in a release script or server
         { value: "RELEASED", label: "Stable" },
       ],
     },
-    currentVersion: { type: "string", name: "Installed version", default: "1.1.0", example: "1.1.0" },
-    version: { type: "string", name: "Specific version" },
+    currentVersion: { type: "version", name: "Installed version", default: "1.1.0", example: "1.1.0" },
+    version: { type: "version", name: "Specific version" },
   }}
 />
 

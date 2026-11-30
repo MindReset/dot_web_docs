@@ -5,7 +5,7 @@ description: "通过本地 Python 服务与官方 API，让 NFC 触碰触发内�
 
 <GithubInfo owner="BruceLanLan" repo="quote0-desk" />
 
-quote0-desk 将 Quote/0 从单向显示面板变成支持 NFC 交互的桌面装置。手机轻碰当前内容卡后，本地服务会执行对应动作，并把新结果立即推回屏幕。所有功能均通过官方 Text API 与 Image API 实现，不需要刷写或修改设备固件。
+quote0-desk 将 Quote/0 从单向显示面板变成支持 NFC 交互的桌面装置。手机轻碰当前内容卡后，本地服务会执行对应动作，并把新结果立即推回屏幕。所有功能均通过官方 Text API 与 Image API 实现，不需要刷写或修改设备软件。
 
 <CustomCloudImage osSrc="dot/docs/dashboard_1786093380914.png" alt="quote0-desk 本地控制台展示 Quote/0 设备状态与分组内容卡" className="mx-auto w-full max-w-xl rounded-xl object-contain" />
 
@@ -16,7 +16,7 @@ quote0-desk 将 Quote/0 从单向显示面板变成支持 NFC 交互的桌面装
 - **本地网页控制台**：查看设备在线状态与当前画面，预览或推送单张卡片，并配置 NFC 地址和自动轮换
 - **后台常驻**：可在 macOS 中将主服务与 Cloudflare 隧道注册为 LaunchAgent，异常退出后自动重启并更新隧道地址
 - **Claude 与 Agent 工具**：通过独立 MCP Server 直接调用具体卡片动作，并可选连接 buddy-bridge 与 Hermes Agent
-- **官方接口驱动**：只使用 Dot 公开的设备状态、循环任务、Text API 与 Image API，不访问或改写固件
+- **官方接口驱动**：只使用 Dot 公开的设备状态、循环任务、Text API 与 Image API，不访问或改写设备软件
 
 ### 使用前准备
 

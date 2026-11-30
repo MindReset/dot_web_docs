@@ -1,11 +1,11 @@
 ---
 title: "Quote/0 Bad Apple: E-Paper Video Playback Experiment"
-description: "Use custom firmware and local-network frame streaming to play video on a Quote/0 e-paper display."
+description: "Use custom device software and local-network frame streaming to play video on a Quote/0 e-paper display."
 ---
 
 <GithubInfo owner="typed-sigterm" repo="quote0-bad-apple" />
 
-Quote/0 Bad Apple is a hardware and software experiment for animated e-paper playback. A computer uses FFmpeg to read a video and send frames at a configured interval. A Quote/0 running the companion firmware discovers the computer on the local network, receives the frames, and refreshes the panel.
+Quote/0 Bad Apple is a hardware and software experiment for animated e-paper playback. A computer uses FFmpeg to read a video and send frames at a configured interval. A Quote/0 running the companion device software discovers the computer on the local network, receives the frames, and refreshes the panel.
 
 ### Features
 
@@ -23,10 +23,10 @@ Quote/0 Bad Apple is a hardware and software experiment for animated e-paper pla
 - FFmpeg v8 available in `PATH`
 - A 2.4 GHz Wi-Fi network shared by the computer and device
 
-Provide the Wi-Fi SSID and password at firmware build time, then flash the `firmware` package over USB-C. After the device joins the network and reports its DHCP address, run the player from `host` with a video path. The defaults use UDP port `18888` for discovery and TCP port `8899` for frame delivery.
+Provide the Wi-Fi SSID and password at device software build time, then flash the `firmware` package over USB-C. After the device joins the network and reports its DHCP address, run the player from `host` with a video path. The defaults use UDP port `18888` for discovery and TCP port `8899` for frame delivery.
 
-<Callout type="warn" title="Firmware and credential warning">
-  Flashing replaces the stock Quote/0 firmware, including its Dot API and cloud
+<Callout type="warn" title="Device software and credential warning">
+  Flashing replaces the stock Quote/0 device software, including its Dot API and cloud
   features. Create a complete backup and keep a tested recovery path before
   proceeding. The example `firmware/.cargo/config.toml` is tracked by Git; do
   not commit real Wi-Fi credentials. Supply them through shell environment

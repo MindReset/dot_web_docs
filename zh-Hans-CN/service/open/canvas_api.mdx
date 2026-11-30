@@ -4,6 +4,7 @@ title: 控制画板内容
 
 import Link from "fumadocs-core/link";
 import { ApiPlayground } from "src/shadcn/components/api-playground";
+import { canvasPlaygroundFields } from 'src/components/Docs/canvasPlaygroundFields';
 
 ## 快速指引
 
@@ -81,137 +82,13 @@ import { ApiPlayground } from "src/shadcn/components/api-playground";
       description:
         "用于在设备任务列表中区分多个画板 API 内容；不影响设备显示内容。",
     },
-    data: {
-      type: "object",
-      name: "用户数据 JSON",
-      example: JSON.stringify(
-        {
-          badge: "DOT OPENAPI",
-          title: "Canvas API",
-          message: "用 JSON 组合屏幕内容、状态和布局",
-          status: "LIVE",
-          footer: "WRITE / SEND / DONE",
-        },
-        null,
-        2,
-      ),
-    },
-    windowData: {
-      type: "object",
-      required: true,
-      name: "画面结构",
-      example: JSON.stringify(
-        {
-          default: [
-            {
-              type: "div",
-              props: {
-                tw: "flex flex-col w-full h-full min-w-0 min-h-0 bg-white text-black gap-[8px]",
-                children: [
-                  {
-                    type: "div",
-                    props: {
-                      tw: "flex flex-row items-center justify-between shrink-0 text-10-chillduansans",
-                      children: [
-                        {
-                          type: "span",
-                          props: {
-                            tw: "font-bold",
-                            children:
-                              '{{get inputData "badge" default="DOT OPENAPI"}}',
-                          },
-                        },
-                        {
-                          type: "span",
-                          props: {
-                            children:
-                              '{{get inputData "status" default="LIVE"}}',
-                          },
-                        },
-                      ],
-                    },
-                  },
-                  {
-                    type: "div",
-                    props: {
-                      tw: "flex flex-col flex-1 min-h-0 justify-center gap-[6px]",
-                      children: [
-                        {
-                          type: "div",
-                          props: {
-                            tw: "text-28-chillduansans font-bold leading-none min-w-0",
-                            style: {
-                              lineClamp: 2,
-                              overflow: "hidden",
-                              textOverflow: "ellipsis",
-                            },
-                            children:
-                              '{{get inputData "title" default="Canvas API"}}',
-                          },
-                        },
-                        {
-                          type: "div",
-                          props: {
-                            tw: "text-16-chillduansans leading-[1.16] min-w-0",
-                            style: {
-                              lineClamp: 3,
-                              overflow: "hidden",
-                              textOverflow: "ellipsis",
-                            },
-                            children: '{{get inputData "message" default=""}}',
-                          },
-                        },
-                      ],
-                    },
-                  },
-                  {
-                    type: "div",
-                    props: {
-                      tw: "flex flex-row items-center gap-[6px] shrink-0 text-10-chillduansans",
-                      children: [
-                        {
-                          type: "span",
-                          props: {
-                            tw: "w-[6px] h-[6px] rounded-full bg-black shrink-0",
-                            children: "",
-                          },
-                        },
-                        {
-                          type: "span",
-                          props: {
-                            tw: "min-w-0",
-                            style: {
-                              overflow: "hidden",
-                              textOverflow: "ellipsis",
-                              whiteSpace: "nowrap",
-                            },
-                            children:
-                              '{{get inputData "footer" default="WRITE / SEND / DONE"}}',
-                          },
-                        },
-                      ],
-                    },
-                  },
-                ],
-              },
-            },
-          ],
-        },
-        null,
-        2,
-      ),
-    },
-    layoutFull: {
-      type: "object",
-      name: "全屏布局样式",
-      example: JSON.stringify(
-        {
-          tw: "p-[12px]",
-        },
-        null,
-        2,
-      ),
-    },
+    ...canvasPlaygroundFields("zh-Hans-CN", {
+      badge: "DOT OPENAPI",
+      title: "Canvas API",
+      message: "用 JSON 组合屏幕内容、状态和布局",
+      status: "LIVE",
+      footer: "WRITE / SEND / DONE",
+    }),
     link: {
       type: "string",
       name: "碰一碰跳转链接",

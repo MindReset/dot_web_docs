@@ -1,6 +1,6 @@
 ---
 title: MSA-2025-08-001
-description: Quote/0 firmware upgrade endpoint authorization validation flaw
+description: Quote/0 device software upgrade endpoint authorization validation flaw
 ---
 
 **Release Date**: August 29, 2025  
@@ -22,13 +22,13 @@ We received a security report about the Quote/0 device update endpoint on 2025-0
 | Affected Product    | Quote/0 device update page                             |
 | Affected Versions   | None                                                   |
 | Fixed Version       | None                                                   |
-| Affected Component  | Firmware upgrade API endpoint (`/api/device/firmware`) |
+| Affected Component  | Device software upgrade API endpoint (`/api/device/firmware`) |
 | Attack Vector       | Network                                                |
 | Required Privileges | No authentication required                             |
 
 ## Technical Details
 
-The firmware upgrade endpoint lacked sufficient authorization checks when processing device serial number queries. By crafting specific requests, an attacker could obtain complete device information without authentication, including but not limited to:
+The device software upgrade endpoint lacked sufficient authorization checks when processing device serial number queries. By crafting specific requests, an attacker could obtain complete device information without authentication, including but not limited to:
 
 - Device configuration metadata
 - Certain user-associated information

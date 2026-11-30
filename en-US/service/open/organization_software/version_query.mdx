@@ -35,7 +35,7 @@ Send the resulting device ID as `id` in the request body along with the projectâ
     status: {
       example: "TESTING",
       type: "select",
-      name: "Release channel",
+      name: "Channel to query",
       default: "TESTING",
       options: [
         { value: "ALPHA", label: "Alpha" },
@@ -43,8 +43,8 @@ Send the resulting device ID as `id` in the request body along with the projectâ
         { value: "RELEASED", label: "Stable" },
       ],
     },
-    currentVersion: { type: "string", name: "Installed version", default: "1.1.0", example: "1.1.0" },
-    version: { type: "string", name: "Specific version" },
+    currentVersion: { type: "version", name: "Installed version", default: "1.1.0", example: "1.1.0" },
+    version: { type: "version", name: "Specific version" },
     releaseNotes: releaseNotesParam,
   }}
 />
@@ -94,7 +94,7 @@ You can also query by model. Send the device software ID along with the device s
     status: {
       example: "TESTING",
       type: 'select',
-      name: "Release channel",
+      name: "Channel to query",
       required: true,
       default: "TESTING",
       options: [
@@ -103,8 +103,8 @@ You can also query by model. Send the device software ID along with the device s
         { value: "RELEASED", label: "Stable release" },
       ],
     },
-    currentVersion: { type: 'string', name: "Installed version", default: '1.1.0', example: "1.1.0" },
-    version: { type: "string", name: "Specific version" },
+    currentVersion: { type: 'version', name: "Installed version", default: '1.1.0', example: "1.1.0" },
+    version: { type: "version", name: "Specific version" },
     releaseNotes: releaseNotesParam,
   }}
 />
@@ -215,7 +215,7 @@ For an invalid request body, the HTTP `400` response includes this message.
 
 ```json
 {
-  "message": "Invalid firmware query."
+  "message": "Invalid device software query."
 }
 ```
 

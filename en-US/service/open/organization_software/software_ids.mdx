@@ -57,7 +57,7 @@ Enter a software name and select its target device. Read Pico is currently the o
   auth="organization"
   bodyParams={{
     name: { type: "string", name: "Software name", required: true, default: "Desk Clock", example: "Desk Clock" },
-    targets: { type: "object", name: "Target device", required: true, default: '[{"series":"read","model":"read_0","edition":1}]' },
+    targets: { type: "device", name: "Target device", catalog: "organization", asArray: true, maxSelection: 2, required: true, default: { series: "read", model: "read_0", edition: 1 } },
   }}
 />
 

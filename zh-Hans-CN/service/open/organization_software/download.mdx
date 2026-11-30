@@ -4,7 +4,7 @@ description: 下载并校验 OTA 文件、完整烧录镜像和分离烧录包�
 new: true
 ---
 
-设备可以查询已发布的版本，下载并校验 OTA 文件，再由固件安装更新。官网也可以提供首次安装或恢复用的线刷文件。
+设备可以查询已发布的版本，下载并校验 OTA 文件，再由设备软件安装更新。官网也可以提供首次安装或恢复用的线刷文件。
 
 ## OTA 更新步骤
 
@@ -30,7 +30,7 @@ new: true
 <Step>
 ### 安装更新
 
-校验通过后，将文件交给固件的 OTA 更新流程安装。
+校验通过后，将文件交给设备软件的 OTA 更新流程安装。
 
 </Step>
 </Steps>
@@ -77,7 +77,7 @@ Content-Disposition: attachment; filename*=UTF-8''desk-clock-1.2.0-beta.1.bin
 | --- | --- |
 | `downloads.merged` | 完整烧录镜像（`.bin`）。 |
 | `downloads.archive` | 分离烧录包（`.tgz` 或 `.tar.gz`）。 |
-| `downloads.ota` | OTA 应用固件（`.bin`）。 |
+| `downloads.ota` | OTA 应用文件（`.bin`）。 |
 
 `downloads` 只包含该版本已提供的文件。用对应 `artifacts` 项的 `size` 和 `sha256` 校验文件，比如 `artifacts.merged`。
 

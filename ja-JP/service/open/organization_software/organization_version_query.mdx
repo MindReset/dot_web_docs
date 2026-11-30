@@ -18,7 +18,7 @@ import { TypeTable } from 'src/shadcn/components/type-table';
     status: {
       example: "TESTING",
       type: "select",
-      name: "公開チャネル",
+      name: "検索する公開チャネル",
       default: "TESTING",
       options: [
         { value: "ALPHA", label: "内部テスト" },
@@ -26,8 +26,8 @@ import { TypeTable } from 'src/shadcn/components/type-table';
         { value: "RELEASED", label: "正式版" },
       ],
     },
-    currentVersion: { type: "string", name: "インストール済みのバージョン", default: "1.1.0", example: "1.1.0" },
-    version: { type: "string", name: "指定バージョン" },
+    currentVersion: { type: "version", name: "インストール済みのバージョン", default: "1.1.0", example: "1.1.0" },
+    version: { type: "version", name: "指定バージョン" },
   }}
 />
 

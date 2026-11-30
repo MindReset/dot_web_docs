@@ -17,7 +17,7 @@ This is the documentation center for [MindReset](https://dot.mindreset.tech)'s D
 - **Developer Documentation**: Open API and Content Studio integration guides
 - **FAQs**: Troubleshooting and problem-solving solutions
 - **Security Advisories**: Product security updates and vulnerability disclosures
-- **Firmware Changelogs**: Version history and update notes
+- **Device Software Changelogs**: Version history and update notes
 
 ## 🌍 Multi-language Support
 
@@ -43,7 +43,7 @@ dot_web_docs/
     ├── quote_0/         # Quote/0 device documentation
     │   ├── start/       # Quick start guides
     │   ├── faq/         # Frequently asked questions
-    │   └── firmware/    # Firmware updates
+    │   └── firmware/    # Device software updates
     ├── security_advisory/  # Security advisories
     └── service/         # Service & API documentation
         ├── open/        # Open API
