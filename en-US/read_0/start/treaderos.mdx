@@ -1,0 +1,96 @@
+---
+title: TreaderOS
+new: true
+description: Read books and comics on Read Pico, install and update apps individually, and sync Tomato, WeRead, Xiaohongshu, Weibo, and other content through your own host.
+---
+
+Thank you to [bidabrain](https://github.com/bidabrain) for providing a system for Read Pico.
+
+TreaderOS is an embedded open app system for Read Pico. The bookshelf, comics, Tomato, WeRead, Xiaohongshu, Weibo, and other features are separate apps that you can install, update, and remove individually.
+
+Online apps such as Tomato, WeRead, Xiaohongshu, Weibo, X, and WEBTOON require a host service that you deploy yourself. This makes TreaderOS suitable for users with a NAS or private server. The device syncs content from that host.
+
+<figure className="mx-auto w-full max-w-xl">
+  <img src="https://raw.githubusercontent.com/bidabrain/treaderos/f05a652c80d7d0fc2419971dbb18323f239ecd30/docs/images/poster.webp" alt="TreaderOS poster showing Tomato books, comics, WEBTOON, Xiaohongshu, Weibo, X, Gallery, Bookshelf, To-do, WeRead, Files, and Hupu apps on Read Pico" width="1212" height="1297" loading="lazy" className="m-0 h-auto w-full rounded-lg border" />
+</figure>
+
+## Before you start
+
+Prepare a sufficiently charged Read Pico, a computer running desktop Chrome or Edge, and a USB-C data cable. Close other webpages, flashing tools, or terminals using the device's serial port.
+
+Prepare a microSD card up to 512 GB, formatted as FAT32, for fonts, apps, and data. Save any settings and other data you want to keep before installing.
+
+<Callout type="warn" title="First installation requires erasing the device">TreaderOS uses its own partition layout, which differs from the official demo and other systems. For the first installation, erase the device and write the full image. Existing settings on the device will be cleared; files on the card are unaffected.</Callout>
+
+## Install through the website
+
+<Steps>
+<Step>
+
+### Download the system and card files
+
+Open the [TreaderOS website](https://bidabrain.github.io/treaderos/) in desktop Chrome or Edge. In 在线刷机 (Online Flashing), download the full image (`-full.bin`) and card files (`-sdcard.zip`).
+
+Extract `-sdcard.zip` and copy everything inside to the card root. It includes Chinese fonts, the Pinyin lexicon, and the bundled Bookshelf, Comics, Gallery, To-do, and Files apps, which install automatically at startup.
+
+</Step>
+<Step>
+
+### Erase the device and write the full image
+
+Connect Read Pico with the USB data cable and keep the screen awake. Drag the full image into the website's flashing area, select 完整安装 (Full Install), and check 擦除设备 (Erase Device). Confirm, start flashing, and select the device in the browser's serial-port dialog. If you want to preserve the previous system, use 整片备份 (Full Flash Backup) on the page first.
+
+Keep USB connected, the page open, and the computer awake until the completion message appears. The device restarts into the home screen automatically.
+
+</Step>
+<Step>
+
+### Insert the card and start using apps
+
+Insert the prepared card and turn on the device. The bundled apps install automatically. You can start with Bookshelf, Comics, Gallery, To-do, or Files.
+
+To use online apps, follow the project's [host deployment guide](https://github.com/bidabrain/treaderos/blob/main/host/README.md) on a NAS or another machine that supports Docker. Enter the address under 设置 → 宿主 (Settings → Host) on the device and pair it. Approve the request in the host panel, upload app packages, and sync apps on the device.
+
+</Step>
+</Steps>
+
+## Main features
+
+### Reading and individual apps
+
+Bundled apps include Bookshelf (TXT and EPUB), Comics (CBZ), Gallery, To-do, and Files. The project's online apps include Tomato, WeRead, Xiaohongshu, Weibo, X, and WEBTOON, with content synced from the host. Post-based apps display cards with thumbnails and show images first when opened.
+
+### Self-hosting and content sync
+
+The host runs on a NAS or any machine that supports Docker. It fetches online content, converts images to grayscale and sizes suitable for e-paper, and supplies app packages and cached content to the device. Enter its address and pair it under Settings → Host.
+
+### Keys and display settings
+
+The three keys provide Back, Home, and Recent Apps throughout the system. Settings include a Pinyin keyboard, text darkness, lock-screen wallpapers, and display size. Caches use large files on the card to reduce slowdowns from many small files.
+
+### Write your own apps
+
+The system runs directly on the ESP32-S3 and gives apps access to display, reading, networking, and storage capabilities. Write apps in JavaScript and package them for installation without compiling or reflashing the system. The project is open source and includes a development guide and example apps. Community app contributions through pull requests are welcome. [App development guide](https://github.com/bidabrain/treaderos/blob/main/docs/APP_GUIDE.md)
+
+## System and app updates
+
+For later updates, drag the upgrade image (`-upgrade.bin`) into the same page and select 升级 (Upgrade). Settings are preserved. Update apps by syncing them from the host in the device's Settings.
+
+## Known limitations
+
+- Online apps require a host that you deploy yourself. See the project's deployment guide.
+- The device interface is currently available only in Chinese.
+- This is a third-party system with no affiliation to Tomato, WeRead, Xiaohongshu, Weibo, X, or WEBTOON.
+
+## Other installation options
+
+Download versioned files from the project's Releases, or clone or fork the source and build and flash it with ESP-IDF v6.1. See the project's [installation guide](https://github.com/bidabrain/treaderos/blob/main/docs/INSTALL.md) and [build guide](https://github.com/bidabrain/treaderos/blob/main/docs/BUILD.md) for the steps.
+
+<GithubInfo owner="bidabrain" repo="treaderos" />
+
+## Installation and usage help
+
+<Cards>
+  <Card href="/docs/read_0/faq/firmware_install" title="Installation and Usage FAQ">Find help with memory cards, serial connections, and unresponsive devices after installation.</Card>
+  <Card href="/docs/read_0/firmware" title="Restore the Official Demo System">Follow the build and flash instructions to restore the official demo system.</Card>
+</Cards>

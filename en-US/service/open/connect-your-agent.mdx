@@ -1,0 +1,136 @@
+---
+title: Dot Assistant
+description: Check personal devices, arrange what they show, and manage your organization’s device software from an AI chat.
+new: true
+---
+
+Dot Assistant connects your Dot account to the AI chat you already use. Once it’s set up, ask a question or describe a change in your own words. Your AI agent can look up information or make changes using the access you grant it.
+
+## What you can do
+
+### Check your devices
+
+> List the devices I just paired. How much battery does the one on my desk have, and what’s on its screen?
+
+Your agent can bring the device list and status back into the conversation. Once you’ve picked a device, you can ask it to show the next item or send text, an image, or a Canvas layout to that device.
+
+### Plan what shows up each day
+
+> Find a few weather layouts in Content Studio that work with this device and show me the options.
+
+Content Studio has ready-to-use items you can add to your device. Once you’ve picked one, ask your agent to add it and schedule it for 8 a.m. each day. You can also see what’s already on the device, change the order in which items cycle, or show a specific item now.
+
+### Prepare a software release with your team
+
+> Show me our device software projects and the versions we’ve already published for this project.
+
+With an organization account connected, your agent can find the project. After you confirm the project, version, and files, ask it to upload the build as a public testing draft. Review the draft and ask your agent to publish the test release when it’s ready. Stable releases go to Dot for review and publish after approval.
+
+## How it works
+
+When you ask how much battery a device has left, your agent sends a request to Dot. Dot checks whether your account can access the device and returns the battery level so your agent can tell you the result. Software uses an API to make requests like this. Shortcuts, scripts, and your own apps can also use Open Platform APIs to update device content automatically.
+
+## Connect your AI agent
+
+Add Dot Assistant to an AI agent that supports remote MCP. Use a personal OAuth client to access your devices or an organization OAuth client to manage device software. Follow the [setup guide](/docs/service/open/assistant-setup) or send the instructions to your AI agent. To add content or edit schedules, enable content management permissions as shown in the guide.
+
+<DotAssistantSetup />
+
+<GithubInfo owner="MindReset" repo="dot_assistant" />
+
+## Remote MCP tools
+
+Read-only tools:
+
+- `dot_list_devices`
+- `dot_get_device_status`
+- `dot_get_device_settings`
+- `dot_list_timezones`
+- `dot_list_device_content`
+- `dot_validate_canvas`
+
+Dot Assistant can list Content Studio recommendations, find content, manage device lists and fixed schedules, and request display of one item. See [Manage device content](/docs/service/open/personal/manage-device/content) for the tools and permissions.
+
+Device-changing tools:
+
+- `dot_update_device_settings`
+- `dot_switch_next_content`
+- `dot_send_text`
+- `dot_send_image`
+- `dot_send_canvas`
+
+With an organization connection, use `dot_org_list_projects` and `dot_org_list_versions` to browse device software. Follow the [upload guide](/docs/service/open/assistant-setup#upload-a-device-software-draft) to save a draft. Use `dot_org_publish_version` to publish a test release or submit a stable release for review.
+
+If a network error occurs after a write, check the device status or task list before sending the same content again.
+
+## Agent Skill installation
+
+Use these commands if your AI agent supports Agent Skills. See the [integration guide](https://github.com/MindReset/dot_assistant/blob/main/docs/agent-support.md) for client-specific installation instructions.
+
+You can install the Dot Assistant Agent Skills together.
+
+```bash
+npx skills add https://github.com/MindReset/dot_assistant.git
+```
+
+Install only device operations:
+
+```bash
+npx skills add https://github.com/MindReset/dot_assistant.git --skill dot-device-openapi
+```
+
+Install only Canvas design guidance:
+
+```bash
+npx skills add https://github.com/MindReset/dot_assistant.git --skill dot-canvas-designer
+```
+
+## OpenAPI integration
+
+Import this schema into an OpenAPI-compatible client or use it to call the device API directly.
+
+```text
+https://raw.githubusercontent.com/MindReset/dot_assistant/main/openapi/dot-openapi.yaml
+```
+
+Send a [personal API key](/docs/service/open/get_api) or an [OAuth access token](/docs/service/open/personal/create_oauth_client) as a Bearer credential.
+
+```http
+Authorization: Bearer <credential>
+```
+
+The schema covers device discovery, status, settings, timezones, task lists, content switching, and Text, Image, and Canvas API content.
+
+## Choose the loop or fixed list
+
+All three write APIs accept top-level `taskType: "loop" | "fixed"`; omitting it selects `loop`. `taskKey` is looked up only in the selected list. If omitted, the first matching API item in that list is updated; the other list is not searched.
+
+`refreshNow` controls immediate display for loop content only. Fixed content follows its times configured in Dot. App. The API does not change those settings or immediately refresh it: even a fixed item currently on screen waits for the next scheduled refresh.
+
+In your agent, call `dot_list_device_content` with `task_type: "fixed"` and choose the returned key for a Text API task. Call `dot_send_text` with the same `device_id`. In `content`, set `taskType` to `"fixed"`, `taskKey` to that key, and `title` to the text you want to display.
+
+## API and payload limits
+
+- Each device accepts one immediate refresh request every 2 seconds. See [API rate limits](/docs/service/open/rate_limits).
+- Text, Image, and Canvas writes require the matching API content item to already exist in the selected loop or fixed list.
+- Settings intervals use whole-minute multiples. Minimums depend on the model and power mode; see [Device Settings](./device_settings_api). The maximum is 43,200,000 milliseconds (12 hours).
+- Canvas `data` is limited to 64 KB; `windowData` to 128 KB; and `layoutFull` to 8 KB.
+- Canvas layouts allow at most 80 elements and a maximum nesting depth of 16.
+- Canvas strings are limited to 4,000 characters.
+- Put `taskType`, `taskKey`, `refreshNow`, and `taskAlias` at the request top level, outside Canvas `data`.
+
+## Errors and troubleshooting
+
+- `401` from remote MCP. Check that your client is sending the OAuth access token for the selected profile.
+- `404`: check the device serial number and confirm the requested content task exists.
+- `429` — wait the number of seconds in the `Retry-After` header before retrying.
+- Canvas validation errors: run `dot_validate_canvas` before sending.
+- Text, Image, or Canvas task errors: use the same `taskType` for listing and writing, and a `taskKey` from a matching API item in that list. Omitting `taskType` selects the loop list.
+
+## Related links
+
+- [Get API Key](/docs/service/open/get_api)
+- [Get Device ID](/docs/service/open/personal/manage-device/get_device_id)
+- [OpenAPI documentation](/docs/service/open)
+- [Dot Assistant repository](https://github.com/MindReset/dot_assistant)
+- [MCP configuration examples](/docs/service/open/assistant-setup)

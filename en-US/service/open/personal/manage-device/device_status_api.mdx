@@ -1,0 +1,203 @@
+---
+title: Get Device Status
+---
+
+import { ApiPlayground } from 'src/shadcn/components/api-playground';
+import { TypeTable } from 'src/shadcn/components/type-table';
+
+## Quick Guide
+
+### Prerequisites
+
+1. In the Playground, sign in to Dot and select **Authorize**. In a script, use a [personal API key](/docs/service/open/get_api) or an [OAuth access token](/docs/service/open/personal/create_oauth_client) as a Bearer token.
+2. Get the [serial number](/docs/service/open/personal/manage-device/get_device_id) for a device you can control.
+
+Each client IP can send up to 10 requests per second to this path. See [API rate limits](/docs/service/open/rate_limits).
+
+### Request Examples
+
+<ApiPlayground
+	baseUrl="https://dot.mindreset.tech"
+	endpoint="/api/authV2/open/device/:deviceId/status"
+	method="GET"
+	pathParams={{
+		deviceId: {
+			type: 'string',
+			required: true,
+			name: 'Device serial number',
+		},
+	}}
+	auth={true}
+	defaultOpen={false}
+/>
+
+### Response Example
+
+```json
+{
+	"deviceId": "ABCD1234ABCD",
+	"alias": null,
+	"location": null,
+	"status": {
+		"version": "1.0.0",
+		"current": "Power Active",
+		"description": "The device is power active and ready to use",
+		"battery": "Charging",
+		"wifi": "-62 dBm"
+	},
+	"renderInfo": {
+		"last": "12/18/2025 14:11",
+		"current": {
+			"rotated": false,
+			"border": 0,
+			"image": ["https://example.com/render/0.png", "https://example.com/render/1.png"]
+		},
+		"next": {
+			"battery": "12/18/2025 17:11",
+			"power": "12/18/2025 14:16"
+		}
+	}
+}
+```
+
+## Troubleshooting
+
+### Endpoint
+
+`/api/authV2/open/device/:deviceId/status`
+
+### Method
+
+`GET`
+
+### Path Parameters
+
+<TypeTable
+	type={{
+		deviceId: {
+			description: 'Device serial number',
+			type: 'string',
+			required: true,
+		},
+	}}
+/>
+
+### Request Schema
+
+Leave the request body empty.
+
+### Response Schema
+
+The screen border color is returned as `0` for white or `1` for black.
+
+<TypeTable
+	type={{
+		deviceId: {
+			description: 'Device serial number',
+			type: 'string',
+			required: true,
+		},
+		alias: {
+			description: 'Name assigned by the user to identify the device.',
+			type: 'string | null',
+		},
+		location: {
+			description: 'User-assigned label for where the device is placed.',
+			type: 'string | null',
+		},
+		status: {
+			description: 'Current operating state, power status, and connection details.',
+			type: 'object',
+			required: true,
+			parameters: {
+				version: {
+					description: 'Device software version running on the device.',
+					type: 'string',
+					required: true,
+				},
+				current: {
+					description: 'Current operating state.',
+					type: 'string',
+					required: true,
+				},
+				description: {
+					description: 'Human-readable explanation of the current operating state.',
+					type: 'string',
+					required: true,
+				},
+				battery: {
+					description: 'Battery charge or power status.',
+					type: 'string',
+					required: true,
+				},
+				wifi: {
+					description: 'Wi-Fi signal strength.',
+					type: 'string',
+					required: true,
+				},
+			},
+		},
+		renderInfo: {
+			description: 'Current screen content and refresh schedule.',
+			type: 'object',
+			required: true,
+			parameters: {
+				last: {
+					description: 'Most recent content refresh time.',
+					type: 'string',
+					required: true,
+				},
+				current: {
+					description: 'Settings and images used for the current screen.',
+					type: 'object',
+					required: true,
+					parameters: {
+						rotated: {
+							description: 'Whether the screen is rotated',
+							type: 'boolean',
+							required: true,
+						},
+						border: {
+							description: 'White or black screen border.',
+							type: 'number',
+							required: true,
+						},
+						image: {
+							description: 'URLs of the images used for the current screen.',
+							type: 'array | null',
+							items: { type: 'string' },
+						},
+					},
+				},
+				next: {
+					description: 'Upcoming content refresh times for each power source.',
+					type: 'object',
+					required: true,
+					parameters: {
+						battery: {
+							description: 'Next content refresh while running on battery power.',
+							type: 'string',
+							required: true,
+						},
+						power: {
+							description: 'Next content refresh while connected to power.',
+							type: 'string',
+							required: true,
+						},
+					},
+				},
+			},
+		},
+	}}
+/>
+
+### Status Codes
+
+| code  | Meaning        | Description                          |
+| :---- | :------------- | :----------------------------------- |
+| `200` | Success        | Successfully retrieved device status |
+| `400` | Invalid params | Invalid device ID format             |
+| `401` | Unauthorized   | Invalid or expired API key           |
+| `403` | Forbidden      | No permission to view this device    |
+| `404` | Not found      | Device not found or not registered   |
+| `500` | Server Error   | Internal server error                |

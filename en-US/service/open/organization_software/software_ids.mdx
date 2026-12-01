@@ -9,35 +9,15 @@ import { TypeTable } from 'src/shadcn/components/type-table';
 
 A device software ID identifies one software project. Select that project whenever you upload a new version and keep using its ID in version queries.
 
-## Create Desk Clock
+## Quick Guide
 
-1. Open **My organizations → Field Lab → Software**.
-2. Select **Manage software IDs → New software** and enter `Desk Clock`.
-3. Select Read Pico. Creating a project binds it to the device, queried as `series: "read"`, `model: "read_0"`, and `edition: 1`.
-4. Select the new project and copy its device software ID. The following pages use `000000000000000000000101` as an example.
-
-You can also select **New software** when uploading a version. Select the existing project for subsequent `Desk Clock` releases.
-
-## Identify each ID
-
-| Value | Purpose |
-| --- | --- |
-| Organization ID | Identifies `Field Lab` and its team. |
-| Device software ID (`firmwareId`) | Identifies `Desk Clock`. Use this 24-character hexadecimal ID in an organization software version query. |
-| Device ID | Identifies a particular device. Use the `id` request field to query by device. |
-| Version ID (`id`) | Identifies one version. Upload completion returns it for publishing and detail queries. |
-| Upload ID (`uploadId`) | Identifies an upload preparation. Use it to complete that upload. |
-| Review ID (`reviewId`) | Identifies a round of stable-release review. Use it to resubmit changes. |
-
-## Rename or archive a project
-
-A project keeps its device software ID when you rename it. Archiving hides the project from upload choices. Live versions keep their download links and submitted reviews continue. Restore the project to upload another version.
-
-## Manage software IDs with the API
+### Prerequisites
 
 [Get an organization API key or OAuth access token](/docs/service/open/organization/credentials). The credential identifies the organization. The target you select determines which device the project supports.
 
-### Find a project
+### Request Examples
+
+#### Find a project
 
 <ApiPlayground
   endpoint="/api/authV2/organization/software/projects"
@@ -45,9 +25,7 @@ A project keeps its device software ID when you rename it. Archiving hides the p
   auth="organization"
 />
 
-The response is an array of projects with `firmwareId`, `name`, and `target`. Archived projects also have `archivedAt`. Copy the `firmwareId` of the project you want to update and use it for version uploads and queries.
-
-### Create a device software ID
+#### Create a device software ID
 
 Enter a software name and select its target device. Read Pico is currently the only supported target. A Quote/0 target returns HTTP `400` with `ORGANIZATION_SOFTWARE_UNSUPPORTED_DEVICE`.
 
@@ -61,7 +39,83 @@ Enter a software name and select its target device. Read Pico is currently the o
   }}
 />
 
-#### Request body
+#### Archive a device software ID
+
+When you want to stop uploads for a project, enter its `firmwareId` and send the archive request.
+
+<ApiPlayground
+  endpoint="/api/authV2/organization/software/projects/archive"
+  method="POST"
+  auth="organization"
+  bodyParams={{
+    firmwareId: { type: "string", name: "Device software ID", required: true, example: "000000000000000000000101" },
+  }}
+/>
+
+### Response Example
+
+The examples show selected response fields.
+
+#### Find a project
+
+```json
+[
+  {
+    "firmwareId": "000000000000000000000101",
+    "name": "Desk Clock",
+    "target": {
+      "series": "read",
+      "model": "read_0",
+      "edition": 1
+    }
+  }
+]
+```
+
+#### Create a device software ID
+
+```json
+{
+  "firmwareId": "000000000000000000000101",
+  "name": "Desk Clock",
+  "target": {
+    "series": "read",
+    "model": "read_0",
+    "edition": 1
+  }
+}
+```
+
+#### Archive response
+
+```json
+{
+  "firmwareId": "000000000000000000000101",
+  "name": "Desk Clock",
+  "target": {
+    "series": "read",
+    "model": "read_0",
+    "edition": 1
+  },
+  "archivedAt": "2030-01-01T00:00:00.000Z"
+}
+```
+
+## Troubleshooting
+
+### Endpoint
+
+- `GET` `/api/authV2/organization/software/projects`
+- `POST` `/api/authV2/organization/software/projects/create`
+- `POST` `/api/authV2/organization/software/projects/archive`
+
+### Method
+
+`GET` / `POST`
+
+### Request Schema
+
+#### Create a device software ID
 
 <TypeTable
   type={{
@@ -78,24 +132,7 @@ Enter a software name and select its target device. Read Pico is currently the o
   }}
 />
 
-The response contains the server-assigned `firmwareId`, the project `name`, and its `target`. Use the same `firmwareId` to [upload subsequent versions](/docs/service/open/organization_software/upload).
-
-When updating an existing script, replace `requestId` in the request body with `targets`. Each successful submission creates a project. If the result is uncertain, check the project list before submitting again.
-
-### Archive a device software ID
-
-When you want to stop uploads for a project, enter its `firmwareId` and send the archive request.
-
-<ApiPlayground
-  endpoint="/api/authV2/organization/software/projects/archive"
-  method="POST"
-  auth="organization"
-  bodyParams={{
-    firmwareId: { type: "string", name: "Device software ID", required: true, example: "000000000000000000000101" },
-  }}
-/>
-
-#### Request body
+#### Archive a device software ID
 
 <TypeTable
   type={{
@@ -107,4 +144,45 @@ When you want to stop uploads for a project, enter its `firmwareId` and send the
   }}
 />
 
+### Response Schema
+
+The response is an array of projects with `firmwareId`, `name`, and `target`. Archived projects also have `archivedAt`. Copy the `firmwareId` of the project you want to update and use it for version uploads and queries.
+
+The response contains the server-assigned `firmwareId`, the project `name`, and its `target`. Use the same `firmwareId` to [upload subsequent versions](/docs/service/open/organization_software/upload).
+
+When updating an existing script, replace `requestId` in the request body with `targets`. Each successful submission creates a project. If the result is uncertain, check the project list before submitting again.
+
 The response includes `archivedAt`. Published versions remain available for queries and downloads. To resume uploads, restore the project in the website's device software ID manager.
+
+### Status Codes
+
+| HTTP status code | What to do |
+| --- | --- |
+| `401 / 403` | Renew organization access or check your organization credential and its scope. |
+| `400` | Check the software name, target device, or device software ID. |
+| `404` | Check that the project belongs to this organization. |
+| `429` | Wait for the number of seconds given in `Retry-After`. |
+
+### Create Desk Clock
+
+1. Open **My organizations → Field Lab → Software**.
+2. Select **Manage software IDs → New software** and enter `Desk Clock`.
+3. Select Read Pico. Creating a project binds it to the device, queried as `series: "read"`, `model: "read_0"`, and `edition: 1`.
+4. Select the new project and copy its device software ID. The following pages use `000000000000000000000101` as an example.
+
+You can also select **New software** when uploading a version. Select the existing project for subsequent `Desk Clock` releases.
+
+### Identify each ID
+
+| Value | Purpose |
+| --- | --- |
+| Organization ID | Identifies `Field Lab` and its team. |
+| Device software ID (`firmwareId`) | Identifies `Desk Clock`. Use this 24-character hexadecimal ID in an organization software version query. |
+| Device ID | Identifies a particular device. Use the `id` request field to query by device. |
+| Version ID (`id`) | Identifies one version. Upload completion returns it for publishing and detail queries. |
+| Upload ID (`uploadId`) | Identifies an upload preparation. Use it to complete that upload. |
+| Review ID (`reviewId`) | Identifies a round of stable-release review. Use it to resubmit changes. |
+
+### Rename or archive a project
+
+A project keeps its device software ID when you rename it. Archiving hides the project from upload choices. Live versions keep their download links and submitted reviews continue. Restore the project to upload another version.

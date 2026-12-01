@@ -1,0 +1,116 @@
+---
+title: "コンテンツ画像をアップロード"
+description: "創造所のテンプレート用に画像をアップロードし、画像項目に指定できるファイル情報を取得します。"
+new: true
+---
+
+import { ApiPlayground } from 'src/shadcn/components/api-playground';
+import { TypeTable } from 'src/shadcn/components/type-table';
+
+創造所のテンプレート用に画像をアップロードし、画像項目に指定できるファイル情報を取得します。
+
+## クイックガイド
+
+### 必要条件
+
+Playground では Dot にログインして「アカウントで認証」を選択します。スクリプトでは、[個人用 API キー](/docs/service/open/get_api)または [OAuth アクセストークン](/docs/service/open/personal/create_oauth_client)を Bearer トークンとして送信します。
+
+### リクエスト例
+
+<ApiPlayground
+  endpoint="/api/authV2/open/studio/images/upload"
+  method="POST"
+  bodyParams={{
+    "image": {
+      "type": "file",
+      "required": true,
+      "name": "画像ファイル",
+      "fileAs": "base64",
+      "accept": "image/png,image/jpeg,image/gif,image/webp",
+      "maxBytes": 3145728
+    }
+  }}
+  auth={true}
+/>
+
+### レスポンス例
+
+`HTTP 201`
+
+```json
+{
+  "type": "cloud",
+  "key": "dot/user/0123456789abcdef01234567/studio/open-api/example.png",
+  "name": "example.png",
+  "size": 32000,
+  "mime": "image/png"
+}
+```
+
+## トラブルシューティング
+
+### リクエストパス
+
+`/api/authV2/open/studio/images/upload`
+
+### メソッド
+
+`POST`
+
+### リクエスト構造
+
+<TypeTable
+  type={{
+    "image": {
+      "type": "string",
+      "description": "PNG、JPEG、GIF、WebP の標準 Base64 文字列。data: プレフィックスは省略します。上限は 3 MiB で、幅と高さはそれぞれ 4096 ピクセルまでです。",
+      "required": true
+    }
+  }}
+/>
+
+### レスポンス構造
+
+<TypeTable
+  type={{
+    "type": {
+      "type": "'cloud'",
+      "description": "ファイルの種類。",
+      "required": true
+    },
+    "key": {
+      "type": "string",
+      "description": "ファイルのストレージキー。",
+      "required": true
+    },
+    "name": {
+      "type": "string",
+      "description": "ファイル名。",
+      "required": true
+    },
+    "size": {
+      "type": "integer",
+      "description": "バイト単位のファイルサイズ。",
+      "required": true
+    },
+    "mime": {
+      "type": "string",
+      "description": "画像の MIME タイプ。",
+      "required": true
+    }
+  }}
+/>
+
+[コンテンツを追加](/docs/service/open/personal/manage-device/content/add)または[コンテンツを変更](/docs/service/open/personal/manage-device/content/settings)では、返されたオブジェクト全体を `settings.image` などの画像項目の値に指定します。項目名は[コンテンツの詳細を取得](/docs/service/open/personal/manage-device/content/content-studio/detail)の `inputFields` で確認できます。
+
+### レスポンスコード
+
+| ステータス | 対処方法 |
+| --- | --- |
+| `400 CONTENT_INVALID_IMAGE` | 画像の形式、ファイルサイズ、寸法を確認します。 |
+| `401` | アクセスを再許可するか、API キーやアクセストークンを確認します。 |
+| `403` | このアカウントではこの API を呼び出せません。 |
+| `429` | `Retry-After` に従って待ち、再試行します。 |
+| `503 CONTENT_IMAGE_UPLOAD_FAILED` | 画像を保存できませんでした。アップロードをやり直してください。 |
+
+[API のレート制限](/docs/service/open/rate_limits) · Dot Assistant では `dot_upload_studio_image` を使います。

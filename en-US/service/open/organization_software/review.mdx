@@ -9,12 +9,13 @@ import { TypeTable } from 'src/shadcn/components/type-table';
 
 After [submitting a stable version](/docs/service/open/organization_software/publish), open the version under **Software** in your organization to follow its review. You can also [get the version details](/docs/service/open/organization_software/organization_versions) with an organization credential. An approved stable version goes live automatically.
 
-## Respond to a review on the website
+## Quick Guide
 
-- A stable draft moves to **In review** when you select **Submit for review**. Select **Withdraw submission** to return it to draft.
-- When the status is **Changes requested**, read the review feedback and select **Edit and resubmit**. You can update the notes, keep or replace files, and resubmit the same version.
+### Prerequisites
 
-## Resubmit with the organization API
+Sign in to Dot and grant access in the form. From code, send an [organization API key or OAuth access token](/docs/service/open/organization/credentials) as `Bearer` in the `Authorization` header.
+
+### Request Examples
 
 If a stable version enters the `rejected` state, [get its details](/docs/service/open/organization_software/organization_versions) to read `reviewReason`, `id`, and the current `reviewId`. Prepare another upload with the original `firmwareId` and `version`. Set `revision.versionId` to the version’s `id` and `revision.reviewId` to its current review ID.
 
@@ -55,7 +56,45 @@ The request’s `releaseNotes` replaces the entire set of notes. Send the existi
   }}
 />
 
-### Request body
+### Response Example
+
+If you retain existing files without replacing them, preparing the upload returns the following response. Confirmation then returns the same version with a new review ID.
+
+```json
+{
+  "uploadId": "000000000000000000000102",
+  "expiresAt": "2030-01-01T00:15:00.000Z",
+  "uploads": {}
+}
+```
+
+The examples show selected response fields.
+
+Completing the resubmission returns the same version with a pending review.
+
+```json
+{
+  "id": "000000000000000000000104",
+  "firmwareId": "000000000000000000000101",
+  "version": "1.2.0",
+  "status": "RELEASED",
+  "state": "pending",
+  "reviewId": "00000000-0000-4000-8000-000000000106"
+}
+```
+
+## Troubleshooting
+
+### Endpoint
+
+- `POST` `/api/authV2/organization/software/upload`
+- `POST` `/api/authV2/organization/software/upload/complete`
+
+### Method
+
+`POST`
+
+### Request Schema
 
 <TypeTable
   type={{
@@ -130,4 +169,20 @@ The request’s `releaseNotes` replaces the entire set of notes. Send the existi
   }}
 />
 
+### Response Schema
+
 When you receive the new `uploadId`, follow the [upload steps](/docs/service/open/organization_software/upload) for any files in `uploads`, then complete the upload. If you receive `409 ORGANIZATION_SOFTWARE_STATE_CHANGED`, get the version details again and use the current `reviewId`.
+
+### Status Codes
+
+| HTTP status code | What to do |
+| --- | --- |
+| `401 / 403` | Renew organization access or check your organization credential and its scope. |
+| `404` | Check the software ID, version ID, and release status. |
+| `409` | Read the version details again and check its current state before retrying. |
+| `429` | Wait for the number of seconds given in `Retry-After`. |
+
+### Respond to a review on the website
+
+- A stable draft moves to **In review** when you select **Submit for review**. Select **Withdraw submission** to return it to draft.
+- When the status is **Changes requested**, read the review feedback and select **Edit and resubmit**. You can update the notes, keep or replace files, and resubmit the same version.

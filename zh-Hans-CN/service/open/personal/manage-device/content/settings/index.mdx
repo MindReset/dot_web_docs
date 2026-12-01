@@ -1,0 +1,217 @@
+---
+title: "修改内容"
+description: "修改设备上现有内容的输入，例如标题、可选项或已关联的第三方配置。"
+new: true
+---
+
+import { ApiPlayground } from 'src/shadcn/components/api-playground';
+import { TypeTable } from 'src/shadcn/components/type-table';
+
+修改设备上现有内容的输入，例如标题、可选项或已关联的第三方配置。
+
+文本、图像和画板条目使用各自的写入接口。先在内容工坊找到对应的模板并添加到设备，再选择下方接口更新画面。
+
+<HrefInlineTOC prefix="/docs/service/open/personal/manage-device/content/settings" />
+
+## 快速指引
+
+### 必要条件
+
+1. 在 Playground 中登录 Dot 并点击「获取授权」。通过脚本调用时，在 `Authorization` 请求头中以 `Bearer` 发送[个人 API 密钥](/docs/service/open/get_api)或 [OAuth 访问令牌](/docs/service/open/personal/create_oauth_client)。
+2. 准备一台当前账号有权访问的设备及其[设备序列号](/docs/service/open/personal/manage-device/get_device_id)。
+
+### 请求示例
+
+<ApiPlayground
+  endpoint="/api/authV2/open/device/:deviceId/tasks/:taskType/:taskKey/settings"
+  method="POST"
+  pathParams={{
+    "deviceId": {
+      "type": "string",
+      "name": "设备序列号",
+      "required": true
+    },
+    "taskType": {
+      "type": "select",
+      "required": true,
+      "name": "内容列表",
+      "default": "loop",
+      "options": [
+        {
+          "value": "loop",
+          "label": "循环列表"
+        },
+        {
+          "value": "fixed",
+          "label": "固定列表"
+        }
+      ]
+    },
+    "taskKey": {
+      "type": "string",
+      "name": "条目标识",
+      "required": true
+    }
+  }}
+  bodyParams={{
+    "revision": {
+      "type": "string",
+      "name": "列表版本",
+      "required": true
+    },
+    "settings": {
+      "type": "dictionary",
+      "name": "输入设置",
+      "example": {
+        "content": "下班前记得浇水"
+      },
+      "required": true,
+      "item": {
+        "type": "json-value"
+      },
+      "default": {}
+    },
+    "connection": {
+      "type": "studio-connection",
+      "name": "连接方式",
+      "keepCurrent": true
+    }
+  }}
+  auth={true}
+  defaultOpen={false}
+/>
+
+```json
+{
+  "revision": "0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef",
+  "settings": {
+    "content": "下班前记得浇水"
+  }
+}
+```
+
+### 响应示例
+
+`HTTP 200`
+
+```json
+{
+  "taskKey": "q3Ck109u5Lfm",
+  "revision": "fedcba9876543210fedcba9876543210fedcba9876543210fedcba9876543210"
+}
+```
+
+## 问题排查
+
+### 请求路径
+
+`/api/authV2/open/device/:deviceId/tasks/:taskType/:taskKey/settings`
+
+### 请求方法
+
+`POST`
+
+### 路径参数
+
+<TypeTable
+  type={{
+    "deviceId": {
+      "type": "string",
+      "description": "调用者可访问的设备序列号。",
+      "required": true
+    },
+    "taskType": {
+      "type": "\"loop\" | \"fixed\"",
+      "description": "选择循环或固定列表。",
+      "required": true
+    },
+    "taskKey": {
+      "type": "string",
+      "description": "由列表接口返回的目标条目标识。",
+      "required": true
+    }
+  }}
+/>
+
+### 请求结构
+
+<TypeTable
+  type={{
+    "revision": {
+      "type": "string",
+      "description": "从列出设备内容取得的最新版本。由 64 个小写十六进制字符组成。",
+      "required": true
+    },
+    "settings": {
+      "type": "object",
+      "description": "以模板输入字段名为键的 JSON 对象。null 可清除可选值。",
+      "required": true
+    },
+    "connection": {
+      "type": "object",
+      "description": "应用已从 Dot 中关联的第三方配置。",
+      "parameters": {
+        "mode": {
+          "type": "\"default\" | \"profile\" | \"custom\" | \"none\"",
+          "description": "default 使用默认连接，profile 使用指定配置，custom 仅为此条目设置凭据，none 用于可选连接。",
+          "required": true
+        },
+        "profileId": {
+          "type": "UUID",
+          "description": "在 Playground 中选择「使用其他配置」，再按名称选择已保存的配置。通过脚本调用时，从读取内容详情的 savedConnections.profiles[].id 取得 ID。仅 mode 为 profile 时必填。"
+        },
+        "value": {
+          "type": "string",
+          "description": "mode 为 custom 时必填，最长 2048 个字符，填写服务所需的凭据或标识。仅通过代码提交。"
+        }
+      }
+    }
+  }}
+/>
+
+先从[列出设备内容](/docs/service/open/personal/manage-device/content/list)取得 revision。此版本只对应同一台设备和同一个列表。
+
+请求只修改 settings 中给出的字段。下方示例修改便利贴的 content。请通过[读取内容详情](/docs/service/open/personal/manage-device/content/content-studio/detail)核对字段名和值。仅修改连接时，settings 传空对象。图片字段可使用当前账号已上传的图片文件记录。
+
+这些修改会保存到列表。若希望现在显示一条已添加的内容，可以使用[指定显示内容](/docs/service/open/personal/manage-device/content/display)。
+
+图片字段可使用[上传内容图片](/docs/service/open/personal/manage-device/content/content-studio/upload-image)返回的对象。
+
+如果详情返回 supportsSavedConnection: true，可以通过 connection 选择已保存的配置，也可以在自己的脚本里用 `{"mode":"custom","value":"YOUR_PROVIDER_VALUE"}` 提交该服务的凭据。凭据按条目加密保存。第三方 OAuth 账号授权仍需由账号持有人完成。
+
+### 响应结构
+
+<TypeTable
+  type={{
+    "taskKey": {
+      "type": "string",
+      "description": "此次操作的条目标识。",
+      "required": true
+    },
+    "revision": {
+      "type": "string",
+      "description": "操作后的列表版本。下一次修改时可以使用该值。",
+      "required": true
+    }
+  }}
+/>
+
+### 响应说明
+
+| HTTP 状态 | 处理方法 |
+| --- | --- |
+| `400` | 核对路径、查询参数和正文中必填字段的取值。|
+| `401` | 重新获取网页授权，或检查密钥和访问令牌。|
+| `403` | 确认当前账号有权访问该设备。 |
+| `404 CONTENT_TASK_NOT_FOUND` | 找不到该条目。先刷新列表，再核对 taskKey。|
+| `400 CONTENT_INVALID_SETTING` | 核对可编辑的字段和值。|
+| `400 CONTENT_SETTINGS_TOO_LARGE` | settings 的 JSON 最大 64 KiB。|
+| `400 CONTENT_SETTING_REQUIRED` | 必填字段需要保留有效值。|
+| `400 CONTENT_CONNECTION_REQUIRED` | 如果模板需要预先配置的服务，请查看内容详情中的连接要求后再试。 |
+| `404 CONTENT_NOT_AVAILABLE` | 内容不可用。检查内容 ID、设备兼容性与地区。|
+| `409 CONTENT_LIST_CHANGED` | 列表已变化。从[列出设备内容](/docs/service/open/personal/manage-device/content/list)重新取得 revision 并确认目标后重试。|
+| `400 CONTENT_LAYOUT_UNSUPPORTED` | 组合条目请在 Dot App 中管理。|
+| `404` | 检查设备序列号是否已注册。|
+| `429` | 按 `Retry-After` 指定的秒数等待。参见[请求限速](/docs/service/open/rate_limits)。|
+
+通过 Dot 助手 调用 `dot_update_device_content_settings`。

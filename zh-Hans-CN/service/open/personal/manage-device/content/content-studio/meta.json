@@ -1,0 +1,11 @@
+{
+    "title": "内容工坊",
+    "pages": [
+        "recommendations",
+        "search",
+        "browse",
+        "collection",
+        "detail",
+        "upload-image"
+    ]
+}

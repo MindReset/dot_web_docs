@@ -6,7 +6,7 @@
         "[kiikoread](/docs/read_0/start/kiikoread)",
         "[RickyOS](/docs/read_0/start/rickyos)",
         "[WhiteOS](/docs/read_0/start/whiteos)",
-        "[CrossLink](/docs/read_0/start/crosslink)",
+        "[CrossLink Pixel](/docs/read_0/start/crosslink)",
         "[Just Read](/docs/read_0/start/justread)",
         "[Pico Page](/docs/read_0/start/pico_page)",
         "[AuraReader](/docs/read_0/start/aurareader)",
@@ -20,6 +20,8 @@
         "[Folio Book](/docs/read_0/start/folio_book)",
         "[页间 Folio](/docs/read_0/start/folio)",
         "[Glint](/docs/read_0/start/glint)",
+        "[CrossLink 2.0](/docs/read_0/start/crosslink_2)",
+        "[TreaderOS](/docs/read_0/start/treaderos)",
         "../quota_frame",
         "../pico_manager"
     ]

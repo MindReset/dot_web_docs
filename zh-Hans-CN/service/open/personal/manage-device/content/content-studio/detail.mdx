@@ -1,0 +1,332 @@
+---
+title: "读取内容详情"
+description: "读取一项内容及其输入字段，确认添加或修改设置时可传哪些值。"
+new: true
+---
+
+import { ApiPlayground } from 'src/shadcn/components/api-playground';
+import { TypeTable } from 'src/shadcn/components/type-table';
+
+读取一项内容及其输入字段，确认添加或修改设置时可传哪些值。
+
+## 快速指引
+
+### 必要条件
+
+在 Playground 中登录 Dot 并点击「获取授权」。通过脚本调用时，在 `Authorization` 请求头中以 `Bearer` 发送[个人 API 密钥](/docs/service/open/get_api)或 [OAuth 访问令牌](/docs/service/open/personal/create_oauth_client)。
+
+### 请求示例
+
+<ApiPlayground
+  endpoint="/api/authV2/open/studio/:contentId"
+  method="GET"
+  pathParams={{
+    "contentId": {
+      "type": "string",
+      "name": "内容 ID",
+      "example": "mindreset.post_it_note",
+      "required": true
+    }
+  }}
+  queryParams={{
+    "deviceId": {
+      "type": "string",
+      "description": "登录后可从设备列表选择，或手动输入序列号。省略时不按设备筛选。",
+      "name": "设备序列号"
+    },
+    "includeProfiles": {
+      "type": "boolean",
+      "name": "查询已保存的配置",
+      "description": "设为 true 时，查询当前账号为此内容保存的第三方配置。"
+    }
+  }}
+  auth={true}
+  defaultOpen={false}
+/>
+
+### 响应示例
+
+`HTTP 200`
+
+```json
+{
+  "contentId": "mindreset.post_it_note",
+  "name": "便利贴",
+  "categories": [
+    "REMINDER"
+  ],
+  "status": "RELEASED",
+  "inputFields": [
+    {
+      "key": "content",
+      "label": "内容",
+      "type": "TEXT_AREA",
+      "editable": true
+    }
+  ],
+  "supportsSavedConnection": false
+}
+```
+
+## 问题排查
+
+### 请求路径
+
+`/api/authV2/open/studio/:contentId`
+
+### 请求方法
+
+`GET`
+
+### 路径参数
+
+<TypeTable
+  type={{
+    "contentId": {
+      "type": "string",
+      "description": "内容工坊返回的内容 ID。使用接口返回的原值。",
+      "required": true
+    }
+  }}
+/>
+
+### 查询参数
+
+<TypeTable
+  type={{
+    "deviceId": {
+      "type": "string",
+      "description": "仅返回与此设备兼容的内容。省略时不按设备筛选。"
+    },
+    "includeProfiles": {
+      "type": "boolean",
+      "description": "设为 true 时，查询当前账号为此内容保存的第三方配置。"
+    }
+  }}
+/>
+
+### 请求结构
+
+此请求正文留空。
+
+### 响应结构
+
+<TypeTable
+  type={{
+    "contentId": {
+      "type": "string",
+      "description": "内容工坊返回的内容 ID。使用接口返回的原值。",
+      "required": true
+    },
+    "name": {
+      "type": "string",
+      "description": "显示名称。",
+      "required": true
+    },
+    "description": {
+      "type": "string",
+      "description": "简介。提供时返回。"
+    },
+    "categories": {
+      "type": "string[]",
+      "description": "内容所属的分类键。",
+      "required": true
+    },
+    "status": {
+      "type": "string",
+      "description": "内容发布状态，例如 RELEASED 或 TESTING。",
+      "required": true
+    },
+    "inputFields": {
+      "type": "object[]",
+      "description": "模板声明的输入项。字段类型决定还会返回哪些属性。",
+      "required": true,
+      "items": {
+        "key": {
+          "type": "string",
+          "description": "写入 settings 时使用的键。",
+          "required": true
+        },
+        "label": {
+          "type": "string",
+          "description": "输入项的界面名称。",
+          "required": true
+        },
+        "type": {
+          "type": "string",
+          "description": "输入类型，例如 TEXT、SELECT、NUMBER_PAD 或 IMAGE。",
+          "required": true
+        },
+        "description": {
+          "type": "string",
+          "description": "输入项的说明。"
+        },
+        "placeholder": {
+          "type": "string",
+          "description": "界面上的示例或占位文本。"
+        },
+        "autoFillPlaceholder": {
+          "type": "string | number",
+          "description": "界面根据设备或账号建议的占位值。"
+        },
+        "required": {
+          "type": "boolean",
+          "description": "是否必须提供此输入。"
+        },
+        "editable": {
+          "type": "boolean",
+          "description": "此字段能否通过 settings 直接写入。",
+          "required": true
+        },
+        "options": {
+          "type": "object[]",
+          "description": "选择型输入的候选项。",
+          "items": {
+            "value": {
+              "type": "string | number",
+              "description": "发送的值。",
+              "required": true
+            },
+            "label": {
+              "type": "string",
+              "description": "显示名称。",
+              "required": true
+            }
+          }
+        },
+        "default": {
+          "type": "string | number",
+          "description": "模板声明的默认值。"
+        },
+        "limit": {
+          "type": "integer",
+          "description": "模板声明的输入长度限制。"
+        },
+        "aspect": {
+          "type": "number[]",
+          "description": "图片字段的宽高比例。"
+        },
+        "providerId": {
+          "type": "string",
+          "description": "关联的第三方服务标识。"
+        },
+        "regex": {
+          "type": "string",
+          "description": "模板声明的文本匹配表达式。"
+        },
+        "availableRegion": {
+          "type": "string[]",
+          "description": "位置选项支持的区域。"
+        },
+        "status": {
+          "type": "string",
+          "description": "输入字段的发布状态。"
+        }
+      }
+    },
+    "supportsSavedConnection": {
+      "type": "boolean",
+      "description": "能否用已保存的第三方连接。",
+      "required": true
+    },
+    "savedConnections": {
+      "type": "object",
+      "description": "includeProfiles 为 true 且内容支持已保存的配置时返回。仅包含配置的 ID、名称和状态。",
+      "parameters": {
+        "defaultProfileId": {
+          "type": "UUID | null",
+          "description": "默认配置的 ID。没有默认配置时为 null。",
+          "required": true
+        },
+        "profiles": {
+          "type": "object[]",
+          "description": "当前账号为此内容对应的服务保存的配置。",
+          "required": true,
+          "items": {
+            "id": {
+              "type": "UUID",
+              "description": "配置 ID。传给 connection.profileId。",
+              "required": true
+            },
+            "name": {
+              "type": "string",
+              "description": "配置名称。",
+              "required": true
+            },
+            "status": {
+              "type": "\"saved\"",
+              "description": "已保存。",
+              "required": true
+            }
+          }
+        }
+      }
+    }
+  }}
+/>
+
+### 如何填写内容设置
+
+提交 settings 时，字段名和类型以 inputFields 为准。可以传 null 清除可选值。只对 editable 为 true 的字段直接提交值。
+
+如果详情返回 supportsSavedConnection: true，可以通过 connection 选择已保存的配置，也可以在自己的脚本里用 `{"mode":"custom","value":"YOUR_PROVIDER_VALUE"}` 提交该服务的凭据。凭据按条目加密保存。第三方 OAuth 账号授权仍需由账号持有人完成。
+
+若要通过脚本选择已保存的配置，请在此接口传入 `includeProfiles=true`，从 `savedConnections.profiles` 按名称找到配置，再将其 `id` 用作 `connection.profileId`。
+
+| 输入类型 | JSON 值 |
+| --- | --- |
+| `TEXT / TEXT_ASCII / TEXT_AREA` | 字符串。TEXT_ASCII 仅接受 ASCII 字符。 |
+| `NUMBER_PAD / DIAL_PAD` | 有限数字或普通十进制数字字符串。 |
+| `SELECT` | options 中某个选项的 value，保持其原始类型。 |
+| `DATE` | ISO 8601 日期或日期时间字符串。 |
+| `LOCATION_SELECT` | 字符串数组。 |
+| `LOCATION` | 包含 name 和 location 字符串的对象。 |
+| `IMAGE` | 本账号已上传图片的文件对象，接受 PNG、JPEG、GIF 和 WebP。 |
+| `API_KEY / DIDA_365 / THIRD_PARTY_APP` | 在 Dot 中关联服务，并通过 connection 选择可用配置。 |
+
+#### 图片文件字段
+
+先调用[上传内容图片](/docs/service/open/personal/manage-device/content/content-studio/upload-image)得到可用的图片文件对象。将返回值放入相应的 settings 字段。
+
+<TypeTable
+  type={{
+    "type": {
+      "type": "'cloud'",
+      "required": true
+    },
+    "key": {
+      "type": "string",
+      "description": "存储键，使用上传后返回的原值。",
+      "required": true
+    },
+    "name": {
+      "type": "string",
+      "description": "文件名。",
+      "required": true
+    },
+    "size": {
+      "type": "number",
+      "description": "文件大小，单位为字节。",
+      "required": true
+    },
+    "mime": {
+      "type": "string",
+      "description": "图片的 MIME 类型，例如 image/png。",
+      "required": true
+    }
+  }}
+/>
+
+### 响应说明
+
+| HTTP 状态 | 处理方法 |
+| --- | --- |
+| `400` | 核对路径、查询参数和正文中必填字段的取值。|
+| `401` | 重新获取网页授权，或检查密钥和访问令牌。|
+| `403` | 确认当前账号有权访问该设备。 |
+| `404 CONTENT_NOT_AVAILABLE` | 内容不可用。检查内容 ID、设备兼容性与地区。|
+| `404` | 检查设备序列号是否已注册。|
+| `429` | 按 `Retry-After` 指定的秒数等待。参见[请求限速](/docs/service/open/rate_limits)。|
+| `503 third_party_input_unavailable` | 暂时无法查询已保存的配置。稍后重试，或省略 includeProfiles 读取内容详情。 |
+
+通过 Dot 助手 调用 `dot_get_studio_content`。查询已保存的配置时，设置 `includeProfiles: true`。

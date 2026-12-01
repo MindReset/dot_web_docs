@@ -1,0 +1,70 @@
+---
+title: "内容"
+description: "发现适合设备的内容，并管理循环和固定列表。"
+new: true
+---
+
+发现适合设备的内容，并管理循环和固定列表。
+
+通过[搜索内容工坊](/docs/service/open/personal/manage-device/content/content-studio/search)或[按分类浏览](/docs/service/open/personal/manage-device/content/content-studio/browse)找到内容，再用[读取内容详情](/docs/service/open/personal/manage-device/content/content-studio/detail)确认输入字段。从[列出设备内容](/docs/service/open/personal/manage-device/content/list)取得列表版本 revision，再[添加设备内容](/docs/service/open/personal/manage-device/content/add)、修改设置或排程。要立即查看一条已添加的内容，可以[指定显示内容](/docs/service/open/personal/manage-device/content/display)。
+
+要从脚本更新文本、图像或画板的画面，请查看本节中的三个控制接口。先取得相应的条目标识，再传入相同的列表类型。
+
+要查看设备当前的画面，打开[获取设备状态](/docs/service/open/personal/manage-device/device_status_api)。
+
+<HrefInlineTOC prefix="/docs/service/open/personal/manage-device/content" />
+
+## 仅用 API 添加并修改设备内容
+
+准备一台绑定到自己账号或已共享给你的设备。首次获取[个人 API 密钥](/docs/service/open/get_api)或创建[个人 OAuth 客户端](/docs/service/open/personal/create_oauth_client)需要登录 Dot。把密钥或访问令牌保存在 `DOT_TOKEN` 中，后续步骤可直接调用 API。
+
+下面的命令使用 `curl` 和 `jq`。
+
+列出设备，确认目标后将结果里的 `id` 填入 `DOT_DEVICE_ID`。
+
+```bash
+DOT_API="https://dot.mindreset.tech/api/authV2/open"
+dot_request() {
+  dot_path="$1"
+  shift
+  curl --silent --show-error --fail-with-body "$DOT_API/$dot_path" \
+    -H "Authorization: Bearer $DOT_TOKEN" "$@"
+}
+
+dot_request devices
+DOT_DEVICE_ID="REPLACE_WITH_DEVICE_ID"
+```
+
+用同一个设备 ID 搜索兼容内容并读取详情。示例使用便利贴。按详情中返回的 `inputFields` 准备 `settings`。
+
+```bash
+dot_request studio/search --get --data-urlencode "deviceId=$DOT_DEVICE_ID" \
+  --data-urlencode "search=post_it_note"
+DOT_CONTENT_ID="mindreset.post_it_note"
+dot_request "studio/$DOT_CONTENT_ID" --get --data-urlencode "deviceId=$DOT_DEVICE_ID"
+```
+
+先读取同一台设备的循环列表版本，再把已配置的内容添加到列表。添加返回 `taskKey` 和新的 `revision`，供后续操作使用。
+
+```bash
+DOT_LIST="device/$DOT_DEVICE_ID/tasks/loop"
+DOT_REVISION="$(dot_request "$DOT_LIST" | jq -er .revision)"
+DOT_ADDED="$(dot_request "$DOT_LIST" -H "Content-Type: application/json" \
+  --data "$(jq -nc --arg r "$DOT_REVISION" --arg c "$DOT_CONTENT_ID" \
+    --arg text "我的第一张设备便利贴" \
+    '{revision:$r,contentId:$c,settings:{content:$text}}')")"
+```
+
+用添加返回的 `taskKey` 和 `revision` 修改刚创建的条目。最后重新列出内容，检查 `configs`。
+
+```bash
+DOT_TASK_KEY="$(printf '%s' "$DOT_ADDED" | jq -er .taskKey)"
+DOT_REVISION="$(printf '%s' "$DOT_ADDED" | jq -er .revision)"
+dot_request "$DOT_LIST/$DOT_TASK_KEY/settings" -H "Content-Type: application/json" \
+  --data "$(jq -nc --arg r "$DOT_REVISION" --arg text "已通过 API 更新" \
+    '{revision:$r,settings:{content:$text}}')"
+
+dot_request "$DOT_LIST"
+```
+
+要添加固定内容，将 loop 改为 fixed，读取固定列表的 revision，并填写 schedule。照片模板可以先[上传内容图片](/docs/service/open/personal/manage-device/content/content-studio/upload-image)。对于需要第三方账号授权的模板，请先在 Dot 中完成对应服务的授权。

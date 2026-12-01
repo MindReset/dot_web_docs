@@ -1,0 +1,78 @@
+---
+title: CrossLink 2.0
+new: true
+description: Read Pico で EPUB と TXT を読み、外部フォント、壁紙、スクリーンセーバー、時計、カレンダー、カスタムテーマを使えます。
+---
+
+Read Pico 向けにシステムを提供してくださった [DaisonChun](https://github.com/DaisonChun) と CrossLink コミュニティに感謝します。
+
+## はじめる前に
+
+十分に充電した Read Pico、デスクトップ版 Chrome または Edge を使えるパソコン、データ転送に対応した USB-C ケーブルを用意してください。端末のシリアルポートを使用しているほかのページ、書き込みツール、ターミナルを閉じます。
+
+インストールすると現在のシステムが置き換わり、設定が消去される場合があります。残したいデータを先に保存し、インストール画面の案内を読んでください。
+
+## 公式サイトからインストールする
+
+<Steps>
+<Step>
+
+### 公式サイトを開く
+
+パソコンの Chrome または Edge で [CrossLink 公式サイト](https://crosslink-reader.top/)を開き、「刷入CrossLink系统」（CrossLink システムを書き込む）に進みます。
+
+</Step>
+<Step>
+
+### 端末を選ぶ
+
+「选择设备型号」（端末を選択）で **小纸Pico**（Read Pico）を選びます。
+
+<CustomCloudImage osSrc="dot/docs/crosslink_1_1791685514531.png" alt="CrossLink 公式サイトで Read Pico を選択" />
+
+</Step>
+<Step>
+
+### CrossLink 2.0 を選ぶ
+
+インストールページで **CrossLink 2.0** を選びます。EPUB と TXT の読書に加え、外部フォント、壁紙、スクリーンセーバー、時計、カレンダー、カスタムテーマを利用できます。
+
+利用できるシステムとバージョン番号は公式サイトで確認してください。
+
+<CustomCloudImage osSrc="dot/docs/crosslink_2_select_1796114246462.png" alt="Read Pico のシステム選択欄で CrossLink 2.0 を選ぶ" />
+
+</Step>
+<Step>
+
+### 端末を接続してインストールする
+
+インストール欄に **小纸Pico CrossLink 2.0**（Read Pico CrossLink 2.0）と表示されていることを確認します。USB データケーブルで Read Pico をパソコンに接続し、「刷入全量包」（システム全体を書き込む）を押します。ブラウザの一覧で Read Pico のシリアルポートを選び、「接続」を押してください。端末名が **USB JTAG** と表示される場合があります。
+
+どの項目か分からない場合は、いったん一覧を閉じて端末を抜き差しし、新しく表示されるポートを確認してください。
+
+<CustomCloudImage osSrc="dot/docs/crosslink_2_flash_1796114246462.png" alt="CrossLink 2.0 の全体インストールボタンとバージョン情報" />
+
+</Step>
+<Step>
+
+### 完了するまで待つ
+
+ページ下部に進捗が表示されます。USB 接続とページを開いた状態を保ち、ケーブルを抜いたり、ページを閉じたり、パソコンをスリープさせたりしないでください。
+
+完了の表示を待ち、ページの案内に従って端末を再起動します。Read Pico に CrossLink 2.0 の画面が表示されることを確認してください。
+
+</Step>
+</Steps>
+
+## プロジェクトのソースコード
+
+CrossLink のリポジトリを Fork して開発できます。Read Pico のインストールと更新には、[公式サイト](https://crosslink-reader.top/)が案内する対応バージョンと手順を使用してください。
+
+<GithubInfo owner="DaisonChun" repo="crosslink" />
+
+## インストールと使用のヘルプ
+
+<Cards>
+  <Card href="/docs/read_0/faq/firmware_install" title="インストールと使用に関するよくある質問">SD カード、シリアル接続、インストール後に動作が遅い・画面が固まる場合の対処方法。</Card>
+  <Card href="/docs/read_0/firmware" title="公式デモシステムに戻す">「自分だけのシステムを作る」のビルドと書き込み手順で、公式デモシステムに戻せます。</Card>
+</Cards>

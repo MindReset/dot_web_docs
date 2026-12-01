@@ -1,0 +1,271 @@
+---
+title: Device Settings
+---
+
+import { ApiPlayground } from 'src/shadcn/components/api-playground';
+import { TypeTable } from 'src/shadcn/components/type-table';
+
+Use the Device Settings API to read or update settings for a device owned by the authenticated API key user. Writes use `POST`; omitted fields stay unchanged.
+
+## Quick Guide
+
+### Prerequisites
+
+1. In the Playground, sign in to Dot and select **Authorize**. In a script, use a [personal API key](/docs/service/open/get_api) or an [OAuth access token](/docs/service/open/personal/create_oauth_client) as a Bearer token.
+2. Have the [serial number](/docs/service/open/personal/manage-device/get_device_id) of a device linked to your account.
+
+### Request Examples
+
+#### Read Settings
+
+<ApiPlayground
+	baseUrl="https://dot.mindreset.tech"
+	endpoint="/api/authV2/open/device/:deviceId/settings"
+	method="GET"
+	pathParams={{
+		deviceId: {
+			type: 'string',
+			required: true,
+			name: 'Device serial number',
+		},
+	}}
+	auth={true}
+	defaultOpen={false}
+/>
+
+#### Update Settings
+
+To update the sleep window, choose whether to enable it and set both times. Choose different start and end times in the device's time zone. Leave all three fields unset to keep the current sleep window.
+
+<ApiPlayground
+	baseUrl="https://dot.mindreset.tech"
+	endpoint="/api/authV2/open/device/:deviceId/settings"
+	method="POST"
+	pathParams={{
+		deviceId: {
+			type: 'string',
+			required: true,
+			name: 'Device serial number',
+		},
+	}}
+	bodyParams={{
+		alias: { type: 'string', name: 'Device name', example: 'Office Dot' },
+		location: { type: 'string', name: 'Device location', example: 'Desk' },
+		timezone: { type: 'string', name: 'Time zone', example: 'Asia/Shanghai' },
+		'interval.powerMs': { type: 'number', name: 'Switching interval on external power (ms)', step: 60000, min: 60000, max: 43200000, example: 900000 },
+		'interval.batteryMs': { type: 'number', name: 'Switching interval on battery power (ms)', step: 60000, min: 60000, max: 43200000, example: 10800000 },
+		'sleep.enabled': { type: 'boolean', name: 'Sleep window', example: true },
+		'sleep.start': { type: 'datetime', formats: ['time'], name: 'Sleep start time', example: '23:00' },
+		'sleep.end': { type: 'datetime', formats: ['time'], name: 'Sleep end time', example: '07:00' },
+	}}
+	bodyFieldsTogether={[[ 'sleep.enabled', 'sleep.start', 'sleep.end' ]]}
+	auth={true}
+	defaultOpen={false}
+/>
+
+### Response Example
+
+#### Read Settings
+
+```json
+{
+  "deviceId": "ABCD1234ABCD",
+  "alias": "Office Dot",
+  "location": "Desk",
+  "timezone": "Asia/Shanghai",
+  "interval": {
+    "powerMs": 900000,
+    "batteryMs": 10800000
+  },
+  "sleep": {
+    "enabled": true,
+    "start": "23:00",
+    "end": "07:00"
+  }
+}
+```
+
+#### Update Settings
+
+```json
+{
+  "message": "Settings saved for device ABCD1234ABCD."
+}
+```
+
+## Troubleshooting
+
+### Endpoint
+
+`/api/authV2/open/device/:deviceId/settings`
+
+### Method
+
+`GET` / `POST`
+
+### Path Parameters
+
+<TypeTable
+  type={{
+    "deviceId": {
+      "type": "string",
+      "description": "Device serial number.",
+      "required": true
+    }
+  }}
+/>
+
+### Request Schema
+
+`GET` has no request body. With `POST`, send the fields you want to change.
+
+<TypeTable
+	type={{
+		alias: {
+			description: 'Name shown in the device list, up to 100 characters. Omit to keep the current name; explicitly send an empty value to clear it.',
+			type: 'string | null',
+		},
+		location: {
+			description: 'Label for where the device is placed, up to 100 characters. Omit to keep the current label; explicitly send an empty value to clear it.',
+			type: 'string | null',
+		},
+		timezone: {
+			description: 'Local timezone used for schedules. Choose an identifier returned by the List Timezones API.',
+			type: 'string',
+		},
+		interval: {
+			description: 'How often the device refreshes content or wakes to check for updates.',
+			type: 'object',
+			parameters: {
+				powerMs: {
+					description: 'Automatic content switching interval on external power, in whole-minute multiples of 60,000 milliseconds. The minimum depends on the model; see the table below.',
+					type: 'number',
+				},
+				batteryMs: {
+					description: 'Automatic wake and content switching interval on battery power, in whole-minute multiples of 60,000 milliseconds. The minimum depends on the model; see the table below.',
+					type: 'number',
+				},
+			},
+		},
+		sleep: {
+			description: 'Daily sleep window in the device timezone. An end time earlier than the start time falls on the following day.',
+			type: 'object',
+			parameters: {
+				enabled: {
+					description: 'Enables or disables the daily sleep window.',
+					type: 'boolean',
+					required: true,
+				},
+				start: {
+					description: 'Time the device enters sleep, in local 24-hour HH:mm format.',
+					type: 'string',
+					required: true,
+				},
+				end: {
+					description: 'Time the device wakes, in local 24-hour HH:mm format. Must differ from the sleep start time.',
+					type: 'string',
+					required: true,
+				},
+			},
+		},
+	}}
+/>
+
+#### Automatic switching intervals
+
+| Device | External power | Battery power |
+| --- | --- | --- |
+| Quote/0 | 1 minute–12 hours | 1 minute–12 hours |
+
+These ranges apply to automatic switching. Manual refresh is not limited by this interval. Settings requests outside the range are rejected.
+
+#### Timezones
+
+The `timezone` field only accepts keys returned by the Get Timezones API. See the Get Timezones page for the current server-supported timezone list.
+
+### Response Schema
+
+The read response contains the device serial number, name, location, timezone, automatic switching intervals, and `sleep` schedule. If no `sleep` schedule is set, `sleep` is `null`. The update response returns `message` to report whether the settings were saved and sent to the device or will take effect when it next wakes.
+
+#### GET
+
+<TypeTable
+  type={{
+    "deviceId": {
+      "type": "string",
+      "description": "Device serial number.",
+      "required": true
+    },
+    "alias": {
+      "type": "string | null",
+      "description": "Device name.",
+      "required": true
+    },
+    "location": {
+      "type": "string | null",
+      "description": "Device location.",
+      "required": true
+    },
+    "timezone": {
+      "type": "string",
+      "description": "IANA time zone.",
+      "required": true
+    },
+    "interval": {
+      "type": "object",
+      "description": "Automatic switching intervals in milliseconds.",
+      "required": true,
+      "parameters": {
+        "powerMs": {
+          "type": "number",
+          "required": true
+        },
+        "batteryMs": {
+          "type": "number",
+          "required": true
+        }
+      }
+    },
+    "sleep": {
+      "type": "object | null",
+      "description": "Device sleep window, or null if none is set.",
+      "required": true,
+      "parameters": {
+        "enabled": {
+          "type": "boolean",
+          "required": true
+        },
+        "start": {
+          "type": "string (HH:mm)",
+          "required": true
+        },
+        "end": {
+          "type": "string (HH:mm)",
+          "required": true
+        }
+      }
+    }
+  }}
+/>
+
+#### POST
+
+<TypeTable
+  type={{
+    "message": {
+      "type": "string",
+      "description": "Result of saving and syncing the settings.",
+      "required": true
+    }
+  }}
+/>
+
+### Status Codes
+
+| HTTP status code | Description |
+| --- | --- |
+| `400` | Check the device serial number and the settings you sent. |
+| `401` | Grant web access again, or check the API key and OAuth access token. |
+| `403` | Check that your account can access this device. |
+| `404` | Check that the device serial number is registered. |
+| `429` | Wait for the number of seconds in `Retry-After`. |

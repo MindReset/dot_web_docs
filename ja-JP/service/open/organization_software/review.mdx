@@ -9,12 +9,13 @@ import { TypeTable } from 'src/shadcn/components/type-table';
 
 [正式版を審査に提出](/docs/service/open/organization_software/publish)した後は、組織の「ソフトウェア」からバージョンを開いて進捗を確認できます。組織の認証情報で[バージョンの詳細を取得](/docs/service/open/organization_software/organization_versions)することもできます。審査を通過すると正式版は自動で公開されます。
 
-## ウェブサイトで審査に対応する
+## クイックガイド
 
-- **審査待ち**。正式版の下書きから「審査に提出」を選ぶと、この状態になります。取り下げると下書きに戻ります。
-- **要修正**。審査コメントを確認し、「修正して再提出」を選びます。リリースノートを編集し、ファイルを保持または差し替えて同じバージョンを提出できます。
+### 必要条件
 
-## 組織 API で再提出する
+フォームでは Dot にログインしてアクセスを許可します。コードから呼び出す場合は、`Authorization` ヘッダーに[組織用 API キーまたは OAuth アクセストークン](/docs/service/open/organization/credentials)を `Bearer` として送信します。
+
+### リクエスト例
 
 正式版が `rejected` になった場合は、[バージョンの詳細](/docs/service/open/organization_software/organization_versions)で `reviewReason`、`id`、今回の `reviewId` を確認します。元の `firmwareId` と `version` でアップロードを準備します。詳細の `id` を `revision.versionId` に、今回の審査 ID を `revision.reviewId` に指定します。
 
@@ -55,7 +56,45 @@ import { TypeTable } from 'src/shadcn/components/type-table';
   }}
 />
 
-### リクエストボディ
+### レスポンス例
+
+既存ファイルをそのまま使う場合、アップロードの準備は以下のレスポンスを返します。確定すると、同じバージョンに新しい審査 ID が発行されます。
+
+```json
+{
+  "uploadId": "000000000000000000000102",
+  "expiresAt": "2030-01-01T00:15:00.000Z",
+  "uploads": {}
+}
+```
+
+これらの例はレスポンスの一部です。
+
+再提出を完了すると、同じバージョンが審査待ちになります。
+
+```json
+{
+  "id": "000000000000000000000104",
+  "firmwareId": "000000000000000000000101",
+  "version": "1.2.0",
+  "status": "RELEASED",
+  "state": "pending",
+  "reviewId": "00000000-0000-4000-8000-000000000106"
+}
+```
+
+## トラブルシューティング
+
+### リクエストパス
+
+- `POST` `/api/authV2/organization/software/upload`
+- `POST` `/api/authV2/organization/software/upload/complete`
+
+### メソッド
+
+`POST`
+
+### リクエスト構造
 
 <TypeTable
   type={{
@@ -130,4 +169,20 @@ import { TypeTable } from 'src/shadcn/components/type-table';
   }}
 />
 
+### レスポンス構造
+
 新しい `uploadId` を受け取ったら、[アップロード手順](/docs/service/open/organization_software/upload)に従って `uploads` のファイルをアップロードし、完了リクエストを送ります。`409 ORGANIZATION_SOFTWARE_STATE_CHANGED` が返った場合は、詳細を取得し直し、現在の `reviewId` を使います。
+
+### レスポンスコード
+
+| HTTP ステータス | 対処方法 |
+| --- | --- |
+| `401 / 403` | 組織のアクセスを再許可するか、組織用の認証情報とスコープを確認します。 |
+| `404` | ソフトウェア ID、バージョン ID、公開状態を確認します。 |
+| `409` | バージョンの詳細を再取得し、現在の状態を確認してから再試行します。 |
+| `429` | `Retry-After` に指定された秒数だけ待ってから再試行します。 |
+
+### ウェブサイトで審査に対応する
+
+- **審査待ち**。正式版の下書きから「審査に提出」を選ぶと、この状態になります。取り下げると下書きに戻ります。
+- **要修正**。審査コメントを確認し、「修正して再提出」を選びます。リリースノートを編集し、ファイルを保持または差し替えて同じバージョンを提出できます。

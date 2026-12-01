@@ -1,0 +1,194 @@
+---
+title: "List device content"
+description: "Read the loop or fixed list to get item keys, settings, and schedules. Call this endpoint before changing the list."
+new: true
+---
+
+import { ApiPlayground } from 'src/shadcn/components/api-playground';
+import { TypeTable } from 'src/shadcn/components/type-table';
+
+Read the loop or fixed list to get item keys, settings, and schedules. Call this endpoint before changing the list.
+
+## Quick Guide
+
+### Prerequisites
+
+1. In the Playground, sign in to Dot and select **Authorize**. In a script, use a [personal API key](/docs/service/open/get_api) or an [OAuth access token](/docs/service/open/personal/create_oauth_client) as a Bearer token.
+2. Get the [serial number](/docs/service/open/personal/manage-device/get_device_id) for a device you can control.
+
+### Request Examples
+
+<ApiPlayground
+  endpoint="/api/authV2/open/device/:deviceId/tasks/:taskType"
+  method="GET"
+  pathParams={{
+    "deviceId": {
+      "type": "string",
+      "name": "Device serial number",
+      "required": true
+    },
+    "taskType": {
+      "type": "select",
+      "required": true,
+      "name": "Content list",
+      "default": "loop",
+      "options": [
+        {
+          "value": "loop",
+          "label": "Loop list"
+        },
+        {
+          "value": "fixed",
+          "label": "Fixed list"
+        }
+      ]
+    }
+  }}
+  auth={true}
+  defaultOpen={false}
+/>
+
+### Response Example
+
+`HTTP 200`
+
+```json
+{
+  "revision": "0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef",
+  "items": [
+    {
+      "taskKey": "q3Ck109u5Lfm",
+      "contentId": "mindreset.post_it_note",
+      "name": "Note",
+      "position": 0,
+      "configs": {},
+      "schedule": null,
+      "editable": true
+    }
+  ]
+}
+```
+
+## Troubleshooting
+
+### Endpoint
+
+`/api/authV2/open/device/:deviceId/tasks/:taskType`
+
+### Method
+
+`GET`
+
+### Path Parameters
+
+<TypeTable
+  type={{
+    "deviceId": {
+      "type": "string",
+      "description": "Serial number of a device the caller can access.",
+      "required": true
+    },
+    "taskType": {
+      "type": "\"loop\" | \"fixed\"",
+      "description": "Choose the loop or fixed list.",
+      "required": true
+    }
+  }}
+/>
+
+### Request Schema
+
+Leave the request body empty.
+
+To update Text, Image, or Canvas content, use the `taskKey` from this list and keep the same list type.
+
+### Response Schema
+
+<TypeTable
+  type={{
+    "revision": {
+      "type": "string",
+      "description": "Latest revision from the device content list. A string of 64 lowercase hexadecimal characters.",
+      "required": true
+    },
+    "items": {
+      "type": "object[]",
+      "description": "Items in device list order.",
+      "required": true,
+      "items": {
+        "taskKey": {
+          "type": "string",
+          "description": "Unique key within this list. Use it to update, remove, or display this item.",
+          "required": true
+        },
+        "contentId": {
+          "type": "string | null",
+          "description": "Content Studio ID. Combined items return null.",
+          "required": true
+        },
+        "name": {
+          "type": "string | null",
+          "description": "Display name of the item, or null when unnamed.",
+          "required": true
+        },
+        "position": {
+          "type": "integer",
+          "description": "Zero-based position in the current list.",
+          "required": true
+        },
+        "configs": {
+          "type": "object",
+          "description": "Readable template inputs.",
+          "required": true
+        },
+        "schedule": {
+          "type": "object | null",
+          "description": "Schedule for a fixed item. Loop items return null.",
+          "required": true,
+          "parameters": {
+            "startTime": {
+              "type": "string",
+              "description": "Start time in the device timezone, formatted as 24-hour HH:mm.",
+              "required": true
+            },
+            "durationSeconds": {
+              "type": "integer",
+              "description": "Duration in seconds, from 1 to 86,400. The window can span midnight.",
+              "required": true
+            },
+            "weekdays": {
+              "type": "integer[]",
+              "description": "One to seven weekdays. Monday is 1 and Sunday is 7. Use weekdays or date, or omit both to repeat daily."
+            },
+            "date": {
+              "type": "string",
+              "description": "Device-local date for a one-time schedule, in YYYY-MM-DD format."
+            },
+            "timezone": {
+              "type": "string",
+              "description": "IANA timezone of the device.",
+              "required": true
+            }
+          }
+        },
+        "editable": {
+          "type": "boolean",
+          "description": "Whether this item can be changed through the content management API. Combined items return false.",
+          "required": true
+        }
+      }
+    }
+  }}
+/>
+
+### Status Codes
+
+| HTTP status | What to do |
+| --- | --- |
+| `400` | Check the values of required path, query, or body fields. |
+| `401` | Renew web authorization or check your API key or access token. |
+| `403` | Check that your account can access this device. |
+| `404` | Check that the device serial number is registered. |
+| `429` | Wait for the number of seconds in `Retry-After`. See [API rate limits](/docs/service/open/rate_limits). |
+
+Use `dot_list_device_content` with Dot Assistant.

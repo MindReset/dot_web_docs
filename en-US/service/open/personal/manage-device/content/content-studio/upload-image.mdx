@@ -1,0 +1,116 @@
+---
+title: "Upload a content image"
+description: "Upload a local image for a Content Studio template and get a file object you can use in its image field."
+new: true
+---
+
+import { ApiPlayground } from 'src/shadcn/components/api-playground';
+import { TypeTable } from 'src/shadcn/components/type-table';
+
+Upload a local image for a Content Studio template and get a file object you can use in its image field.
+
+## Quick Guide
+
+### Prerequisites
+
+In the Playground, sign in to Dot and select **Authorize**. In a script, use a [personal API key](/docs/service/open/get_api) or an [OAuth access token](/docs/service/open/personal/create_oauth_client) as a Bearer token.
+
+### Request Examples
+
+<ApiPlayground
+  endpoint="/api/authV2/open/studio/images/upload"
+  method="POST"
+  bodyParams={{
+    "image": {
+      "type": "file",
+      "required": true,
+      "name": "Image file",
+      "fileAs": "base64",
+      "accept": "image/png,image/jpeg,image/gif,image/webp",
+      "maxBytes": 3145728
+    }
+  }}
+  auth={true}
+/>
+
+### Response Example
+
+`HTTP 201`
+
+```json
+{
+  "type": "cloud",
+  "key": "dot/user/0123456789abcdef01234567/studio/open-api/example.png",
+  "name": "example.png",
+  "size": 32000,
+  "mime": "image/png"
+}
+```
+
+## Troubleshooting
+
+### Endpoint
+
+`/api/authV2/open/studio/images/upload`
+
+### Method
+
+`POST`
+
+### Request Schema
+
+<TypeTable
+  type={{
+    "image": {
+      "type": "string",
+      "description": "Standard Base64 for a PNG, JPEG, GIF, or WebP image. Omit the data: prefix. The file can be up to 3 MiB, with width and height up to 4096 pixels.",
+      "required": true
+    }
+  }}
+/>
+
+### Response Schema
+
+<TypeTable
+  type={{
+    "type": {
+      "type": "'cloud'",
+      "description": "File type.",
+      "required": true
+    },
+    "key": {
+      "type": "string",
+      "description": "File storage key.",
+      "required": true
+    },
+    "name": {
+      "type": "string",
+      "description": "File name.",
+      "required": true
+    },
+    "size": {
+      "type": "integer",
+      "description": "File size in bytes.",
+      "required": true
+    },
+    "mime": {
+      "type": "string",
+      "description": "Image MIME type.",
+      "required": true
+    }
+  }}
+/>
+
+Pass the entire object as the image field value, for example in `settings.image`, when you [add device content](/docs/service/open/personal/manage-device/content/add) or [update content](/docs/service/open/personal/manage-device/content/settings). Get the field name from `inputFields` in [Read content details](/docs/service/open/personal/manage-device/content/content-studio/detail).
+
+### Status Codes
+
+| Status | What to do |
+| --- | --- |
+| `400 CONTENT_INVALID_IMAGE` | Check the image format, size, and dimensions. |
+| `401` | Renew authorization or check your API key and access token. |
+| `403` | Your account does not have access to this endpoint. |
+| `429` | Wait as indicated by `Retry-After` and try again. |
+| `503 CONTENT_IMAGE_UPLOAD_FAILED` | The image was not saved. Retry the upload. |
+
+[API rate limits](/docs/service/open/rate_limits) · Use `dot_upload_studio_image` with Dot Assistant.

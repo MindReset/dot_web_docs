@@ -1,0 +1,476 @@
+---
+title: 画像内容を制御
+---
+
+import Link from 'fumadocs-core/link';
+import { Tab, Tabs } from 'fumadocs-ui/components/tabs';
+import { ApiPlayground } from 'src/shadcn/components/api-playground';
+import { TypeTable } from 'src/shadcn/components/type-table';
+
+## クイックガイド
+
+### 必要条件
+
+1. Playground では Dot にログインして「アカウントで認証」を選択します。スクリプトでは、[個人用 API キー](/docs/service/open/get_api)または [OAuth アクセストークン](/docs/service/open/personal/create_oauth_client)を Bearer トークンとして送信します。
+2. 操作できるデバイスの[シリアル番号](/docs/service/open/personal/manage-device/get_device_id)を取得します。
+3. デバイスが電源に接続されていること
+4. デバイスがネットワークに接続されていること
+5. [コンテンツを追加](/docs/service/open/personal/manage-device/content/add)で `mindreset.image_api` をデバイスのループリストまたは固定リストに追加します。追加するときに、項目の設定に Dot API キーを入力する必要はありません。
+
+<Callout type="info" title="Image API の用途">
+	Image API は、ポスター、スクリーンショット、ダッシュボード、お気に入りの画像をデバイスに送ります。すでに完成したビジュアルを、そのまま表示したい場合に向いています。
+</Callout>
+
+<Callout type="info" title="コンテンツリストと表示タイミング">
+	更新するコンテンツをループリストまたは固定リストから選びます。指定しない場合はループリストを使用します。タスク識別子は選択したリスト内だけで検索し、省略時はそのリストの最初の対応する API コンテンツを更新します。
+
+	ループリストでは即時表示を有効にすると、オンラインのデバイスへ更新を要求します。バッテリー駆動でスリープ中の場合は保存し、自動起動時に取得します。固定リストでは [固定スケジュール](/docs/service/open/personal/manage-device/content/schedule)に従い、現在表示中でも次回の予定された更新を待ちます。API は時間設定を変更しません。詳しくは<Link href="/docs/quote_0/faq/refresh_timing">時間の仕組み</Link>をご覧ください。
+</Callout>
+
+<Callout type="info" title="画像入力について">
+	表示する画像を PNG Base64 データまたは完全なオンライン `http(s)` 画像 URL で送信します。PNG Base64 は裸の Base64、または `data:image/png;base64,` プレフィックス付きの形式を使用でき、デコード後のサイズは最大 3MB です。リモート画像 URL は匿名で直接アクセスでき、認証や特別な Referer を必要とせず、URL 長は 2048 文字以内、レスポンス本文は最大 3MB で、`image/*` を直接返す必要があります。
+</Callout>
+
+<Callout type="info" title="デバッグ用のテスト画像 URL">
+	以下の URL は現時点で匿名アクセス可能で、Image API で利用できる画像コンテンツを返します。
+
+	- `https://placehold.co/600x400/png`
+	- `https://httpbin.org/image/png`
+
+	自分の画像 URL が使えるか先に確認したい場合は、次を実行してください。
+
+	```bash
+	curl -I 'https://your-image-url'
+	```
+
+	通常は少なくとも次の 2 点を確認してください。
+
+	- HTTP ステータスコードが `200`
+	- `Content-Type` が `image/*` であること。例: `image/png`、`image/jpeg`
+</Callout>
+
+即時更新はデバイスごとに 2 秒に 1 回までです。`429` が返った場合は、`Retry-After` が示す秒数だけ待ってから再試行してください。詳しくは [API のレート制限](/docs/service/open/rate_limits)をご覧ください。
+
+### リクエスト例
+
+<ApiPlayground
+	baseUrl="https://dot.mindreset.tech"
+	endpoint="/api/authV2/open/device/:deviceId/image"
+	method="POST"
+	pathParams={{
+		deviceId: {
+			type: 'string',
+			required: true,
+			name: 'デバイスシリアル番号',
+		},
+	}}
+	bodyParams={{
+		taskType: {
+			type: 'select',
+			name: 'コンテンツリスト',
+			default: 'loop',
+			description: '更新するコンテンツのリスト。ループリストまたは固定リストを選び、省略時はループリストを使用します。',
+			options: [
+				{ value: 'loop', label: 'ループリスト' },
+				{ value: 'fixed', label: '固定リスト' },
+			],
+		},
+		refreshNow: {
+			type: 'boolean',
+			name: '内容を即時表示するか',
+			description: 'ループリストでは、有効にすると即時表示を要求し、無効にすると保存のみ行います。固定リストではこの設定に関係なく、現在表示中でも次回の予定された更新を待ちます。',
+			default: true,
+		},
+		taskKey: {
+			type: 'string',
+			name: 'タスク識別子',
+			description:
+				'選択したリストの一覧 API で取得したタスク識別子。省略すると、そのリストの最初の対応する API コンテンツを更新します。ほかのリストは検索しません。',
+		},
+		taskAlias: {
+			type: 'string',
+			name: 'タスク別名',
+			description:
+				'デバイスタスク一覧で複数の Image API コンテンツを区別するために使います。表示画像には影響しません。',
+		},
+		image: {
+			type: 'textarea',
+			required: true,
+			name: 'PNG Base64 画像データ（最大 3MB）または http(s) 画像 URL',
+		},
+		link: {
+			type: 'string',
+			name: 'タッチ操作時の遷移リンク',
+		},
+		border: {
+			type: 'select',
+			name: '画面枠の色',
+			default: 0,
+			options: [
+				{ value: 0, label: '白' },
+				{ value: 1, label: '黒' },
+			],
+		},
+		ditherType: {
+			type: 'select',
+			name: 'ディザ種別',
+			default: 'DIFFUSION',
+			options: [
+				{ value: 'DIFFUSION', label: '誤差拡散' },
+				{ value: 'ORDERED', label: '順序ディザ' },
+				{ value: 'NONE', label: 'なし' },
+			],
+		},
+		ditherKernel: {
+			type: 'select',
+			name: 'ディザアルゴリズム',
+			default: 'FLOYD_STEINBERG',
+			options: [
+				{ value: 'THRESHOLD' },
+				{ value: 'ATKINSON' },
+				{ value: 'BURKES' },
+				{ value: 'FLOYD_STEINBERG' },
+				{ value: 'SIERRA2' },
+				{ value: 'STUCKI' },
+				{ value: 'JARVIS_JUDICE_NINKE' },
+				{ value: 'DIFFUSION_ROW' },
+				{ value: 'DIFFUSION_COLUMN' },
+				{ value: 'DIFFUSION_2D' },
+			],
+		},
+	}}
+	auth={true}
+	defaultOpen={false}
+/>
+
+#### 固定リストのコンテンツを更新する
+
+固定リストを取得し、レスポンスから `IMAGE_API` コンテンツを探して、その `key` を `taskKey` として使います。
+
+```bash
+curl 'https://dot.mindreset.tech/api/authV2/open/device/{{deviceId}}/fixed/list' \
+  -H 'Authorization: Bearer dot_app_{{apiKey}}'
+```
+
+同じ書き込み API に、`taskType: "fixed"` と取得した `taskKey` をリクエストのトップレベルで送ります。次のリクエストは保存のみを行い、`refreshNow: true` でも固定コンテンツを早めに表示・更新しません。
+
+```bash
+curl -X POST 'https://dot.mindreset.tech/api/authV2/open/device/{{deviceId}}/image' \
+  -H 'Authorization: Bearer dot_app_{{apiKey}}' \
+  -H 'Content-Type: application/json' \
+  -d '{
+  "taskType": "fixed",
+  "taskKey": "{{taskKey}}",
+  "refreshNow": true,
+  "image": "https://placehold.co/600x400/png"
+}'
+```
+
+### レスポンス例
+
+以下はループコンテンツを即時表示した場合のレスポンス例です。
+
+```json
+{
+	"message": "デバイス ABCD1234ABCD 画像 API コンテンツが切り替わりました。"
+}
+```
+
+## トラブルシューティング
+
+### リクエストパス
+
+`/api/authV2/open/device/:deviceId/image`
+
+### メソッド
+
+`POST`
+
+### パスパラメータ
+
+<TypeTable
+  type={{
+    "deviceId": {
+      "type": "string",
+      "required": true,
+      "description": "デバイスのシリアル番号。"
+    }
+  }}
+/>
+
+### リクエスト構造
+
+<TypeTable
+	type={{
+		taskType: {
+			description: '更新するコンテンツのリスト。ループリストまたは固定リストを選び、省略時はループリストを使用します。',
+			type: "'loop' | 'fixed'",
+			default: 'loop',
+		},
+		refreshNow: {
+			description: 'ループリストでは、有効にすると即時表示を要求し、無効にすると保存のみ行います。固定リストではこの設定に関係なく、現在表示中でも次回の予定された更新を待ちます。',
+			type: 'bool',
+			default: 'true',
+		},
+		image: {
+			description:
+				'画面に表示する 296px×152px の画像。PNG Base64（デコード後最大 3MB）または完全な http(s) 画像 URL を指定します。Base64 は data:image/png;base64, プレフィックス付きでも指定できます。リモート URL は匿名アクセス可能、2048 文字以内で、3MB 以内の image/* レスポンスを直接返す必要があります。',
+			type: 'string',
+			required: true,
+		},
+		link: {
+			description: 'タッチ操作時に開くリンク。ウェブ URL またはアプリ用の URL スキームを指定できます。',
+			type: 'string',
+		},
+		border: {
+			description: '画面の枠色。白または黒を選べます。',
+			type: 'number',
+			default: '0',
+		},
+		ditherType: {
+			description: '画像の階調を表現する方法。誤差拡散、順序ディザ、ディザなしから選べます。',
+			type: 'string',
+			default: 'DIFFUSION',
+		},
+		ditherKernel: {
+			description:
+				'ディザ処理に使うアルゴリズム。画像に合わせて選べます。',
+			type: 'string',
+			default: 'FLOYD_STEINBERG',
+		},
+		taskKey: {
+			description:
+				'選択したリストの一覧 API で取得したタスク識別子。省略すると、そのリストの最初の対応する API コンテンツを更新します。ほかのリストは検索しません。',
+			type: 'string',
+		},
+		taskAlias: {
+			description:
+				'デバイスタスク一覧に表示するタスク別名です。同じ API 種別の複数コンテンツを区別できます。文字列または数値を指定でき、最大 100 文字です。省略すると既存の別名を維持し、空文字列または空の値を送ると別名を消去します。',
+			type: 'string | number',
+		},
+	}}
+/>
+
+### レスポンス構造
+
+このエンドポイントは HTTP ステータスコードでリクエスト結果を表します。JSON レスポンス本文は `message` のみを含みます。
+
+<TypeTable
+	type={{
+		message: {
+			description: '処理結果やエラーの内容。',
+			type: 'string',
+			required: true,
+		},
+	}}
+/>
+
+### レスポンスコード
+
+| HTTP ステータス | 意味             | 説明                                                                                                               |
+| :-------------- | :--------------- | :----------------------------------------------------------------------------------------------------------------- |
+| `200`           | 成功             | デバイスの画像 API コンテンツを切り替え／データ更新（ただし表示は切り替わっていない）                              |
+| `400`           | パラメータ不正   | コンテンツリストの種類が無効／デバイス ID の欠如または形式不正／画像形式が無効／画面の枠色が無効／ディザ種別またはアルゴリズムが無効 |
+| `403`           | 権限不足         | 当該デバイスを操作する権限がありません                                                                             |
+| `404`           | 未検出           | デバイスが存在しない・未登録／選択したリストに対応する API コンテンツがない、またはタスク識別子がそのコンテンツを示していない                                           |
+| `500`           | デバイス応答失敗 | 画像 API コンテンツの切替に失敗                                                                                    |
+
+### リストと表示タイミングの確認
+
+- `400`：`taskType` には `loop` または `fixed` を指定してください。
+- `404`：一覧取得と書き込みで同じ `taskType` を使い、そのリスト内の対応する API コンテンツの `taskKey` を指定してください。`taskType` の省略時はループリストを選択します。
+- 固定コンテンツの保存後も画面が変わらない場合：固定スケジュールを確認し、次回の予定された更新を待ってください。`refreshNow: true` でも固定コンテンツは即時更新されません。
+
+### 参考ユースケース
+
+1. シンプル画像（**即時表示しない**）
+
+<CustomCloudImage osSrc="dot/docs/陰影_1754129505817.png" alt="実際の効果" />
+
+<Tabs items={['cURL']}>
+  <Tab value="cURL">
+    ```bash
+    curl -X POST \
+		  https://dot.mindreset.tech/api/authV2/open/device/{{deviceId}}/image \
+      -H 'Authorization: Bearer dot_app_UlSpzXNEXhYZIAFakHLCkMVVBLbsBIWxaRMVaJZGUOYKhDoDRZwLLvLujAIwQxbY' \
+      -H 'Content-Type: application/json' \
+      -d '{
+        "refreshNow": false,
+        "image": "{{PNG Base64 画像データ（最大 3MB）または http(s) 画像 URL}}",
+        "link": "https://dot.mindreset.tech",
+        "border": 0
+      }'
+    ```
+  </Tab>
+</Tabs>
+
+2. 複雑な画像
+
+<CustomCloudImage osSrc="dot/docs/陰影4_1754130316522.png" alt="実際の効果" />
+
+<Tabs items={['cURL']}>
+  <Tab value="cURL">
+    ```bash
+    curl -X POST \
+		  https://dot.mindreset.tech/api/authV2/open/device/{{deviceId}}/image \
+      -H 'Authorization: Bearer dot_app_UlSpzXNEXhYZIAFakHLCkMVVBLbsBIWxaRMVaJZGUOYKhDoDRZwLLvLujAIwQxbY' \
+      -H 'Content-Type: application/json' \
+      -d '{
+        "image": "{{PNG Base64 画像データ（最大 3MB）または http(s) 画像 URL}}",
+        "link": "https://dot.mindreset.tech",
+        "border": 1
+      }'
+    ```
+  </Tab>
+</Tabs>
+
+3. テキスト画像
+
+Figma、Sketch、Adobe Photoshop などでテキストを PNG に変換し、さらに base64 に変換して送信します。
+
+<CustomCloudImage osSrc="dot/docs/陰影3_1754130631116.png" alt="実際の効果" />
+
+<Tabs items={['cURL']}>
+  <Tab value="cURL">
+    ```bash
+    curl -X POST \
+		  https://dot.mindreset.tech/api/authV2/open/device/{{deviceId}}/image \
+      -H 'Authorization: Bearer dot_app_UlSpzXNEXhYZIAFakHLCkMVVBLbsBIWxaRMVaJZGUOYKhDoDRZwLLvLujAIwQxbY' \
+      -H 'Content-Type: application/json' \
+      -d '{
+        "image": "{{PNG Base64 画像データ（最大 3MB）または http(s) 画像 URL}}",
+        "link": "https://dot.mindreset.tech",
+        "border": 0,
+        "ditherType": "NONE"
+      }'
+    ```
+  </Tab>
+</Tabs>
+
+### 画像ディザリング
+
+画像ディザリングは、特定のアルゴリズムで視覚ノイズを低減し、見た目を滑らかにする処理です。Floyd-Steinberg、Atkinson、Sierra などが代表例です。電子ペーパーでは階調の遷移が自然になり、白黒表示の質が向上します。
+
+画像 API では、**`ditherType`を指定しない場合**、誤差拡散ディザの Floyd-Steinberg をデフォルトで使用します。パラメータで無効化や種類・アルゴリズムの変更が可能です。
+
+#### ディザリングを有効化
+
+##### 誤差拡散ディザ（デフォルト）
+
+誤差拡散ディザは、各ピクセルの誤差を周囲のピクセルに分配することで視覚ノイズを低減し、見た目を滑らかにする処理です。このアルゴリズムは画像中のコントラストの高い領域を効果的に処理し、階調間の遷移をより自然にします。通常、点的分布が自然で、明らかな規則的なグリッドパターンがなく、詳細な表現が豊かで、階調の遷移が滑らかな効果を示します。
+
+<CustomCloudImage osSrc="dot/docs/陰影-1_1755604439407.png" alt="実際の効果" />
+
+<Tabs items={['cURL']}>
+  <Tab value="cURL">
+    ```bash
+    curl -X POST \
+		  https://dot.mindreset.tech/api/authV2/open/device/{{deviceId}}/image \
+      -H 'Authorization: Bearer dot_app_UlSpzXNEXhYZIAFakHLCkMVVBLbsBIWxaRMVaJZGUOYKhDoDRZwLLvLujAIwQxbY' \
+      -H 'Content-Type: application/json' \
+      -d '{
+        "image": "{{PNG Base64 画像データ（最大 3MB）または http(s) 画像 URL}}",
+        "link": "https://dot.mindreset.tech",
+        "border": 0,
+        "ditherType": "DIFFUSION"
+      }'
+    ```
+  </Tab>
+</Tabs>
+
+###### 誤差拡散アルゴリズムの種類
+
+異なる誤差拡散アルゴリズムは異なる視覚効果を生み出します。以下は現在サポートされているアルゴリズムです。パラメータを渡す際は `"ditherKernel": "{{ディザアルゴリズム}}"` で渡します。
+
+<div className="flex flex-col md:flex-row gap-4">
+
+<CustomCloudImage
+	osSrc="dot/docs/layer_1755606583517.png"
+	alt="FLOYD_STEINBERG"
+	caption="FLOYD_STEINBERG"
+/>
+
+<CustomCloudImage osSrc="dot/docs/layer-1_1755606614917.png" alt="ATKINSON" caption="ATKINSON" />
+<CustomCloudImage osSrc="dot/docs/layer-2_1755606637222.png" alt="BURKES" caption="BURKES" />
+
+</div>
+
+<div className="flex flex-col md:flex-row gap-4">
+
+<CustomCloudImage osSrc="dot/docs/layer-3_1755606653679.png" alt="SIERRA2" caption="SIERRA2" />
+
+<CustomCloudImage osSrc="dot/docs/layer-4_1755606678514.png" alt="STUCKI" caption="STUCKI" />
+<CustomCloudImage
+	osSrc="dot/docs/layer-5_1755606710423.png"
+	alt="JARVIS_JUDICE_NINKE"
+	caption="JARVIS_JUDICE_NINKE"
+/>
+
+</div>
+
+<div className="flex flex-col md:flex-row gap-4">
+
+<CustomCloudImage
+	osSrc="dot/docs/layer-6_1755606726561.png"
+	alt="DIFFUSION_ROW"
+	caption="DIFFUSION_ROW"
+/>
+
+<CustomCloudImage
+	osSrc="dot/docs/layer-7_1755606742614.png"
+	alt="DIFFUSION_COLUMN"
+	caption="DIFFUSION_COLUMN"
+/>
+<CustomCloudImage
+	osSrc="dot/docs/layer-8_1755606760506.png"
+	alt="DIFFUSION_2D"
+	caption="DIFFUSION_2D"
+/>
+
+</div>
+
+##### 有序ディザ（Ordered）
+
+有序ディザは、規則的なディザ行列を画像ピクセルに適用することで階調やカラーの近似を実現するアルゴリズムです。誤差拡散ディザとは異なり、有序ディザはピクセル誤差に基づいて周囲ピクセルの値を動的に調整するのではなく、あらかじめ定義された固定のディザ行列を画像全体に周期的に重ね合わせます。この方法は大面積のカラーブロックやバンディング現象を効果的に軽減し、視覚的により均一な点阵分布を実現します。ディザ行列の周期性により、有序ディザが生成する画像は通常、一定の規則性とグリッド感を伴います。
+
+<CustomCloudImage osSrc="dot/docs/陰影-2_1755604633182.png" alt="実際の効果" />
+
+<Tabs items={['cURL']}>
+  <Tab value="cURL">
+    ```bash
+    curl -X POST \
+		  https://dot.mindreset.tech/api/authV2/open/device/{{deviceId}}/image \
+      -H 'Authorization: Bearer dot_app_UlSpzXNEXhYZIAFakHLCkMVVBLbsBIWxaRMVaJZGUOYKhDoDRZwLLvLujAIwQxbY' \
+      -H 'Content-Type: application/json' \
+      -d '{
+        "image": "{{PNG Base64 画像データ（最大 3MB）または http(s) 画像 URL}}",
+        "link": "https://dot.mindreset.tech",
+        "border": 0,
+        "ditherType": "ORDERED"
+      }'
+    ```
+  </Tab>
+</Tabs>
+
+#### ディザリングを無効化
+
+テキスト中心の画像では、ディザリングを無効にするとエッジがシャープになり可読性が向上します。画像 API をテキスト画像として使用する場合は、ディザリングを無効にすることでよりシャープな文字効果が得られます。
+
+<CustomCloudImage osSrc="dot/docs/陰影_1755604287570.png" alt="実際の効果" />
+
+<Tabs items={['cURL']}>
+  <Tab value="cURL">
+    ```bash
+    curl -X POST \
+		  https://dot.mindreset.tech/api/authV2/open/device/{{deviceId}}/image \
+      -H 'Authorization: Bearer dot_app_UlSpzXNEXhYZIAFakHLCkMVVBLbsBIWxaRMVaJZGUOYKhDoDRZwLLvLujAIwQxbY' \
+      -H 'Content-Type: application/json' \
+      -d '{
+        "image": "{{PNG Base64 画像データ（最大 3MB）または http(s) 画像 URL}}",
+        "link": "https://dot.mindreset.tech",
+        "border": 0,
+        "ditherType": "NONE"
+      }'
+    ```
+  </Tab>
+</Tabs>

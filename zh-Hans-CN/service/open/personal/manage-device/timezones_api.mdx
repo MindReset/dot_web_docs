@@ -1,0 +1,86 @@
+---
+title: 获取时区
+---
+
+import { ApiPlayground } from 'src/shadcn/components/api-playground';
+import { TypeTable } from 'src/shadcn/components/type-table';
+
+获取时区 API 用于查询当前服务端支持的时区列表。设备设置 API 中的 `timezone` 只能使用此接口返回的 `key`。
+
+## 快速指引
+
+### 必要条件
+
+在 Playground 中登录 Dot 并点击「获取授权」。通过脚本调用时，在 `Authorization` 请求头中以 `Bearer` 发送[个人 API 密钥](/docs/service/open/get_api)或 [OAuth 访问令牌](/docs/service/open/personal/create_oauth_client)。
+
+### 请求示例
+
+<ApiPlayground
+	baseUrl="https://dot.mindreset.tech"
+	endpoint="/api/authV2/open/timezones"
+	method="GET"
+	auth={true}
+	defaultOpen={false}
+/>
+
+### 响应示例
+
+```json
+[
+	{
+		"key": "Asia/Shanghai",
+		"name": "上海",
+		"utcOffsetMinutes": 480,
+		"utcOffsetLabel": "UTC+8"
+	}
+]
+```
+
+## 问题排查
+
+### 请求路径
+
+`/api/authV2/open/timezones`
+
+### 请求方法
+
+`GET`
+
+### 请求结构
+
+请求体留空。
+
+### 响应结构
+
+<TypeTable
+	type={{
+		key: {
+			description: '时区标识，用于设置设备所在时区。',
+			type: 'string',
+			required: true,
+		},
+		name: {
+			description: '按当前用户偏好语言返回的时区名称。',
+			type: 'string',
+			required: true,
+		},
+		utcOffsetMinutes: {
+			description: '当前实际 UTC 偏移，单位分钟，东区为正。',
+			type: 'number',
+			required: true,
+		},
+		utcOffsetLabel: {
+			description: '当前实际 UTC 偏移展示文本。',
+			type: 'string',
+			required: true,
+		},
+	}}
+/>
+
+### 响应说明
+
+| HTTP 状态码 | 说明 |
+| --- | --- |
+| `401` | 重新获取网页授权，或核对 API 密钥和 OAuth 访问令牌。 |
+| `403` | 当前账号无权调用此接口。 |
+| `429` | 按 `Retry-After` 指定的秒数等待再试。 |

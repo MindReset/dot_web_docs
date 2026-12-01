@@ -1,0 +1,277 @@
+---
+title: "添加设备内容"
+description: "把内容工坊的一项内容加入设备的循环或固定列表。"
+new: true
+---
+
+import { ApiPlayground } from 'src/shadcn/components/api-playground';
+import { TypeTable } from 'src/shadcn/components/type-table';
+
+把内容工坊的一项内容加入设备的循环或固定列表。
+
+## 快速指引
+
+### 必要条件
+
+1. 在 Playground 中登录 Dot 并点击「获取授权」。通过脚本调用时，在 `Authorization` 请求头中以 `Bearer` 发送[个人 API 密钥](/docs/service/open/get_api)或 [OAuth 访问令牌](/docs/service/open/personal/create_oauth_client)。
+2. 准备一台当前账号有权访问的设备及其[设备序列号](/docs/service/open/personal/manage-device/get_device_id)。
+
+### 请求示例
+
+在表单顶部选择「循环列表」或「固定列表」。循环列表可以填写位置，留空时添加到末尾。固定列表在「请求体」中选择开始时间和结束时间，再选择重复的星期。
+
+<ApiPlayground
+  endpoint="/api/authV2/open/device/:deviceId/tasks/:taskType"
+  method="POST"
+  pathParams={{
+    "deviceId": {
+      "type": "string",
+      "name": "设备序列号",
+      "required": true
+    },
+    "taskType": {
+      "type": "select",
+      "required": true,
+      "name": "内容列表",
+      "default": "loop",
+      "example": "fixed",
+      "options": [
+        {
+          "value": "loop",
+          "label": "循环列表"
+        },
+        {
+          "value": "fixed",
+          "label": "固定列表"
+        }
+      ]
+    }
+  }}
+  bodyParams={{
+    "revision": {
+      "type": "string",
+      "name": "列表版本",
+      "required": true
+    },
+    "contentId": {
+      "type": "string",
+      "name": "内容 ID",
+      "example": "mindreset.post_it_note",
+      "required": true
+    },
+    "settings": {
+      "type": "dictionary",
+      "name": "输入设置",
+      "example": {
+        "content": "下班前记得浇水"
+      },
+      "item": {
+        "type": "json-value"
+      }
+    },
+    "connection": {
+      "type": "studio-connection",
+      "name": "连接方式"
+    },
+    "position": {
+      "type": "number",
+      "step": 1,
+      "min": 0,
+      "name": "位置",
+      "description": "从 0 开始。留空时添加到末尾。"
+    },
+    "schedule": {
+      "type": "studio-schedule",
+      "name": "固定排程",
+      "example": {
+        "startTime": "08:30",
+        "durationSeconds": 1800,
+        "weekdays": [
+          1,
+          3,
+          5
+        ]
+      },
+      "required": true,
+      "forFixedList": true,
+      "default": {
+        "startTime": "09:00",
+        "durationSeconds": 32400
+      }
+    }
+  }}
+  auth={true}
+  defaultOpen={false}
+/>
+
+```json
+{
+  "revision": "0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef",
+  "contentId": "mindreset.post_it_note",
+  "settings": {
+    "content": "下班前记得浇水"
+  },
+  "schedule": {
+    "startTime": "08:30",
+    "durationSeconds": 1800,
+    "weekdays": [
+      1,
+      3,
+      5
+    ]
+  }
+}
+```
+
+### 响应示例
+
+`HTTP 201`
+
+```json
+{
+  "taskKey": "q3Ck109u5Lfm",
+  "revision": "fedcba9876543210fedcba9876543210fedcba9876543210fedcba9876543210"
+}
+```
+
+## 问题排查
+
+### 请求路径
+
+`/api/authV2/open/device/:deviceId/tasks/:taskType`
+
+### 请求方法
+
+`POST`
+
+### 路径参数
+
+<TypeTable
+  type={{
+    "deviceId": {
+      "type": "string",
+      "description": "调用者可访问的设备序列号。",
+      "required": true
+    },
+    "taskType": {
+      "type": "\"loop\" | \"fixed\"",
+      "description": "选择循环或固定列表。",
+      "required": true
+    }
+  }}
+/>
+
+### 请求结构
+
+<TypeTable
+  type={{
+    "revision": {
+      "type": "string",
+      "description": "从列出设备内容取得的最新版本。由 64 个小写十六进制字符组成。",
+      "required": true
+    },
+    "contentId": {
+      "type": "string",
+      "description": "内容工坊返回的内容 ID。使用接口返回的原值。",
+      "required": true
+    },
+    "settings": {
+      "type": "object",
+      "description": "以模板输入字段名为键的 JSON 对象。null 可清除可选值。"
+    },
+    "connection": {
+      "type": "object",
+      "description": "应用已从 Dot 中关联的第三方配置。",
+      "parameters": {
+        "mode": {
+          "type": "\"default\" | \"profile\" | \"custom\" | \"none\"",
+          "description": "default 使用默认连接，profile 使用指定配置，custom 仅为此条目设置凭据，none 用于可选连接。",
+          "required": true
+        },
+        "profileId": {
+          "type": "UUID",
+          "description": "在 Playground 中选择「使用其他配置」，再按名称选择已保存的配置。通过脚本调用时，从读取内容详情的 savedConnections.profiles[].id 取得 ID。仅 mode 为 profile 时必填。"
+        },
+        "value": {
+          "type": "string",
+          "description": "mode 为 custom 时必填，最长 2048 个字符，填写服务所需的凭据或标识。仅通过代码提交。"
+        }
+      }
+    },
+    "position": {
+      "type": "integer",
+      "description": "仅循环列表可用。从 0 开始，省略时追加到末尾。"
+    },
+    "schedule": {
+      "type": "object",
+      "description": "使用固定列表时必填。",
+      "parameters": {
+        "startTime": {
+          "type": "string",
+          "description": "设备本地开始时间，24 小时制 HH:mm。",
+          "required": true
+        },
+        "durationSeconds": {
+          "type": "integer",
+          "description": "持续秒数，范围 1–86400，可跨午夜。",
+          "required": true
+        },
+        "weekdays": {
+          "type": "integer[]",
+          "description": "每周重复的日期，星期一为 1，星期日为 7。使用 1–7 个值。和 date 二选一，均省略则每天执行。"
+        },
+        "date": {
+          "type": "string",
+          "description": "仅执行一次的设备本地日期，格式 YYYY-MM-DD。"
+        }
+      }
+    }
+  }}
+/>
+
+先从[列出设备内容](/docs/service/open/personal/manage-device/content/list)取得 revision。此版本只对应同一台设备和同一个列表。
+
+通过[读取内容详情](/docs/service/open/personal/manage-device/content/content-studio/detail)查看需要提供的设置。
+
+这些修改会保存到列表。若希望现在显示一条已添加的内容，可以使用[指定显示内容](/docs/service/open/personal/manage-device/content/display)。
+
+图片字段可使用[上传内容图片](/docs/service/open/personal/manage-device/content/content-studio/upload-image)返回的对象。
+
+如果详情返回 supportsSavedConnection: true，可以通过 connection 选择已保存的配置，也可以在自己的脚本里用 `{"mode":"custom","value":"YOUR_PROVIDER_VALUE"}` 提交该服务的凭据。凭据按条目加密保存。第三方 OAuth 账号授权仍需由账号持有人完成。
+
+### 响应结构
+
+<TypeTable
+  type={{
+    "taskKey": {
+      "type": "string",
+      "description": "此次操作的条目标识。",
+      "required": true
+    },
+    "revision": {
+      "type": "string",
+      "description": "操作后的列表版本。下一次修改时可以使用该值。",
+      "required": true
+    }
+  }}
+/>
+
+### 响应说明
+
+| HTTP 状态 | 处理方法 |
+| --- | --- |
+| `400` | 核对路径、查询参数和正文中必填字段的取值。|
+| `401` | 重新获取网页授权，或检查密钥和访问令牌。|
+| `403` | 确认当前账号有权访问该设备。 |
+| `400 CONTENT_LIST_FULL` | 设备列表已满。删除一个条目后再添加。|
+| `400 CONTENT_INVALID_LIST_SETTINGS` | 固定列表必须包含 schedule。循环列表使用 position 或追加。|
+| `400 CONTENT_INVALID_POSITION` | 插入位置须在 0 到现有条目数量之间。|
+| `400 CONTENT_INVALID_SCHEDULE` | 检查日期和时间在设备时区是否有效。|
+| `400 CONTENT_SETTING_REQUIRED` | 查看详情并补齐所需输入。|
+| `400 CONTENT_CONNECTION_REQUIRED` | 如果模板需要预先配置的服务，请查看内容详情中的连接要求后再试。 |
+| `404 CONTENT_NOT_AVAILABLE` | 内容不可用。检查内容 ID、设备兼容性与地区。|
+| `409 CONTENT_LIST_CHANGED` | 列表已变化。从[列出设备内容](/docs/service/open/personal/manage-device/content/list)重新取得 revision 并确认目标后重试。|
+| `404` | 检查设备序列号是否已注册。|
+| `429` | 按 `Retry-After` 指定的秒数等待。参见[请求限速](/docs/service/open/rate_limits)。|
+
+通过 Dot 助手 调用 `dot_add_device_content`。

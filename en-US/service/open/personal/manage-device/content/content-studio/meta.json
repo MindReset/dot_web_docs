@@ -1,0 +1,11 @@
+{
+    "title": "Content Studio",
+    "pages": [
+        "recommendations",
+        "search",
+        "browse",
+        "collection",
+        "detail",
+        "upload-image"
+    ]
+}

@@ -7,9 +7,19 @@ new: true
 import { ApiPlayground } from 'src/shadcn/components/api-playground';
 import { TypeTable } from 'src/shadcn/components/type-table';
 
-先[取得组织凭据](/docs/service/open/organization/credentials)和本组织的[设备软件 ID](/docs/service/open/organization_software/software_ids)。以下表单可查询该组织的小纸 Pico 软件。每次查询都要填写 `firmwareId`。
+以下表单可查询组织的小纸 Pico 软件。你可以获取组织授权，也可以填写[组织 API 密钥或 OAuth 访问令牌](/docs/service/open/organization/credentials)。每次查询都要在 `firmwareId` 中填写本组织的[设备软件 ID](/docs/service/open/organization_software/software_ids)。
 
-## 列出版本
+## 快速指引
+
+### 必要条件
+
+在表单中登录 Dot 并点击「获取授权」。通过脚本调用时，在 `Authorization` 请求头中以 `Bearer` 发送[组织 API 密钥或 OAuth 访问令牌](/docs/service/open/organization/credentials)。
+
+使用本组织的[设备软件 ID](/docs/service/open/organization_software/software_ids)。
+
+### 请求示例
+
+#### 列出版本
 
 <ApiPlayground
   endpoint="/api/authV2/organization/software"
@@ -48,9 +58,129 @@ import { TypeTable } from 'src/shadcn/components/type-table';
   }}
 />
 
+#### 查询版本和审核结果
+
+使用软件项目的 `firmwareId`，以及从版本列表或上传确认响应取得的版本 `id`。详情的 `releaseNotes` 包含 `zh-Hans-CN`、`en-US` 和 `ja-JP`。正式版进入 `rejected` 时，读取 `reviewReason` 和本轮 `reviewId`，再[修改后重新提交](/docs/service/open/organization_software/review)。
+
+<ApiPlayground
+  endpoint="/api/authV2/organization/software/detail"
+  method="GET"
+  auth="organization"
+  queryParams={{
+    firmwareId: { type: "string", name: "设备软件 ID", required: true, example: "000000000000000000000101" },
+    id: { type: "string", name: "版本 ID", required: true, example: "000000000000000000000103" },
+  }}
+/>
+
+#### 检查可用版本号
+
+<ApiPlayground
+  endpoint="/api/authV2/organization/software/versions"
+  method="GET"
+  auth="organization"
+  queryParams={{
+    firmwareId: { type: "string", name: "设备软件 ID", required: true, example: "000000000000000000000101" },
+  }}
+/>
+
+### 响应示例
+
+#### 列表响应
+
+```json
+{
+  "items": [
+    {
+      "id": "000000000000000000000103",
+      "firmwareId": "000000000000000000000101",
+      "version": "1.2.0-beta.1",
+      "status": "TESTING",
+      "state": "published",
+      "artifacts": {
+        "merged": {
+          "name": "desk-clock-1.2.0-beta.1-merged.bin",
+          "size": 4194304,
+          "sha256": "199198dbaf96cc8f5a3334adf86676abe9a98c24d65f8b74285c3927bbe9fc7d"
+        },
+        "archive": {
+          "name": "desk-clock-1.2.0-beta.1-flash.tar.gz",
+          "size": 1251968,
+          "sha256": "b45b2f438a169bbf805fcb5c6c622cd3583ff7a75ae57dc8a8476f970fed2bd4"
+        },
+        "ota": {
+          "name": "desk-clock-1.2.0-beta.1.bin",
+          "size": 1176976,
+          "sha256": "a4b13eb3a234a0446faeed2e1d07a22f52bf06b40b00e22f219e15211eed6b07"
+        }
+      },
+      "downloads": {
+        "merged": "https://dot.mindreset.tech/download/AgAAAAAAAAAAAAABAwAAAAA",
+        "archive": "https://dot.mindreset.tech/download/AQAAAAAAAAAAAAABAwAAAAA",
+        "ota": "https://dot.mindreset.tech/download/AwAAAAAAAAAAAAABAwAAAAA"
+      }
+    }
+  ],
+  "totalCount": 1
+}
+```
+
+#### 版本详情响应
+
+以下为响应节选。
+
+```json
+{
+  "id": "000000000000000000000104",
+  "firmwareId": "000000000000000000000101",
+  "version": "1.2.0",
+  "status": "RELEASED",
+  "state": "rejected",
+  "reviewReason": "请补充正式版的发布说明。",
+  "reviewId": "00000000-0000-4000-8000-000000000106"
+}
+```
+
+#### 可用版本号响应
+
+```json
+[
+  {
+    "series": "read",
+    "model": "read_0",
+    "edition": 1,
+    "channels": {
+      "ALPHA": {
+        "latest": null,
+        "reusable": []
+      },
+      "TESTING": {
+        "latest": "1.2.0-beta.1",
+        "reusable": []
+      },
+      "RELEASED": {
+        "latest": null,
+        "reusable": []
+      }
+    }
+  }
+]
+```
+
+## 问题排查
+
+### 请求路径
+
+- `GET` `/api/authV2/organization/software`
+- `GET` `/api/authV2/organization/software/detail`
+- `GET` `/api/authV2/organization/software/versions`
+
+### 请求方法
+
+`GET`
+
 ### 查询参数
 
-在 URL 中为数组的每一项重复参数名。例如，`?channels=ALPHA&channels=TESTING&states=published` 筛选内测和公测渠道中已生效的版本。同一筛选项匹配任意一个选值。
+#### 列出版本 查询参数
 
 <TypeTable
   type={{
@@ -103,75 +233,7 @@ import { TypeTable } from 'src/shadcn/components/type-table';
   }}
 />
 
-### 列表响应
-
-`items` 为当前页，按创建时间倒序排列，`totalCount` 为匹配总数。`status` 表示发布渠道，`state` 表示版本的处理和分发状态。
-
-| `state` | 含义 |
-| --- | --- |
-| `draft` | 草稿，可发布测试版或提交正式版审核。 |
-| `pending` | 正式版待审核。 |
-| `rejected` | 需修改，详情中可查看审核意见。 |
-| `published` | 已生效，可通过设备查询接口获取。 |
-| `disabled` | 已停用，暂停公开分发。 |
-| `revoked` | 已撤销，当前记录退出分发。 |
-
-已发布版本的列表项和详情通过 `downloads` 提供下载入口。用相同的文件类型键在 `artifacts` 中读取文件名 `name`、字节数 `size` 和校验值 `sha256`。下面的示例版本提供了三种软件文件。
-
-```json
-{
-  "items": [
-    {
-      "id": "000000000000000000000103",
-      "firmwareId": "000000000000000000000101",
-      "version": "1.2.0-beta.1",
-      "status": "TESTING",
-      "state": "published",
-      "artifacts": {
-        "merged": {
-          "name": "desk-clock-1.2.0-beta.1-merged.bin",
-          "size": 4194304,
-          "sha256": "199198dbaf96cc8f5a3334adf86676abe9a98c24d65f8b74285c3927bbe9fc7d"
-        },
-        "archive": {
-          "name": "desk-clock-1.2.0-beta.1-flash.tar.gz",
-          "size": 1251968,
-          "sha256": "b45b2f438a169bbf805fcb5c6c622cd3583ff7a75ae57dc8a8476f970fed2bd4"
-        },
-        "ota": {
-          "name": "desk-clock-1.2.0-beta.1.bin",
-          "size": 1176976,
-          "sha256": "a4b13eb3a234a0446faeed2e1d07a22f52bf06b40b00e22f219e15211eed6b07"
-        }
-      },
-      "downloads": {
-        "merged": "https://dot.mindreset.tech/download/AgAAAAAAAAAAAAABAwAAAAA",
-        "archive": "https://dot.mindreset.tech/download/AQAAAAAAAAAAAAABAwAAAAA",
-        "ota": "https://dot.mindreset.tech/download/AwAAAAAAAAAAAAABAwAAAAA"
-      }
-    }
-  ],
-  "totalCount": 1
-}
-```
-
-参见[线刷文件的下载方式](/docs/service/open/organization_software/download)。要与设备查询选中的版本保持一致，可先[查询已发布版本](/docs/service/open/organization_software/organization_version_query)，再在同一渠道的列表中按返回的 `version` 匹配。
-
-## 查询版本和审核结果
-
-使用软件项目的 `firmwareId`，以及从版本列表或上传确认响应取得的版本 `id`。详情的 `releaseNotes` 包含 `zh-Hans-CN`、`en-US` 和 `ja-JP`。正式版进入 `rejected` 时，读取 `reviewReason` 和本轮 `reviewId`，再[修改后重新提交](/docs/service/open/organization_software/review)。
-
-<ApiPlayground
-  endpoint="/api/authV2/organization/software/detail"
-  method="GET"
-  auth="organization"
-  queryParams={{
-    firmwareId: { type: "string", name: "设备软件 ID", required: true, example: "000000000000000000000101" },
-    id: { type: "string", name: "版本 ID", required: true, example: "000000000000000000000103" },
-  }}
-/>
-
-### 查询参数
+#### 查询版本和审核结果 查询参数
 
 <TypeTable
   type={{
@@ -188,18 +250,7 @@ import { TypeTable } from 'src/shadcn/components/type-table';
   }}
 />
 
-## 检查可用版本号
-
-<ApiPlayground
-  endpoint="/api/authV2/organization/software/versions"
-  method="GET"
-  auth="organization"
-  queryParams={{
-    firmwareId: { type: "string", name: "设备软件 ID", required: true, example: "000000000000000000000101" },
-  }}
-/>
-
-### 查询参数
+#### 检查可用版本号 查询参数
 
 <TypeTable
   type={{
@@ -211,6 +262,35 @@ import { TypeTable } from 'src/shadcn/components/type-table';
   }}
 />
 
+### 请求结构
+
+这些查询通过 URL 参数发送，正文留空。
+
+### 响应结构
+
+`items` 为当前页，按创建时间倒序排列，`totalCount` 为匹配总数。`status` 表示发布渠道，`state` 表示版本的处理和分发状态。
+
+| `state` | 含义 |
+| --- | --- |
+| `draft` | 草稿，可发布测试版或提交正式版审核。 |
+| `pending` | 正式版待审核。 |
+| `rejected` | 需修改，详情中可查看审核意见。 |
+| `published` | 已生效，可通过设备查询接口获取。 |
+| `disabled` | 已停用，暂停公开分发。 |
+| `revoked` | 已撤销，当前记录退出分发。 |
+
+已发布版本的列表项和详情通过 `downloads` 提供下载入口。用相同的文件类型键在 `artifacts` 中读取文件名 `name`、字节数 `size` 和校验值 `sha256`。下面的示例版本提供了三种软件文件。
+
+参见[线刷文件的下载方式](/docs/service/open/organization_software/download)。要与设备查询选中的版本保持一致，可先[查询已发布版本](/docs/service/open/organization_software/organization_version_query)，再在同一渠道的列表中按返回的 `version` 匹配。
+
 上传前可用 `GET /versions` 检查可用版本号。响应是数组，每项按设备提供 `channels.ALPHA`、`channels.TESTING` 和 `channels.RELEASED`。各渠道的 `latest` 是已记录的最高版本，无记录时为 `null`。请使用比 `latest` 高的版本，或使用 `reusable` 列出的可重用版本。若上传返回 `409`，重新查询后再选版本。
 
 确认可用版本号后，可以[上传新版本](/docs/service/open/organization_software/upload)。如果只需要获取正在分发的版本，使用[服务端查询已发布版本](/docs/service/open/organization_software/organization_version_query)。
+
+### 响应说明
+
+| HTTP 状态码 | 处理方法 |
+| --- | --- |
+| `401 / 403` | 重新获取组织授权，或检查组织凭据及其权限。 |
+| `404` | 核对软件 ID、版本 ID 和发布状态。 |
+| `429` | 按 `Retry-After` 指定的秒数等待后重试。 |

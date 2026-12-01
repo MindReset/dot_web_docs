@@ -1,0 +1,196 @@
+---
+title: "創造所をカテゴリ別に見る"
+description: "創造所のコンテンツをカテゴリ別に閲覧できます。すべてのカテゴリを表示したり、デバイスで絞り込んだりできます。"
+new: true
+---
+
+import { ApiPlayground } from 'src/shadcn/components/api-playground';
+import { TypeTable } from 'src/shadcn/components/type-table';
+import { StudioCategoryMap } from 'dot_platform_share/constants/device/map';
+
+創造所のコンテンツをカテゴリ別に閲覧できます。すべてのカテゴリを表示したり、デバイスで絞り込んだりできます。
+
+## クイックガイド
+
+### 必要条件
+
+Playground では Dot にログインして「アカウントで認証」を選択します。スクリプトでは、[個人用 API キー](/docs/service/open/get_api)または [OAuth アクセストークン](/docs/service/open/personal/create_oauth_client)を Bearer トークンとして送信します。
+
+### リクエスト例
+
+<ApiPlayground
+  endpoint="/api/authV2/open/studio/categories/:category"
+  method="GET"
+  pathParams={{
+    "category": {
+      "type": "select",
+      "name": "カテゴリ",
+      "description": "創造所のカテゴリを選びます。ALL はすべてのカテゴリのコンテンツを返します。",
+      "required": true,
+      "default": "ALL",
+      "example": "REMINDER",
+      "options": Object.entries(StudioCategoryMap).map(([value, item]) => ({ value, label: item.i18n?.['ja-JP']?.title ?? value }))
+    }
+  }}
+  queryParams={{
+    "deviceId": {
+      "type": "string",
+      "description": "ログイン後に一覧からデバイスを選ぶか、シリアル番号を手動で入力します。省略するとデバイスで絞り込みません。",
+      "name": "デバイスのシリアル番号"
+    },
+    "pageIndex": {
+      "type": "number",
+      "step": 1,
+      "min": 0,
+      "name": "ページ番号",
+      "max": 100000,
+      "default": 0
+    },
+    "pageSize": {
+      "type": "number",
+      "step": 1,
+      "min": 1,
+      "name": "1ページの件数",
+      "max": 50,
+      "default": 20
+    }
+  }}
+  auth={true}
+  defaultOpen={false}
+/>
+
+### レスポンス例
+
+`HTTP 200`
+
+```json
+{
+  "items": [
+    {
+      "contentId": "mindreset.post_it_note",
+      "name": "付箋",
+      "categories": [
+        "REMINDER"
+      ],
+      "status": "RELEASED"
+    }
+  ],
+  "total": 1,
+  "pageIndex": 0,
+  "pageSize": 20
+}
+```
+
+## トラブルシューティング
+
+### リクエストパス
+
+`/api/authV2/open/studio/categories/:category`
+
+### メソッド
+
+`GET`
+
+### パスパラメータ
+
+<TypeTable
+  type={{
+    "category": {
+      "type": "string",
+      "description": "創造所のカテゴリを選びます。ALL はすべてのカテゴリのコンテンツを返します。",
+      "required": true,
+      "enumValues": Object.fromEntries(Object.entries(StudioCategoryMap).map(([key, item]) => [key, item.i18n?.['ja-JP']?.title ?? key]))
+    }
+  }}
+/>
+
+### クエリパラメータ
+
+<TypeTable
+  type={{
+    "deviceId": {
+      "type": "string",
+      "description": "このデバイスに対応するコンテンツだけを返します。省略するとデバイスによる絞り込みを行いません。"
+    },
+    "pageIndex": {
+      "type": "integer",
+      "description": "0から始まるページ番号。既定値は0、上限は100,000です。"
+    },
+    "pageSize": {
+      "type": "integer",
+      "description": "1ページの件数。1〜50の範囲で、既定値は20です。"
+    }
+  }}
+/>
+
+### リクエスト構造
+
+リクエスト本文は空にします。
+
+返された contentId を[コンテンツの詳細を取得](/docs/service/open/personal/manage-device/content/content-studio/detail)に渡すと入力項目を確認できます。
+
+### レスポンス構造
+
+<TypeTable
+  type={{
+    "items": {
+      "type": "object[]",
+      "description": "このページの結果。",
+      "required": true,
+      "items": {
+        "contentId": {
+          "type": "string",
+          "description": "創造所が返すコンテンツ ID。その値をそのまま使用します。",
+          "required": true
+        },
+        "name": {
+          "type": "string",
+          "description": "表示名。",
+          "required": true
+        },
+        "description": {
+          "type": "string",
+          "description": "説明がある場合に返されます。"
+        },
+        "categories": {
+          "type": "string[]",
+          "description": "コンテンツに割り当てられたカテゴリのキー。",
+          "required": true
+        },
+        "status": {
+          "type": "string",
+          "description": "コンテンツのリリース状態。例は RELEASED や TESTING です。",
+          "required": true
+        }
+      }
+    },
+    "total": {
+      "type": "integer",
+      "description": "現在の絞り込み条件に一致する総件数。",
+      "required": true
+    },
+    "pageIndex": {
+      "type": "integer",
+      "description": "0から始まるページ番号。既定値は0、上限は100,000です。",
+      "required": true
+    },
+    "pageSize": {
+      "type": "integer",
+      "description": "1ページの件数。1〜50の範囲で、既定値は20です。",
+      "required": true
+    }
+  }}
+/>
+
+### レスポンスコード
+
+| HTTP ステータス | 対処方法 |
+| --- | --- |
+| `400` | パス、クエリ、本文の必須項目と値を確認します。|
+| `401` | ウェブでアクセスを再許可するか、API キーやアクセストークンを確認します。|
+| `403` | アカウントからこのデバイスにアクセスできるか確認します。 |
+| `400 CONTENT_INVALID_CATEGORY` | 利用できるカテゴリキーを使うか、ALL を選んでください。 |
+| `404` | デバイスのシリアル番号が登録されているかを確認します。|
+| `429` | `Retry-After` に指定された秒数を待ちます。[API のレート制限](/docs/service/open/rate_limits)も参照してください。|
+
+Dot Assistant では `dot_browse_studio_category` を使います。

@@ -1,0 +1,433 @@
+---
+title: テキスト内容を制御
+---
+
+import Link from 'fumadocs-core/link';
+import { Tab, Tabs } from 'fumadocs-ui/components/tabs';
+import { getOpenTextApiFontFamilyOptions } from 'dot_platform_share/constants/open';
+import { ApiPlayground } from 'src/shadcn/components/api-playground';
+import { TypeTable } from 'src/shadcn/components/type-table';
+
+## クイックガイド
+
+### 必要条件
+
+1. Playground では Dot にログインして「アカウントで認証」を選択します。スクリプトでは、[個人用 API キー](/docs/service/open/get_api)または [OAuth アクセストークン](/docs/service/open/personal/create_oauth_client)を Bearer トークンとして送信します。
+2. 操作できるデバイスの[シリアル番号](/docs/service/open/personal/manage-device/get_device_id)を取得します。
+3. デバイスが電源に接続されていること
+4. デバイスがネットワークに接続されていること
+5. [コンテンツを追加](/docs/service/open/personal/manage-device/content/add)で `mindreset.text_api` をデバイスのループリストまたは固定リストに追加します。追加するときに、項目の設定に Dot API キーを入力する必要はありません。
+
+<Callout type="info" title="Text API の用途">
+	Text API は、リマインダー、メモ、署名、小さなアイコンを読みやすいデバイスカードにします。自動化メッセージ、軽い通知、毎日の抜粋、すぐに見たい短いテキストに向いています。
+</Callout>
+
+<Callout type="info" title="コンテンツリストと表示タイミング">
+	更新するコンテンツをループリストまたは固定リストから選びます。指定しない場合はループリストを使用します。タスク識別子は選択したリスト内だけで検索し、省略時はそのリストの最初の対応する API コンテンツを更新します。
+
+	ループリストでは即時表示を有効にすると、オンラインのデバイスへ更新を要求します。バッテリー駆動でスリープ中の場合は保存し、自動起動時に取得します。固定リストでは [固定スケジュール](/docs/service/open/personal/manage-device/content/schedule)に従い、現在表示中でも次回の予定された更新を待ちます。API は時間設定を変更しません。詳しくは<Link href="/docs/quote_0/faq/refresh_timing">時間の仕組み</Link>をご覧ください。
+</Callout>
+
+<Callout type="info" title="アイコン入力について">
+	アイコンは任意です。表示する場合は、PNG Base64 データまたは完全なオンライン `http(s)` 画像 URL を指定する必要があります。PNG Base64 は裸の Base64、または `data:image/png;base64,` プレフィックス付きの形式を使用でき、デコード後のサイズは最大 1MB です。40px×40px の小さなアイコンを推奨します。リモートアイコン URL は匿名で直接アクセスでき、認証や特別な Referer を必要とせず、URL 長は 2048 文字以内、レスポンス本文は最大 3MB で、`image/*` を直接返す必要があります。
+</Callout>
+
+<Callout type="info" title="デバッグ用のテストアイコン URL">
+	以下の URL は現時点で匿名アクセス可能で、Text API の `icon` フィールドに利用できる画像コンテンツを返します。
+
+	- `https://placehold.co/40x40/png`
+	- `https://httpbin.org/image/png`
+
+	自分のアイコン URL が使えるか先に確認したい場合は、次を実行してください。
+
+	```bash
+	curl -I 'https://your-icon-url'
+	```
+
+	通常は少なくとも次の 2 点を確認してください。
+
+	- HTTP ステータスコードが `200`
+	- `Content-Type` が `image/*` であること。例: `image/png`、`image/jpeg`
+</Callout>
+
+即時更新はデバイスごとに 2 秒に 1 回までです。`429` が返った場合は、`Retry-After` が示す秒数だけ待ってから再試行してください。詳しくは [API のレート制限](/docs/service/open/rate_limits)をご覧ください。
+
+### リクエスト例
+
+<ApiPlayground
+	baseUrl="https://dot.mindreset.tech"
+	endpoint="/api/authV2/open/device/:deviceId/text"
+	method="POST"
+	pathParams={{
+		deviceId: {
+			type: 'string',
+			required: true,
+			name: 'デバイスシリアル番号',
+		},
+	}}
+	bodyParams={{
+		taskType: {
+			type: 'select',
+			name: 'コンテンツリスト',
+			default: 'loop',
+			description: '更新するコンテンツのリスト。ループリストまたは固定リストを選び、省略時はループリストを使用します。',
+			options: [
+				{ value: 'loop', label: 'ループリスト' },
+				{ value: 'fixed', label: '固定リスト' },
+			],
+		},
+		refreshNow: {
+			type: 'boolean',
+			name: '内容を即時表示するか',
+			description: 'ループリストでは、有効にすると即時表示を要求し、無効にすると保存のみ行います。固定リストではこの設定に関係なく、現在表示中でも次回の予定された更新を待ちます。',
+			default: true,
+		},
+		taskKey: {
+			type: 'string',
+			name: 'タスク識別子',
+			description:
+				'選択したリストの一覧 API で取得したタスク識別子。省略すると、そのリストの最初の対応する API コンテンツを更新します。ほかのリストは検索しません。',
+		},
+		taskAlias: {
+			type: 'string',
+			name: 'タスク別名',
+			description:
+				'デバイスタスク一覧で複数の Text API コンテンツを区別するために使います。画面上のタイトルには影響しません。',
+		},
+		title: {
+			type: 'string',
+			name: 'タイトル',
+		},
+		message: {
+			type: 'textarea',
+			name: '内容',
+		},
+		signature: {
+			type: 'string',
+			name: '署名',
+		},
+		icon: {
+			type: 'textarea',
+			name: 'PNG Base64 アイコンデータ（最大 1MB）または http(s) 画像 URL',
+		},
+		link: {
+			type: 'string',
+			name: 'タッチ操作時の遷移リンク',
+		},
+		'styles.title.fontFamily': {
+			type: 'select',
+			name: 'タイトルフォント',
+			options: getOpenTextApiFontFamilyOptions('ja-JP'),
+		},
+		'styles.title.fontSize': {
+			type: 'number',
+			name: 'タイトル文字サイズ',
+			description: '8-48、単位は px。',
+			example: 30,
+		},
+		'styles.title.fontWeight': {
+			type: 'number',
+			name: 'タイトルの太さ',
+			description: '文字の太さ。100 から 900 まで、100 刻みで指定します。',
+			example: 700,
+		},
+		'styles.message.fontFamily': {
+			type: 'select',
+			name: '本文フォント',
+			options: getOpenTextApiFontFamilyOptions('ja-JP'),
+		},
+		'styles.message.fontSize': {
+			type: 'number',
+			name: '本文文字サイズ',
+			description: '8-48、単位は px。',
+			example: 22,
+		},
+		'styles.message.fontWeight': {
+			type: 'number',
+			name: '本文の太さ',
+			description: '文字の太さ。100 から 900 まで、100 刻みで指定します。',
+			example: 400,
+		},
+		'styles.message.lineHeight': {
+			type: 'number',
+			name: '本文行高',
+			description: '行の高さ。文字サイズに対する倍率で、0.8 から 3 の範囲で指定します。',
+			example: 1.25,
+		},
+		'styles.signature.fontFamily': {
+			type: 'select',
+			name: '署名フォント',
+			options: getOpenTextApiFontFamilyOptions('ja-JP'),
+		},
+		'styles.signature.fontSize': {
+			type: 'number',
+			name: '署名文字サイズ',
+			description: '8-48、単位は px。',
+			example: 16,
+		},
+		'styles.signature.fontWeight': {
+			type: 'number',
+			name: '署名の太さ',
+			description: '文字の太さ。100 から 900 まで、100 刻みで指定します。',
+			example: 400,
+		},
+	}}
+	auth={true}
+	defaultOpen={false}
+/>
+
+#### 固定リストのコンテンツを更新する
+
+固定リストを取得し、レスポンスから `TEXT_API` コンテンツを探して、その `key` を `taskKey` として使います。
+
+```bash
+curl 'https://dot.mindreset.tech/api/authV2/open/device/{{deviceId}}/fixed/list' \
+  -H 'Authorization: Bearer dot_app_{{apiKey}}'
+```
+
+同じ書き込み API に、`taskType: "fixed"` と取得した `taskKey` をリクエストのトップレベルで送ります。次のリクエストは保存のみを行い、`refreshNow: true` でも固定コンテンツを早めに表示・更新しません。
+
+```bash
+curl -X POST 'https://dot.mindreset.tech/api/authV2/open/device/{{deviceId}}/text' \
+  -H 'Authorization: Bearer dot_app_{{apiKey}}' \
+  -H 'Content-Type: application/json' \
+  -d '{
+  "taskType": "fixed",
+  "taskKey": "{{taskKey}}",
+  "refreshNow": true,
+  "title": "今日のお知らせ",
+  "message": "会議は 10:30 に変更されました。"
+}'
+```
+
+### レスポンス例
+
+以下はループコンテンツを即時表示した場合のレスポンス例です。
+
+```json
+{
+	"message": "デバイス ABCD1234ABCD のテキスト API コンテンツが切り替わりました。"
+}
+```
+
+## トラブルシューティング
+
+### リクエストパス
+
+`/api/authV2/open/device/:deviceId/text`
+
+### メソッド
+
+`POST`
+
+### パスパラメータ
+
+<TypeTable
+  type={{
+    "deviceId": {
+      "type": "string",
+      "required": true,
+      "description": "デバイスのシリアル番号。"
+    }
+  }}
+/>
+
+### リクエスト構造
+
+<TypeTable
+	type={{
+		taskType: {
+			description: '更新するコンテンツのリスト。ループリストまたは固定リストを選び、省略時はループリストを使用します。',
+			type: "'loop' | 'fixed'",
+			default: 'loop',
+		},
+		refreshNow: {
+			description: 'ループリストでは、有効にすると即時表示を要求し、無効にすると保存のみ行います。固定リストではこの設定に関係なく、現在表示中でも次回の予定された更新を待ちます。',
+			type: 'bool',
+			default: 'true',
+		},
+		title: {
+			description: '画面に表示するタイトル。',
+			type: 'string',
+		},
+		message: {
+			description: '画面に表示する本文。改行とタブに対応します。',
+			type: 'string',
+		},
+		signature: {
+			description: '画面に表示する署名。',
+			type: 'string',
+		},
+		icon: {
+			description:
+				'左下に表示する 40px×40px のアイコン。PNG Base64（デコード後最大 1MB）または完全な http(s) 画像 URL を指定します。Base64 は data:image/png;base64, プレフィックス付きでも指定できます。リモート URL は匿名アクセス可能、2048 文字以内で、3MB 以内の image/* レスポンスを直接返す必要があります。',
+			type: 'string',
+		},
+		link: {
+			description: 'タッチ操作時に開くリンク。ウェブ URL またはアプリ用の URL スキームを指定できます。',
+			type: 'string',
+		},
+		taskKey: {
+			description:
+				'選択したリストの一覧 API で取得したタスク識別子。省略すると、そのリストの最初の対応する API コンテンツを更新します。ほかのリストは検索しません。',
+			type: 'string',
+		},
+		taskAlias: {
+			description:
+				'デバイスタスク一覧に表示するタスク別名です。同じ API 種別の複数コンテンツを区別できます。文字列または数値を指定でき、最大 100 文字です。省略すると既存の別名を維持し、空文字列または空の値を送ると別名を消去します。',
+			type: 'string | number',
+		},
+		styles: {
+			description:
+				'タイトル・本文・署名のフォント、文字サイズ、太さを調整します。本文のみ行の高さも設定できます。',
+			type: 'object',
+		},
+	}}
+/>
+
+### 対応フォント
+
+`styles.*.fontFamily` には、下記の `fontFamily` 値をそのまま指定してください。
+
+| fontFamily | メモ |
+| :-- | :-- |
+| `ChillDuanSans` | 汎用 CJK サンセリフ |
+| `ChillKSans` | 汎用サンセリフ |
+| `ChillOrganic` | 有機的な表示書体 |
+| `ChillRoundF` | 丸みのある表示書体 |
+| `ChillRoundGothic` | 太めの丸ゴシック |
+| `Cusong16` | 16px ピクセル宋体風 |
+| `DotGothic16` | 16px ピクセルゴシック |
+| `FusionPixel8` | 8px ピクセルフォント |
+| `FusionPixel10` | 10px ピクセルフォント |
+| `FusionPixel12` | 12px ピクセルフォント |
+| `Liusong24` | 24px ピクセル宋体風 |
+| `LogoSCUnboundedSans` | 表示用サンセリフ |
+| `MaokenYingBiKaiShuJ0.09` | 手書き表示スタイル |
+| `PlayfairDisplay` | ラテンセリフ表示書体 |
+| `Quan8` | 8px ピクセルフォント |
+| `Unifont16` | 16px 広範囲 Unicode 対応 |
+| `UnifontExMono16` | 16px 等幅 Unicode 対応 |
+| `XiaoyaPixel12` | 12px ピクセルスタイル |
+| `Zihunzhoukesong` | CJK 宋体風 |
+| `Zpix12` | 12px CJK ピクセルフォント |
+
+### レスポンス構造
+
+このエンドポイントは HTTP ステータスコードでリクエスト結果を表します。JSON レスポンス本文は `message` のみを含みます。
+
+<TypeTable
+	type={{
+		message: {
+			description: '処理結果やエラーの内容。',
+			type: 'string',
+			required: true,
+		},
+	}}
+/>
+
+### レスポンスコード
+
+| HTTP ステータス | 意味             | 説明                                                |
+| :-------------- | :--------------- | :-------------------------------------------------- |
+| `200`           | 成功             | テキスト API コンテンツを切替／データ更新（未切替） |
+| `400`           | パラメータ不正   | コンテンツリストの種類が無効／アイコン形式が無効 |
+| `403`           | 権限不足         | 当該デバイスを操作する権限がありません              |
+| `404`           | 未検出           | デバイスが存在しない・未登録／選択したリストに対応する API コンテンツがない、またはタスク識別子がそのコンテンツを示していない   |
+| `500`           | デバイス応答失敗 | テキスト API コンテンツの切替に失敗                 |
+
+### リストと表示タイミングの確認
+
+- `400`：`taskType` には `loop` または `fixed` を指定してください。
+- `404`：一覧取得と書き込みで同じ `taskType` を使い、そのリスト内の対応する API コンテンツの `taskKey` を指定してください。`taskType` の省略時はループリストを選択します。
+- 固定コンテンツの保存後も画面が変わらない場合：固定スケジュールを確認し、次回の予定された更新を待ってください。`refreshNow: true` でも固定コンテンツは即時更新されません。
+
+### 参考ユースケース
+
+1. シンプルなテキスト（**即時表示しない**）
+
+<CustomCloudImage osSrc="dot/docs/1_1754308279592.png" alt="実際の効果" />
+
+<Tabs items={['cURL']}>
+  <Tab value="cURL">
+    ```bash
+    curl -X POST \
+		  https://dot.mindreset.tech/api/authV2/open/device/{{deviceId}}/text \
+      -H 'Authorization: Bearer dot_app_UlSpzXNEXhYZIAFakHLCkMVVBLbsBIWxaRMVaJZGUOYKhDoDRZwLLvLujAIwQxbY' \
+      -H 'Content-Type: application/json' \
+      -d '{
+        "refreshNow": false,
+        "title": "evnydd0sf",
+        "message": "我能吞下玻璃而不伤身体"
+      }'
+    ```
+  </Tab>
+</Tabs>
+
+2. 複雑なテキスト（**即時表示**）
+
+<CustomCloudImage osSrc="dot/docs/2_1754308783977.png" alt="実際の効果" />
+
+<Tabs items={['cURL']}>
+  <Tab value="cURL">
+    ```bash
+    curl -X POST \
+		  https://dot.mindreset.tech/api/authV2/open/device/{{deviceId}}/text \
+      -H 'Authorization: Bearer dot_app_UlSpzXNEXhYZIAFakHLCkMVVBLbsBIWxaRMVaJZGUOYKhDoDRZwLLvLujAIwQxbY' \
+      -H 'Content-Type: application/json' \
+      -d '{
+        "title": "验证码小助手",
+        "message": "一个来自「少数派」的验证码\n205112",
+		"signature": "2025 年 8 月 4 日 19:58",
+        "styles": {
+          "title": { "fontFamily": "ChillDuanSans", "fontSize": 30, "fontWeight": 700 },
+          "message": { "fontFamily": "FusionPixel12", "fontSize": 22, "lineHeight": 1.25 },
+          "signature": { "fontFamily": "ChillDuanSans", "fontSize": 16 }
+        }
+      }'
+    ```
+  </Tab>
+</Tabs>
+
+3. アイコンとリンク付きの複雑テキスト（**即時表示**）
+
+<CustomCloudImage osSrc="dot/docs/3_1754310143662.png" alt="実際の効果" />
+
+<Tabs items={['cURL']}>
+  <Tab value="cURL">
+    ```bash
+    curl -X POST \
+		  https://dot.mindreset.tech/api/authV2/open/device/{{deviceId}}/text \
+      -H 'Authorization: Bearer dot_app_UlSpzXNEXhYZIAFakHLCkMVVBLbsBIWxaRMVaJZGUOYKhDoDRZwLLvLujAIwQxbY' \
+      -H 'Content-Type: application/json' \
+      -d '{
+        "title": "每日健康",
+        "message": "消耗カロリー：702kcal\n本日の歩数：4183 歩\nスタンド時間：62 分",
+		"signature": "2025 年 8 月 4 日 20:16",
+        "icon": "{{PNG Base64 アイコンデータ（最大 1MB）または http(s) 画像 URL}}",
+        "link": "x-apple-health://"
+      }'
+    ```
+  </Tab>
+</Tabs>
+
+4. 高度にカスタマイズしたテキストやグラフィック
+
+<Link href="/docs/service/studio/api/image_api#%E5%8F%82%E8%80%83%E4%BD%BF%E7%94%A8">
+	テキスト画像の利用方法は画像 API の該当セクションをご参照ください
+</Link>
+
+<CustomCloudImage osSrc="dot/docs/陰影3_1754130631116.png" alt="実際の効果" />
+
+#### 改行とタブ
+
+Text API は `message` 内の改行とタブを保持します。
+
+- JSON リクエスト本文では、改行に `\n`、タブに `\t` を使います。
+- JSON が shell、JavaScript、Python、テンプレート、ツール設定など別の文字列リテラルの中に入る場合、最終的な JSON に `\n` と `\t` を残すために、外側では `\\n` と `\\t` と書く必要があることがよくあります。
+- デバイス上に文字どおり `\n` や `\t` を表示したい場合は、最終的な JSON ペイロードに `\\n` や `\\t` を含めてください。
+
+```json
+{ "message": "1行目\n\tインデントした2行目" }
+{ "message": "文字どおりの \\n と \\t を表示" }
+```

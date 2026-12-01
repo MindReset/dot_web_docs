@@ -15,15 +15,14 @@ Each account can create up to 10 OAuth clients.
 
 ## Get an access token
 
-Use HTTP Basic authentication on your server to exchange the ID and secret for an access token with the `client_credentials` grant. This example requests permission to list devices. Omitting `scope` requests all scopes assigned to the client. Your account’s current device permissions still apply.
+Use HTTP Basic authentication on your server to exchange the ID and secret for an access token with the `client_credentials` grant.
 
 ```bash
 curl --user "$DOT_CLIENT_ID:$DOT_CLIENT_SECRET" \
   --data 'grant_type=client_credentials' \
-  --data 'scope=dot.devices:read' \
   https://dot.mindreset.tech/api/authV2/oauth2/token
 ```
 
 ## Call the device API
 
-Send `Authorization: Bearer <access_token>` to the [Device List API](/docs/service/open/list_devices_api). Use the same client to request another token when it expires. To replace a client secret, reset it under **API Keys & OAuth** on the web and update your integration.
+Send `Authorization: Bearer <access_token>` to the [Device List API](/docs/service/open/personal/manage-device/list_devices_api). Use the same client to request another token when it expires. To replace a client secret, reset it under **API Keys & OAuth** on the web and update your integration.

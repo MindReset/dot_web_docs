@@ -1,0 +1,568 @@
+---
+title: Control Canvas Content
+---
+
+import Link from "fumadocs-core/link";
+import { ApiPlayground } from "src/shadcn/components/api-playground";
+import { canvasPlaygroundFields } from 'src/components/Docs/canvasPlaygroundFields';
+
+## Quick Guide
+
+### Prerequisites
+
+1. In the Playground, sign in to Dot and select **Authorize**. In a script, use a [personal API key](/docs/service/open/get_api) or an [OAuth access token](/docs/service/open/personal/create_oauth_client) as a Bearer token.
+2. Get the [serial number](/docs/service/open/personal/manage-device/get_device_id) for a device you can control.
+3. Make sure the device is powered and online;
+4. Use [add device content](/docs/service/open/personal/manage-device/content/add) to add `mindreset.canvas_api` to the device’s loop or fixed list.
+
+<Callout type="info" title="What Canvas API is for">
+  Text API is best for quickly sending a text card, and Image API is best for
+  showing one image. Canvas API lets you turn your own data into custom cards,
+  dashboards, or small visual experiments.
+</Callout>
+
+<Callout type="info" title="How screen structure works">
+  Canvas API uses `windowData` to describe the screen with object elements: each
+  element is an object, `type` selects the element type, `props` contains style
+  and content, and `props.children` can be text, one child element, or an array
+  of child elements.
+</Callout>
+
+<Callout type="info" title="The outer container usually needs no padding">
+  The device layout handles the basic spacing outside `windowData.default`. Let
+  the outer element focus on structure, background, and alignment. When you need
+  edge-to-edge rendering, a custom background, or FULL layout overrides, pass
+  `layoutFull`.
+</Callout>
+
+<Callout type="info" title="Choose a content list and display timing">
+	Choose the loop list or fixed list; the loop list is used by default. A task identifier targets an item only in the selected list. Without an identifier, the first Canvas API item in that list is updated.
+
+	Enable immediate display for loop content to request a screen update while the device is online. A sleeping device on battery retrieves saved content after automatic wake. Fixed content follows the times configured in Dot. App: even the item currently on screen waits for the next scheduled refresh. The API preserves its time settings. Read <Link href="/docs/quote_0/faq/refresh_timing">Timing</Link> for details.
+</Callout>
+
+Each device accepts one immediate refresh request every 2 seconds. If you receive a `429`, wait the number of seconds in `Retry-After`. See [API rate limits](/docs/service/open/rate_limits).
+
+### Request Examples
+
+<ApiPlayground
+  baseUrl="https://dot.mindreset.tech"
+  endpoint="/api/authV2/open/device/:deviceId/canvas"
+  method="POST"
+  pathParams={{
+    deviceId: {
+      type: "string",
+      required: true,
+      name: "Device serial number",
+    },
+  }}
+  bodyParams={{
+    taskType: {
+      type: "select",
+      name: "Content list",
+      default: "loop",
+      description: "Choose the loop list or fixed list. If omitted, the loop list is used.",
+      options: [
+        { value: "loop", label: "Loop list" },
+        { value: "fixed", label: "Fixed list" },
+      ],
+    },
+    refreshNow: {
+      type: "boolean",
+      name: "Display immediately",
+      description: "When enabled, requests immediate display of loop content; when disabled, only saves the content. Fixed content always waits for the next scheduled refresh, including the item currently on screen.",
+      default: true,
+    },
+    taskKey: {
+      type: "string",
+      name: "Task key",
+      description:
+        "Task identifier from the selected list. If omitted, updates the first Canvas API item in that list.",
+    },
+    taskAlias: {
+      type: "string",
+      name: "Task alias",
+      description:
+        "Helps distinguish multiple Canvas API contents in the device task list. It does not affect the device screen.",
+    },
+    ...canvasPlaygroundFields("en-US", {
+      badge: "DOT OPENAPI",
+      title: "Canvas API",
+      message: "Compose screen content, state, and layout with JSON.",
+      status: "LIVE",
+      footer: "WRITE / SEND / DONE",
+    }),
+    link: {
+      type: "string",
+      name: "Tap link",
+    },
+    border: {
+      type: "select",
+      name: "Screen border color",
+      default: 0,
+      options: [
+        { value: 0, label: "White" },
+        { value: 1, label: "Black" },
+      ],
+    },
+  }}
+  auth={true}
+  defaultOpen={false}
+/>
+
+#### Update content in the fixed list
+
+Query the fixed list, find the `CANVAS_API` item in the response, and use its `key` as `taskKey`:
+
+```bash
+curl 'https://dot.mindreset.tech/api/authV2/open/device/{{deviceId}}/fixed/list' \
+  -H 'Authorization: Bearer dot_app_{{apiKey}}'
+```
+
+Call the same write endpoint with `taskType: "fixed"` and that `taskKey` at the top level. This request only saves the content; `refreshNow: true` does not display or refresh fixed content early:
+
+```bash
+curl -X POST 'https://dot.mindreset.tech/api/authV2/open/device/{{deviceId}}/canvas' \
+  -H 'Authorization: Bearer dot_app_{{apiKey}}' \
+  -H 'Content-Type: application/json' \
+  -d '{
+  "taskType": "fixed",
+  "taskKey": "{{taskKey}}",
+  "refreshNow": true,
+  "data": {
+    "title": "Daily progress"
+  },
+  "windowData": {
+    "default": [
+      {
+        "type": "div",
+        "props": {
+          "tw": "flex w-full h-full items-center justify-center bg-white text-black",
+          "children": "{{get inputData \"title\"}}"
+        }
+      }
+    ]
+  }
+}'
+```
+
+### Response Example
+
+This is an example response for immediate display of loop content.
+
+```json
+{
+  "message": "Device ABCD1234ABCD Canvas API content switched."
+}
+```
+
+## Troubleshooting
+
+### Endpoint
+
+`/api/authV2/open/device/:deviceId/canvas`
+
+### Method
+
+`POST`
+
+### Path Parameters
+
+<TypeTable
+  type={{
+    "deviceId": {
+      "type": "string",
+      "description": "Device serial number.",
+      "required": true
+    }
+  }}
+/>
+
+### Request Schema
+
+Canvas API requests combine content data with a screen description. Use `data` for values the screen can read, and use `windowData` to describe the element structure. You can also pass `taskAlias` to label the item in the device task list, `layoutFull` to adjust the FULL layout, `link` to set the tap-to-open URL, and `border` to choose the screen border color.
+
+Put `taskType`, `taskKey`, and `refreshNow` at the request top level, outside `data`.
+
+To avoid conflicting meanings, do not use `type`, `key`, `windowData`, `layoutFull`, `taskAlias`, `link`, `border`, `__proto__`, `constructor`, or `prototype` as keys inside `data`.
+
+```json
+{
+  "refreshNow": true,
+  "taskAlias": "Morning canvas",
+  "data": {
+    "badge": "DOT OPENAPI",
+    "title": "Canvas API",
+    "message": "Compose screen content, state, and layout with JSON.",
+    "status": "LIVE",
+    "footer": "WRITE / SEND / DONE"
+  },
+  "windowData": {
+    "default": [
+      {
+        "type": "div",
+        "props": {
+          "tw": "flex flex-col w-full h-full min-w-0 min-h-0 bg-white text-black gap-[8px]",
+          "children": [
+            {
+              "type": "div",
+              "props": {
+                "tw": "flex flex-row items-center justify-between shrink-0 text-10-chillduansans",
+                "children": [
+                  {
+                    "type": "span",
+                    "props": {
+                      "tw": "font-bold",
+                      "children": "{{get inputData \"badge\" default=\"DOT OPENAPI\"}}"
+                    }
+                  },
+                  {
+                    "type": "span",
+                    "props": {
+                      "children": "{{get inputData \"status\" default=\"LIVE\"}}"
+                    }
+                  }
+                ]
+              }
+            },
+            {
+              "type": "div",
+              "props": {
+                "tw": "flex flex-col flex-1 min-h-0 justify-center gap-[6px]",
+                "children": [
+                  {
+                    "type": "div",
+                    "props": {
+                      "tw": "text-28-chillduansans font-bold leading-none min-w-0",
+                      "style": {
+                        "lineClamp": 2,
+                        "overflow": "hidden",
+                        "textOverflow": "ellipsis"
+                      },
+                      "children": "{{get inputData \"title\" default=\"Canvas API\"}}"
+                    }
+                  },
+                  {
+                    "type": "div",
+                    "props": {
+                      "tw": "text-16-chillduansans leading-[1.16] min-w-0",
+                      "style": {
+                        "lineClamp": 3,
+                        "overflow": "hidden",
+                        "textOverflow": "ellipsis"
+                      },
+                      "children": "{{get inputData \"message\" default=\"\"}}"
+                    }
+                  }
+                ]
+              }
+            },
+            {
+              "type": "div",
+              "props": {
+                "tw": "flex flex-row items-center gap-[6px] shrink-0 text-10-chillduansans",
+                "children": [
+                  {
+                    "type": "span",
+                    "props": {
+                      "tw": "w-[6px] h-[6px] rounded-full bg-black shrink-0",
+                      "children": ""
+                    }
+                  },
+                  {
+                    "type": "span",
+                    "props": {
+                      "tw": "min-w-0",
+                      "style": {
+                        "overflow": "hidden",
+                        "textOverflow": "ellipsis",
+                        "whiteSpace": "nowrap"
+                      },
+                      "children": "{{get inputData \"footer\" default=\"WRITE / SEND / DONE\"}}"
+                    }
+                  }
+                ]
+              }
+            }
+          ]
+        }
+      }
+    ]
+  },
+  "layoutFull": {
+    "tw": "p-[12px]"
+  },
+  "link": "https://dot.mindreset.tech",
+  "border": 0
+}
+```
+
+### Writing windowData
+
+- `windowData` must contain a `default` layer array;
+- Elements are usually written as `{ "type": "div", "props": { ... } }`;
+- `props.tw` writes Tailwind-like styles, while `props.style` writes explicit inline styles;
+- `div` defaults to a `flex` container; when another display mode is needed, set `block`, `grid`, `hidden`, or another display class in `props.tw`, or set `props.style.display`;
+- `props.children` can be a string, one element object, or an array of elements;
+- Dynamic content can read request `data` with `{{get inputData "user.name" default="-"}}`;
+- List structures can use `$for` inside the repeated node's `props`; `$empty` sits next to `$for` and replaces that node when the array is empty;
+- Common element types are `div`, `span`, and `img`;
+- Images may use data URIs or anonymously accessible `http(s)` image URLs;
+- The outermost container does not need extra padding; when `layoutFull` is omitted, the device FULL layout keeps its default spacing. Use `layoutFull.tw` or `layoutFull.style` when you need to override the FULL layout;
+- The request is limited by template size and complexity to keep rendering stable.
+
+#### List Structures: `$for` / `$empty`
+
+`$for` expands elements during JSON compilation. It is not a browser JavaScript loop. Put it inside the `props` of the node to repeat; the repeated unit is that node itself. `items` is a JSON path read from the current template context; `as` and `index` inject local values for the loop body. `limit` is optional. When omitted, all rows are rendered, and the device layout decides how many fit on screen.
+
+```json
+{
+  "type": "div",
+  "props": {
+    "$for": {
+      "items": "inputData.tasks",
+      "as": "task",
+      "index": "index"
+    },
+    "$empty": {
+      "type": "div",
+      "props": {
+        "children": "No tasks"
+      }
+    },
+    "children": "{{index}}. {{get task \"title\" default=\"\"}}"
+  }
+}
+```
+
+#### Conditions And Formatting
+
+Use `$ifAny` / `$then` / `$else` for structural conditions that add, replace, or remove whole elements. `$ifAny` may be a single JSON path or an array of paths. If any value exists and has content, `$then` is used; otherwise `$else` is used.
+
+```json
+{
+  "$ifAny": ["inputData.icon", "inputData.signature"],
+  "$then": {
+    "type": "div",
+    "props": {
+      "children": "{{get inputData \"signature\" default=\"\"}}"
+    }
+  },
+  "$else": {
+    "type": "div",
+    "props": {
+      "children": "No signature"
+    }
+  }
+}
+```
+
+For short text conditions inside a string, use template `if` / `else` syntax or `compare`. Use `if` to check whether a value has content, and use `compare` when two values must be compared explicitly:
+
+```hbs
+{{#if (get inputData "title" default="")}}{{get
+    inputData
+    "title"
+  }}{{else}}Untitled{{/if}}
+{{#compare inputData.status "===" "done"}}Done{{else}}In progress{{/compare}}
+```
+
+Use `formatDate` for dates and `formatCompactNumber` for numbers. For standard number formatting instead of compact K/M output, set the third argument to `standard`.
+
+```hbs
+{{formatDate inputData.date "yyyy/MM/dd" "Asia/Shanghai"}}
+{{formatDate inputData.date "EEE" "Asia/Shanghai"}}
+{{formatCompactNumber inputData.count}}
+{{formatCompactNumber inputData.count "en-US" "standard" 0}}
+```
+
+### Supported Styles And Custom Tailwind Classes
+
+Canvas API supports a device-oriented static rendering style surface. In practice, the styling boundary is: **React object-like elements + a static CSS subset**, plus Dot.'s custom Tailwind font utilities, breakpoint handling, and image-processing classes.
+
+| Syntax                               | Source                                 | Notes                                                                              |
+| ------------------------------------ | -------------------------------------- | ---------------------------------------------------------------------------------- |
+| `props.style`                        | Dot Canvas static style subset         | Best for deterministic pixel values and explicit styles.                           |
+| `props.tw`                           | Tailwind-like syntax + Dot. extensions | Best for quick layout, color, spacing, font classes, and image-processing classes. |
+| `layoutFull.tw` / `layoutFull.style` | Dot. layout wrapper override           | Use for full-bleed screens, background, and padding overrides.                     |
+
+The `props.style` support list is aligned with the static CSS support table. Common categories include CSS variables, `display`, `position`, `color`, `margin`, `padding`, `top/right/bottom/left`, `width/height`, `minWidth/minHeight/maxWidth/maxHeight`, `border*`, `borderRadius*`, Flexbox, `gap`, `fontFamily`, `fontSize`, `fontWeight`, `fontStyle`, `tabSize`, `textAlign`, `textIndent`, `textTransform`, `textOverflow`, `textDecoration`, `textShadow`, `letterSpacing`, `lineHeight`, `whiteSpace`, `lineClamp`, `wordBreak`, `textWrap`, `backgroundColor`, `backgroundImage`, `backgroundPosition`, `backgroundSize`, `backgroundClip`, `backgroundRepeat`, `transform`, `transformOrigin`, `objectFit`, `objectPosition`, `opacity`, `boxSizing`, `boxShadow`, `overflow`, `filter`, `clipPath`, `mask*`, and `WebkitTextStroke*`.
+
+This style list only describes `props.style`. The font classes, breakpoint processing, and `img-*` image-processing classes below are Dot. custom Tailwind extensions on top of `props.tw`.
+
+Important boundaries: Canvas API is not a full browser environment. It does not support `<style>`, external `<link>`, or `<script>`; it does not support 3D transforms, `z-index`, or `calc()`; `currentColor` is only reliable on the `color` property; advanced typography features and RTL languages are not the current focus. Canvas API also does not support JSX, arbitrary JS expressions, React hooks, browser APIs, external CSS, or custom components.
+
+Common `props.tw` classes include `flex`, `flex-row`, `flex-col`, `flex-1`, `shrink-0`, `grow`, `items-*`, `justify-*`, `w-full`, `h-full`, `w-[84px]`, `h-[40px]`, `min-w-0`, `min-h-0`, `max-h-[200px]`, `gap-*`, `gap-[5px]`, `p-*`, `px-[8px]`, `py-[5px]`, `bg-*`, `text-*`, `border*`, `rounded*`, `overflow-hidden`, `box-border`, `box-content`, `fill-black`, and `fill-white`. If a Tailwind class is uncertain, prefer `props.style`.
+
+Text supports two font families of class patterns:
+
+| Type                                | Syntax                                  | Example                       |
+| ----------------------------------- | --------------------------------------- | ----------------------------- |
+| Regular font                        | `text-{size}-{font}`                    | `text-18-chillduansans`       |
+| Regular font with arbitrary px size | `text-[Npx]-{font}`                     | `text-[20px]-playfairdisplay` |
+| Tailwind font size key              | `text-{xs/sm/base/lg/xl/2xl...}-{font}` | `text-lg-chillduansans`       |
+| Pixel font                          | `text-pixel-{size}[-variant]`           | `text-pixel-12-zpix`          |
+
+Common regular font keys: `chillduansans`, `chillksans`, `chillorganic`, `chillroundf`, `chillroundgothic`, `logoscunboundedsans`, `maokenyingbikaishuj0.09`, `playfairdisplay`, `zihunzhoukesong`.
+
+Pixel font classes: `text-pixel-8`, `text-pixel-8-quan`, `text-pixel-10`, `text-pixel-12`, `text-pixel-12-xiaoya`, `text-pixel-12-zpix`, `text-pixel-16`, `text-pixel-16-cusong`, `text-pixel-16-unifont`, `text-pixel-16-unifontmono`, `text-pixel-24`.
+
+For text layout, prefer these `props.style` fields: `fontSize`, `fontWeight`, `lineHeight`, `letterSpacing`, `whiteSpace`, `wordBreak`, `lineClamp`, `textOverflow`, and `overflow`. A multi-line body usually looks like:
+
+```json
+{
+  "tw": "text-18-chillduansans",
+  "style": {
+    "lineHeight": "20px",
+    "whiteSpace": "pre-wrap",
+    "wordBreak": "break-word",
+    "overflow": "hidden"
+  }
+}
+```
+
+Image elements support extra e-ink image-processing classes in `img.props.tw`:
+
+```txt
+img-dither-none
+img-dither-diffusion
+img-dither-ordered
+
+img-kernel-threshold
+img-kernel-atkinson
+img-kernel-burkes
+img-kernel-floyd-steinberg
+img-kernel-sierra2
+img-kernel-stucki
+img-kernel-jarvis-judice-ninke
+img-kernel-diffusion-row
+img-kernel-diffusion-column
+img-kernel-diffusion-2d
+
+img-levels-2
+img-levels-3
+img-levels-4
+img-levels-8
+img-levels-16
+```
+
+For image layout, use `style.objectFit` and `style.objectPosition`, such as `contain` / `center bottom`. Avoid relying on `aspect-ratio`, CSS Grid, absolute positioning, pseudo classes, media queries, external CSS, scripts, or custom components; these are not part of the stable Canvas API surface.
+
+### Response Schema
+
+<TypeTable
+  type={{
+    "message": {
+      "type": "string",
+      "description": "Request result.",
+      "required": true
+    }
+  }}
+/>
+
+### Status Codes
+
+| HTTP status code | Description |
+| --- | --- |
+| `200` | The content was saved or a refresh was requested. |
+| `400` | Check the fields and canvas elements you sent. |
+| `404` | Check the device and the target item key. |
+| `429` | Wait for the number of seconds in `Retry-After`. |
+
+#### Common Error Examples
+
+Unsupported element type:
+
+```json
+{
+  "windowData": {
+    "default": [
+      {
+        "type": "button",
+        "props": {
+          "children": "Bad type"
+        }
+      }
+    ]
+  }
+}
+```
+
+Response:
+
+```json
+{
+  "message": "The canvas element button for device ABCD1234ABCD is not supported (path: windowData.default[0].type). Only div, span, and img are currently supported."
+}
+```
+
+Unsupported property:
+
+```json
+{
+  "windowData": {
+    "default": [
+      {
+        "type": "div",
+        "props": {
+          "children": [
+            {
+              "type": "span",
+              "props": {
+                "onClick": "alert(1)",
+                "children": "Unsafe"
+              }
+            }
+          ]
+        }
+      }
+    ]
+  }
+}
+```
+
+Response:
+
+```json
+{
+  "message": "The canvas property onClick for device ABCD1234ABCD is not supported (path: windowData.default[0].props.children[0].props.onClick)."
+}
+```
+
+Invalid image source:
+
+```json
+{
+  "windowData": {
+    "default": [
+      {
+        "type": "div",
+        "props": {
+          "children": [
+            {
+              "type": "img",
+              "props": {
+                "src": "data:image/png;base64,not-a-png"
+              }
+            }
+          ]
+        }
+      }
+    ]
+  }
+}
+```
+
+Response:
+
+```json
+{
+  "message": "The canvas image src for device ABCD1234ABCD is invalid (path: windowData.default[0].props.children[0].props.src). Provide data:image/*;base64,... or an anonymously accessible http(s) image URL."
+}
+```
+
+#### Troubleshoot list selection and display timing
+
+- `400`: use only `loop` or `fixed` for `taskType`.
+- `404`: ensure the request uses the same `taskType` as the list query and a `taskKey` from a matching API item in that list. Omitting `taskType` selects the loop list.
+- Fixed content was saved but the screen did not change: check its time settings in Dot. App and wait for the next scheduled refresh. `refreshNow: true` does not immediately refresh fixed content.

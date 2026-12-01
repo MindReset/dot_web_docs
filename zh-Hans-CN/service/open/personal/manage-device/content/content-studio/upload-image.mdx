@@ -1,0 +1,116 @@
+---
+title: "上传内容图片"
+description: "把本地图片上传给内容工坊模板。接口返回可直接填入图片字段的文件对象。"
+new: true
+---
+
+import { ApiPlayground } from 'src/shadcn/components/api-playground';
+import { TypeTable } from 'src/shadcn/components/type-table';
+
+把本地图片上传给内容工坊模板。接口返回可直接填入图片字段的文件对象。
+
+## 快速指引
+
+### 必要条件
+
+在 Playground 中登录 Dot 并点击「获取授权」。通过脚本调用时，在 `Authorization` 请求头中以 `Bearer` 发送[个人 API 密钥](/docs/service/open/get_api)或 [OAuth 访问令牌](/docs/service/open/personal/create_oauth_client)。
+
+### 请求示例
+
+<ApiPlayground
+  endpoint="/api/authV2/open/studio/images/upload"
+  method="POST"
+  bodyParams={{
+    "image": {
+      "type": "file",
+      "required": true,
+      "name": "图片文件",
+      "fileAs": "base64",
+      "accept": "image/png,image/jpeg,image/gif,image/webp",
+      "maxBytes": 3145728
+    }
+  }}
+  auth={true}
+/>
+
+### 响应示例
+
+`HTTP 201`
+
+```json
+{
+  "type": "cloud",
+  "key": "dot/user/0123456789abcdef01234567/studio/open-api/example.png",
+  "name": "example.png",
+  "size": 32000,
+  "mime": "image/png"
+}
+```
+
+## 问题排查
+
+### 请求路径
+
+`/api/authV2/open/studio/images/upload`
+
+### 请求方法
+
+`POST`
+
+### 请求结构
+
+<TypeTable
+  type={{
+    "image": {
+      "type": "string",
+      "description": "PNG、JPEG、GIF 或 WebP 的标准 Base64 字符串，不含 data: 前缀。文件最大 3 MiB，宽和高各不超过 4096 像素。",
+      "required": true
+    }
+  }}
+/>
+
+### 响应结构
+
+<TypeTable
+  type={{
+    "type": {
+      "type": "'cloud'",
+      "description": "文件类型。",
+      "required": true
+    },
+    "key": {
+      "type": "string",
+      "description": "文件存储键。",
+      "required": true
+    },
+    "name": {
+      "type": "string",
+      "description": "文件名。",
+      "required": true
+    },
+    "size": {
+      "type": "integer",
+      "description": "文件字节数。",
+      "required": true
+    },
+    "mime": {
+      "type": "string",
+      "description": "图片的 MIME 类型。",
+      "required": true
+    }
+  }}
+/>
+
+把返回的整个对象作为模板图片字段的值，例如把它放在 `settings.image` 中，再调用[添加设备内容](/docs/service/open/personal/manage-device/content/add)或[修改内容](/docs/service/open/personal/manage-device/content/settings)。字段名以[读取内容详情](/docs/service/open/personal/manage-device/content/content-studio/detail)返回的 `inputFields` 为准。
+
+### 响应说明
+
+| 状态 | 处理方法 |
+| --- | --- |
+| `400 CONTENT_INVALID_IMAGE` | 检查图片格式、大小和尺寸。 |
+| `401` | 重新授权，或检查个人 API 密钥和访问令牌。 |
+| `403` | 当前账号无权调用此接口。 |
+| `429` | 按 `Retry-After` 等待后再试。 |
+| `503 CONTENT_IMAGE_UPLOAD_FAILED` | 图片未成功保存，可以重试上传。 |
+
+[请求限速](/docs/service/open/rate_limits) · 通过 Dot 助手 调用 `dot_upload_studio_image`。

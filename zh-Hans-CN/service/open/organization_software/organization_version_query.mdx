@@ -1,13 +1,19 @@
 ---
 title: 从服务端查询已发布版本
-description: 用组织凭据确认本组织正在分发的版本，并获取 OTA 下载信息。
+description: 通过组织 API 确认本组织正在分发的版本，并获取 OTA 下载信息。
 new: true
 ---
 
 import { ApiPlayground } from 'src/shadcn/components/api-playground';
 import { TypeTable } from 'src/shadcn/components/type-table';
 
-在发布脚本或服务端查询本组织的小纸 Pico 软件时，使用 `POST /api/authV2/organization/software/query`。先准备[组织凭据](/docs/service/open/organization/credentials)和本组织的[设备软件 ID](/docs/service/open/organization_software/software_ids)。接口按软件项目确定设备，填写 `firmwareId` 即可开始查询。
+## 快速指引
+
+### 必要条件
+
+在发布脚本或服务端查询本组织的小纸 Pico 软件时，使用 `POST /api/authV2/organization/software/query`。发送[组织 API 密钥或 OAuth 访问令牌](/docs/service/open/organization/credentials)，并将本组织的[设备软件 ID](/docs/service/open/organization_software/software_ids)填入 `firmwareId`。在下方 Playground 中也可直接获取组织授权。
+
+### 请求示例
 
 <ApiPlayground
   endpoint="/api/authV2/organization/software/query"
@@ -31,7 +37,37 @@ import { TypeTable } from 'src/shadcn/components/type-table';
   }}
 />
 
-## 请求体
+### 响应示例
+
+```json
+{
+  "series": "read",
+  "model": "read_0",
+  "edition": 1,
+  "status": "TESTING",
+  "firmwareId": "000000000000000000000101",
+  "version": "1.2.0-beta.1",
+  "needUpdate": true,
+  "updateVersion": "1.2.0-beta.1",
+  "ota": {
+    "downloadUrl": "https://dot.mindreset.tech/download/AwAAAAAAAAAAAAABAwAAAAA",
+    "size": 1176976,
+    "sha256": "a4b13eb3a234a0446faeed2e1d07a22f52bf06b40b00e22f219e15211eed6b07"
+  }
+}
+```
+
+## 问题排查
+
+### 请求路径
+
+`/api/authV2/organization/software/query`
+
+### 请求方法
+
+`POST`
+
+### 请求结构
 
 <TypeTable
   type={{
@@ -56,10 +92,17 @@ import { TypeTable } from 'src/shadcn/components/type-table';
   }}
 />
 
-## 查询结果
+### 响应结构
 
 `POST /query` 返回与[设备查询](/docs/service/open/organization_software/version_query)相同的组织软件版本信息。省略 `status` 时查询正式版，传入 `version` 可查指定的已发布版本。需要比较设备上的版本时，传入 `currentVersion`。有 OTA 文件时，可用响应的 `ota.downloadUrl` [下载和校验](/docs/service/open/organization_software/download)。
 
 要获取完整烧录镜像或分离烧录包，请从[版本列表或详情](/docs/service/open/organization_software/organization_versions)的 `downloads` 读取对应链接。参见[下载线刷文件](/docs/service/open/organization_software/download)。
 
+### 响应说明
+
 HTTP `404` 时，确认 `firmwareId` 属于当前组织的小纸 Pico 项目。查询已发布版本时，也要确认指定渠道和版本正在分发。
+
+| HTTP 状态码 | 处理方法 |
+| --- | --- |
+| `401 / 403` | 重新获取组织授权，或检查组织凭据及其权限。 |
+| `429` | 按 `Retry-After` 指定的秒数等待后重试。 |

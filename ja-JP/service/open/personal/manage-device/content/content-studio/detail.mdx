@@ -1,0 +1,332 @@
+---
+title: "コンテンツの詳細を取得"
+description: "コンテンツと入力項目を取得し、追加時や設定変更時に送信できる値を確認します。"
+new: true
+---
+
+import { ApiPlayground } from 'src/shadcn/components/api-playground';
+import { TypeTable } from 'src/shadcn/components/type-table';
+
+コンテンツと入力項目を取得し、追加時や設定変更時に送信できる値を確認します。
+
+## クイックガイド
+
+### 必要条件
+
+Playground では Dot にログインして「アカウントで認証」を選択します。スクリプトでは、[個人用 API キー](/docs/service/open/get_api)または [OAuth アクセストークン](/docs/service/open/personal/create_oauth_client)を Bearer トークンとして送信します。
+
+### リクエスト例
+
+<ApiPlayground
+  endpoint="/api/authV2/open/studio/:contentId"
+  method="GET"
+  pathParams={{
+    "contentId": {
+      "type": "string",
+      "name": "コンテンツ ID",
+      "example": "mindreset.post_it_note",
+      "required": true
+    }
+  }}
+  queryParams={{
+    "deviceId": {
+      "type": "string",
+      "description": "ログイン後に一覧からデバイスを選ぶか、シリアル番号を手動で入力します。省略するとデバイスで絞り込みません。",
+      "name": "デバイスのシリアル番号"
+    },
+    "includeProfiles": {
+      "type": "boolean",
+      "name": "保存済みの設定を取得",
+      "description": "true にすると、現在のアカウントに保存されている、このコンテンツ用のサードパーティ設定を取得します。"
+    }
+  }}
+  auth={true}
+  defaultOpen={false}
+/>
+
+### レスポンス例
+
+`HTTP 200`
+
+```json
+{
+  "contentId": "mindreset.post_it_note",
+  "name": "付箋",
+  "categories": [
+    "REMINDER"
+  ],
+  "status": "RELEASED",
+  "inputFields": [
+    {
+      "key": "content",
+      "label": "内容",
+      "type": "TEXT_AREA",
+      "editable": true
+    }
+  ],
+  "supportsSavedConnection": false
+}
+```
+
+## トラブルシューティング
+
+### リクエストパス
+
+`/api/authV2/open/studio/:contentId`
+
+### メソッド
+
+`GET`
+
+### パスパラメータ
+
+<TypeTable
+  type={{
+    "contentId": {
+      "type": "string",
+      "description": "創造所が返すコンテンツ ID。その値をそのまま使用します。",
+      "required": true
+    }
+  }}
+/>
+
+### クエリパラメータ
+
+<TypeTable
+  type={{
+    "deviceId": {
+      "type": "string",
+      "description": "このデバイスに対応するコンテンツだけを返します。省略するとデバイスによる絞り込みを行いません。"
+    },
+    "includeProfiles": {
+      "type": "boolean",
+      "description": "true にすると、現在のアカウントに保存されている、このコンテンツ用のサードパーティ設定を取得します。"
+    }
+  }}
+/>
+
+### リクエスト構造
+
+リクエスト本文は空にします。
+
+### レスポンス構造
+
+<TypeTable
+  type={{
+    "contentId": {
+      "type": "string",
+      "description": "創造所が返すコンテンツ ID。その値をそのまま使用します。",
+      "required": true
+    },
+    "name": {
+      "type": "string",
+      "description": "表示名。",
+      "required": true
+    },
+    "description": {
+      "type": "string",
+      "description": "説明がある場合に返されます。"
+    },
+    "categories": {
+      "type": "string[]",
+      "description": "コンテンツに割り当てられたカテゴリのキー。",
+      "required": true
+    },
+    "status": {
+      "type": "string",
+      "description": "コンテンツのリリース状態。例は RELEASED や TESTING です。",
+      "required": true
+    },
+    "inputFields": {
+      "type": "object[]",
+      "description": "テンプレートで定義された入力項目。タイプに応じて追加の属性が返ります。",
+      "required": true,
+      "items": {
+        "key": {
+          "type": "string",
+          "description": "settings で使うキー。",
+          "required": true
+        },
+        "label": {
+          "type": "string",
+          "description": "入力項目の表示名。",
+          "required": true
+        },
+        "type": {
+          "type": "string",
+          "description": "TEXT、SELECT、NUMBER_PAD、IMAGE などの入力タイプ。",
+          "required": true
+        },
+        "description": {
+          "type": "string",
+          "description": "入力項目の説明。"
+        },
+        "placeholder": {
+          "type": "string",
+          "description": "フォームの例またはプレースホルダー。"
+        },
+        "autoFillPlaceholder": {
+          "type": "string | number",
+          "description": "デバイスまたはアカウントに応じたプレースホルダー。"
+        },
+        "required": {
+          "type": "boolean",
+          "description": "この入力が必須かどうか。"
+        },
+        "editable": {
+          "type": "boolean",
+          "description": "settings でこの項目を直接変更できるかどうか。",
+          "required": true
+        },
+        "options": {
+          "type": "object[]",
+          "description": "選択型入力の選択肢。",
+          "items": {
+            "value": {
+              "type": "string | number",
+              "description": "送信する値。",
+              "required": true
+            },
+            "label": {
+              "type": "string",
+              "description": "表示名。",
+              "required": true
+            }
+          }
+        },
+        "default": {
+          "type": "string | number",
+          "description": "テンプレートで定義された既定値。"
+        },
+        "limit": {
+          "type": "integer",
+          "description": "テンプレートで定義された入力長の上限。"
+        },
+        "aspect": {
+          "type": "number[]",
+          "description": "画像入力の幅と高さの比率。"
+        },
+        "providerId": {
+          "type": "string",
+          "description": "関連するサードパーティサービスの識別子。"
+        },
+        "regex": {
+          "type": "string",
+          "description": "テンプレートで定義されたテキスト照合用の正規表現。"
+        },
+        "availableRegion": {
+          "type": "string[]",
+          "description": "位置選択で利用できる地域。"
+        },
+        "status": {
+          "type": "string",
+          "description": "入力項目のリリース状態。"
+        }
+      }
+    },
+    "supportsSavedConnection": {
+      "type": "boolean",
+      "description": "保存済みのサードパーティ接続を使用できるかどうか。",
+      "required": true
+    },
+    "savedConnections": {
+      "type": "object",
+      "description": "includeProfiles が true で、保存済みの設定に対応するコンテンツの場合に返ります。設定の ID、名前、状態が含まれます。",
+      "parameters": {
+        "defaultProfileId": {
+          "type": "UUID | null",
+          "description": "既定の設定 ID。既定の設定がなければ null。",
+          "required": true
+        },
+        "profiles": {
+          "type": "object[]",
+          "description": "現在のアカウントに保存されている、このコンテンツが使うサービスの設定。",
+          "required": true,
+          "items": {
+            "id": {
+              "type": "UUID",
+              "description": "connection.profileId に指定する設定 ID。",
+              "required": true
+            },
+            "name": {
+              "type": "string",
+              "description": "設定の名前。",
+              "required": true
+            },
+            "status": {
+              "type": "\"saved\"",
+              "description": "保存済み。",
+              "required": true
+            }
+          }
+        }
+      }
+    }
+  }}
+/>
+
+### コンテンツ設定に指定する値
+
+settings では、inputFields にある項目名と型を使用します。任意項目は null で消去できます。editable が true の項目だけに値を直接指定できます。
+
+詳細で supportsSavedConnection: true が返る場合、connection で保存済み設定を選ぶか、コードから `{"mode":"custom","value":"YOUR_PROVIDER_VALUE"}` を送信してサービスの値を指定できます。値は項目単位で暗号化されます。サードパーティ OAuth にはアカウント所有者のアクセス許可が必要です。
+
+コードから保存済みの設定を選ぶには、この API に `includeProfiles=true` を渡し、`savedConnections.profiles` から名前で設定を探して、その `id` を `connection.profileId` に指定します。
+
+| 入力タイプ | JSON の値 |
+| --- | --- |
+| `TEXT / TEXT_ASCII / TEXT_AREA` | 文字列。TEXT_ASCII は ASCII 文字のみ使用できます。 |
+| `NUMBER_PAD / DIAL_PAD` | 有限の数値または十進数を表す文字列。 |
+| `SELECT` | options に含まれる value。元の型のまま指定します。 |
+| `DATE` | ISO 8601 形式の日付または日時の文字列。 |
+| `LOCATION_SELECT` | 文字列の配列。 |
+| `LOCATION` | 文字列の name と location を含むオブジェクト。 |
+| `IMAGE` | このアカウントでアップロード済みの画像ファイル情報。PNG、JPEG、GIF、WebP に対応しています。 |
+| `API_KEY / DIDA_365 / THIRD_PARTY_APP` | Dot でサービスを連携し、connection で利用できる設定を選択します。 |
+
+#### 画像ファイルの項目
+
+[コンテンツ画像をアップロード](/docs/service/open/personal/manage-device/content/content-studio/upload-image)でファイル情報を取得し、settings の対応する項目に設定します。
+
+<TypeTable
+  type={{
+    "type": {
+      "type": "'cloud'",
+      "required": true
+    },
+    "key": {
+      "type": "string",
+      "description": "アップロード後に返されるストレージキー。そのまま使用します。",
+      "required": true
+    },
+    "name": {
+      "type": "string",
+      "description": "ファイル名。",
+      "required": true
+    },
+    "size": {
+      "type": "number",
+      "description": "バイト単位のファイルサイズ。",
+      "required": true
+    },
+    "mime": {
+      "type": "string",
+      "description": "画像の MIME タイプ。例は image/png です。",
+      "required": true
+    }
+  }}
+/>
+
+### レスポンスコード
+
+| HTTP ステータス | 対処方法 |
+| --- | --- |
+| `400` | パス、クエリ、本文の必須項目と値を確認します。|
+| `401` | ウェブでアクセスを再許可するか、API キーやアクセストークンを確認します。|
+| `403` | アカウントからこのデバイスにアクセスできるか確認します。 |
+| `404 CONTENT_NOT_AVAILABLE` | コンテンツを利用できません。コンテンツ ID、デバイスの対応状況、地域を確認します。|
+| `404` | デバイスのシリアル番号が登録されているかを確認します。|
+| `429` | `Retry-After` に指定された秒数を待ちます。[API のレート制限](/docs/service/open/rate_limits)も参照してください。|
+| `503 third_party_input_unavailable` | 保存済みの設定を一時的に取得できません。時間をおいて再試行するか、includeProfiles を省略してコンテンツ詳細を取得してください。 |
+
+Dot Assistant では `dot_get_studio_content` を使います。保存済みの設定を取得するには `includeProfiles: true` を指定します。

@@ -1,0 +1,203 @@
+---
+title: デバイスステータスを取得
+---
+
+import { ApiPlayground } from 'src/shadcn/components/api-playground';
+import { TypeTable } from 'src/shadcn/components/type-table';
+
+## クイックガイド
+
+### 必要条件
+
+1. Playground では Dot にログインして「アカウントで認証」を選択します。スクリプトでは、[個人用 API キー](/docs/service/open/get_api)または [OAuth アクセストークン](/docs/service/open/personal/create_oauth_client)を Bearer トークンとして送信します。
+2. 操作できるデバイスの[シリアル番号](/docs/service/open/personal/manage-device/get_device_id)を取得します。
+
+同じクライアント IP からこのパスに送信できるリクエストは、1 秒あたり最大 10 件です。詳しくは [API のレート制限](/docs/service/open/rate_limits)をご覧ください。
+
+### リクエスト例
+
+<ApiPlayground
+	baseUrl="https://dot.mindreset.tech"
+	endpoint="/api/authV2/open/device/:deviceId/status"
+	method="GET"
+	pathParams={{
+		deviceId: {
+			type: 'string',
+			required: true,
+			name: 'デバイスのシリアル番号',
+		},
+	}}
+	auth={true}
+	defaultOpen={false}
+/>
+
+### レスポンス例
+
+```json
+{
+	"deviceId": "ABCD1234ABCD",
+	"alias": null,
+	"location": null,
+	"status": {
+		"version": "1.0.0",
+		"current": "電源アクティブ",
+		"description": "デバイスは電源アクティブで、すぐに使用できます。",
+		"battery": "充電中",
+		"wifi": "-62 dBm"
+	},
+	"renderInfo": {
+		"last": "12/18/2025 14:11",
+		"current": {
+			"rotated": false,
+			"border": 0,
+			"image": ["https://example.com/render/0.png", "https://example.com/render/1.png"]
+		},
+		"next": {
+			"battery": "12/18/2025 17:11",
+			"power": "12/18/2025 14:16"
+		}
+	}
+}
+```
+
+## トラブルシューティング
+
+### リクエストパス
+
+`/api/authV2/open/device/:deviceId/status`
+
+### メソッド
+
+`GET`
+
+### パスパラメータ
+
+<TypeTable
+	type={{
+		deviceId: {
+			description: 'デバイスのシリアル番号',
+			type: 'string',
+			required: true,
+		},
+	}}
+/>
+
+### リクエスト構造
+
+リクエスト本文は空にします。
+
+### レスポンス構造
+
+画面の枠色は、白の場合は `0`、黒の場合は `1` で返されます。
+
+<TypeTable
+	type={{
+		deviceId: {
+			description: 'デバイスのシリアル番号',
+			type: 'string',
+			required: true,
+		},
+		alias: {
+			description: 'デバイスの別名',
+			type: 'string | null',
+		},
+		location: {
+			description: 'デバイスの設置場所。',
+			type: 'string | null',
+		},
+		status: {
+			description: 'デバイスのステータス情報',
+			type: 'object',
+			required: true,
+			parameters: {
+				version: {
+					description: 'ソフトウェアバージョン',
+					type: 'string',
+					required: true,
+				},
+				current: {
+					description: 'デバイスの現在のステータス',
+					type: 'string',
+					required: true,
+				},
+				description: {
+					description: 'デバイスステータスの詳細な説明',
+					type: 'string',
+					required: true,
+				},
+				battery: {
+					description: 'バッテリーステータス',
+					type: 'string',
+					required: true,
+				},
+				wifi: {
+					description: 'WiFi 信号強度',
+					type: 'string',
+					required: true,
+				},
+			},
+		},
+		renderInfo: {
+			description: '画面表示と更新時刻の情報。',
+			type: 'object',
+			required: true,
+			parameters: {
+				last: {
+					description: '前回の画面更新時刻。',
+					type: 'string',
+					required: true,
+				},
+				current: {
+					description: '現在表示している画像と画面設定。',
+					type: 'object',
+					required: true,
+					parameters: {
+						rotated: {
+							description: '画面が回転しているかどうか',
+							type: 'boolean',
+							required: true,
+						},
+						border: {
+							description: '画面の枠色。',
+							type: 'number',
+							required: true,
+						},
+						image: {
+							description: '現在表示している画像の URL 一覧。',
+							type: 'array | null',
+							items: { type: 'string' },
+						},
+					},
+				},
+				next: {
+					description: '次回の画面更新時刻。',
+					type: 'object',
+					required: true,
+					parameters: {
+						battery: {
+							description: 'バッテリー駆動時の次回更新時刻。',
+							type: 'string',
+							required: true,
+						},
+						power: {
+							description: '電源接続時の次回更新時刻。',
+							type: 'string',
+							required: true,
+						},
+					},
+				},
+			},
+		},
+	}}
+/>
+
+### レスポンスコード
+
+| code  | 意味           | 説明                           |
+| :---- | :------------- | :----------------------------- |
+| `200` | 成功           | デバイスステータスの取得成功   |
+| `400` | パラメータ不正 | デバイスIDの形式エラー         |
+| `401` | 未認証         | API キーが無効または期限切れ   |
+| `403` | 権限不足       | このデバイスを表示する権限なし |
+| `404` | 未検出         | デバイスが存在しない・未登録   |
+| `500` | サーバーエラー | サーバー内部エラー             |

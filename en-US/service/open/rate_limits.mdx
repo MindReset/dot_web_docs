@@ -1,45 +1,25 @@
 ---
-title: Understand API rate limits
+title: Request rate limits
 new: true
 ---
 
-An API rate limit caps how many requests the server accepts in a given amount of time.
+These limits apply to the personal and organization APIs, public firmware endpoints, and Dot Assistant.
 
-You can use one API key to request an immediate refresh on three devices at the same time. Say you ask the living room device to display a text card immediately, then ask it to display an image one second later. The second request hits the rate limit because immediate refresh requests for the same device must be at least two seconds apart.
+You can request immediate refreshes for several devices with one API key. Each device has its own refresh window. Saving content or editing a schedule counts toward the write and ingress limits. A device’s scheduled refresh uses no API quota.
 
-## Understand requests and rate limits
+## Limits by request type
 
-- **Immediate refresh**. Each device accepts one immediate refresh request every two seconds. Text, Image, and Canvas requests that refresh immediately share this limit with requests to switch to the next item. Each device has its own cooldown.
-- **HTTP requests**. Each client IP can send up to 10 requests per second to the same path. Programs using the same public IP share those 10 requests when they access the same path.
-
-### Which operations count toward each limit
-
-In the two seconds after requesting an immediate refresh, you can still check the device status, update settings, or save content for later.
-
-| Operation | Immediate refresh limit | HTTP request limit |
+| Requests | Counted by | Limit |
 | --- | --- | --- |
-| Write loop content and request an immediate refresh (`taskType: "loop"` and `refreshNow: true`, both defaults) | Counts | Counts |
-| Switch to the next item | Counts | Counts |
-| Save loop content only (`taskType: "loop"` and `refreshNow: false`) | Does not count | Counts |
-| Save fixed content only (`taskType: "fixed"` and `refreshNow: false`) | Does not count | Counts |
-| Read the device list, device status, content list, device settings, or timezones | Does not count | Counts |
-| Update device settings | Does not count | Counts |
-| The device displays fixed content on its own schedule | Does not count | Does not count |
+| HTTP ingress | Client IP and path. Personal OAuth path aliases share the corresponding OpenAPI path limit. | 10/sec |
+| OAuth token exchange | Client IP | 120/min |
+| Dot Assistant MCP protocol | OAuth client. Includes initialization, discovery, and tool requests. | 120/min |
+| Personal reads / writes | Account. API keys, OAuth, and MCP share each budget. | 600 reads/min, 120 writes/min |
+| Organization reads / project writes | Organization. API keys, OAuth, and MCP share each budget. | 600 reads/min, 120 project writes/min |
+| Prepare uploads / confirm uploads / publish | Organization, counted separately for each operation. | 60 preparations/min, 60 confirmations/min, 30 releases or submissions/min |
+| Public firmware queries / signed download redirects | Client IP, counted separately for each path. | 10/sec per path |
+| Immediate refresh | Device. Includes selecting an item for display, switching to the next item, and writes that request immediate refresh. | Once per 2 sec |
 
-`refreshNow` controls immediate refresh for loop content only. Fixed content follows the device schedule, so you can omit `refreshNow` when saving it.
+Account and organization limits start in observation mode. They reject excess requests once enforcement is enabled. Signed PUT and CDN requests follow their storage or distribution service’s limits and signature expiry.
 
-For example, one public IP can make up to 10 status requests per second for the living room device. The bedroom device has a different status path and a separate limit. Requests with different query parameters still count toward the limit for the same path.
-
-## How to handle a 429 response
-
-HTTP `429 Too Many Requests` means the request was rejected because it arrived too soon. Wait the number of seconds in the `Retry-After` header, then send the request again. For example, `Retry-After: 1` means wait one second.
-
-If a write hits the device refresh limit, the server rejects it before saving the content. The response body also provides the wait time.
-
-```json
-{
-  "code": "RATE_LIMITED",
-  "message": "Refresh requests for this device are too frequent. Try again in 1 second.",
-  "retryAfter": 1
-}
-```
+HTTP limits return `429`, `Retry-After`, `code: "RATE_LIMITED"`, `retryAfter`, and `limitScope`. MCP reports tool-level limits as tool errors with `status: 429` and the same fields. Wait the indicated time before retrying. If file transfer succeeded and confirmation was interrupted, confirm with the original `uploadId`. Read back the state of any uncertain write or release before retrying.

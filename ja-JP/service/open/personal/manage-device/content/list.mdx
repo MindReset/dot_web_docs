@@ -1,0 +1,194 @@
+---
+title: "デバイスのコンテンツ一覧を取得"
+description: "ループリストまたは固定リストから、項目キー、設定、スケジュールを取得します。リストを変更する前にこの API を呼び出します。"
+new: true
+---
+
+import { ApiPlayground } from 'src/shadcn/components/api-playground';
+import { TypeTable } from 'src/shadcn/components/type-table';
+
+ループリストまたは固定リストから、項目キー、設定、スケジュールを取得します。リストを変更する前にこの API を呼び出します。
+
+## クイックガイド
+
+### 必要条件
+
+1. Playground では Dot にログインして「アカウントで認証」を選択します。スクリプトでは、[個人用 API キー](/docs/service/open/get_api)または [OAuth アクセストークン](/docs/service/open/personal/create_oauth_client)を Bearer トークンとして送信します。
+2. 操作できるデバイスの[シリアル番号](/docs/service/open/personal/manage-device/get_device_id)を取得します。
+
+### リクエスト例
+
+<ApiPlayground
+  endpoint="/api/authV2/open/device/:deviceId/tasks/:taskType"
+  method="GET"
+  pathParams={{
+    "deviceId": {
+      "type": "string",
+      "name": "デバイスのシリアル番号",
+      "required": true
+    },
+    "taskType": {
+      "type": "select",
+      "required": true,
+      "name": "コンテンツリスト",
+      "default": "loop",
+      "options": [
+        {
+          "value": "loop",
+          "label": "ループリスト"
+        },
+        {
+          "value": "fixed",
+          "label": "固定リスト"
+        }
+      ]
+    }
+  }}
+  auth={true}
+  defaultOpen={false}
+/>
+
+### レスポンス例
+
+`HTTP 200`
+
+```json
+{
+  "revision": "0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef",
+  "items": [
+    {
+      "taskKey": "q3Ck109u5Lfm",
+      "contentId": "mindreset.post_it_note",
+      "name": "付箋",
+      "position": 0,
+      "configs": {},
+      "schedule": null,
+      "editable": true
+    }
+  ]
+}
+```
+
+## トラブルシューティング
+
+### リクエストパス
+
+`/api/authV2/open/device/:deviceId/tasks/:taskType`
+
+### メソッド
+
+`GET`
+
+### パスパラメータ
+
+<TypeTable
+  type={{
+    "deviceId": {
+      "type": "string",
+      "description": "呼び出し元がアクセスできるデバイスのシリアル番号です。",
+      "required": true
+    },
+    "taskType": {
+      "type": "\"loop\" | \"fixed\"",
+      "description": "ループリストまたは固定リストを選択します。",
+      "required": true
+    }
+  }}
+/>
+
+### リクエスト構造
+
+リクエスト本文は空にします。
+
+テキスト、画像、キャンバスの内容を更新するには、この一覧が返す `taskKey` と同じリストの種類を指定します。
+
+### レスポンス構造
+
+<TypeTable
+  type={{
+    "revision": {
+      "type": "string",
+      "description": "デバイスのコンテンツ一覧から取得した最新のリビジョン。小文字の16進数64文字です。",
+      "required": true
+    },
+    "items": {
+      "type": "object[]",
+      "description": "デバイスのリスト順に並んだ項目。",
+      "required": true,
+      "items": {
+        "taskKey": {
+          "type": "string",
+          "description": "リスト内で一意の項目キー。更新、削除、表示の対象を指定するときに使います。",
+          "required": true
+        },
+        "contentId": {
+          "type": "string | null",
+          "description": "創造所のコンテンツ ID。組み合わせた項目では null です。",
+          "required": true
+        },
+        "name": {
+          "type": "string | null",
+          "description": "項目の表示名。名前がなければ null です。",
+          "required": true
+        },
+        "position": {
+          "type": "integer",
+          "description": "現在のリスト内での位置。0から数えます。",
+          "required": true
+        },
+        "configs": {
+          "type": "object",
+          "description": "取得できるテンプレート入力。",
+          "required": true
+        },
+        "schedule": {
+          "type": "object | null",
+          "description": "固定項目のスケジュール。ループ項目では null です。",
+          "required": true,
+          "parameters": {
+            "startTime": {
+              "type": "string",
+              "description": "デバイスのタイムゾーンでの開始時刻。24時間形式の HH:mm です。",
+              "required": true
+            },
+            "durationSeconds": {
+              "type": "integer",
+              "description": "表示時間は1〜86,400秒です。日付をまたぐことができます。",
+              "required": true
+            },
+            "weekdays": {
+              "type": "integer[]",
+              "description": "毎週繰り返す曜日を1〜7個指定します。月曜日は1、日曜日は7です。date と同時に指定できません。両方を省略すると毎日繰り返します。"
+            },
+            "date": {
+              "type": "string",
+              "description": "一度だけ実行するデバイスの現地日付。YYYY-MM-DD 形式です。"
+            },
+            "timezone": {
+              "type": "string",
+              "description": "デバイスの IANA タイムゾーン。",
+              "required": true
+            }
+          }
+        },
+        "editable": {
+          "type": "boolean",
+          "description": "コンテンツ管理 API でこの項目を変更できるかどうか。組み合わせた項目では false です。",
+          "required": true
+        }
+      }
+    }
+  }}
+/>
+
+### レスポンスコード
+
+| HTTP ステータス | 対処方法 |
+| --- | --- |
+| `400` | パス、クエリ、本文の必須項目と値を確認します。|
+| `401` | ウェブでアクセスを再許可するか、API キーやアクセストークンを確認します。|
+| `403` | アカウントからこのデバイスにアクセスできるか確認します。 |
+| `404` | デバイスのシリアル番号が登録されているかを確認します。|
+| `429` | `Retry-After` に指定された秒数を待ちます。[API のレート制限](/docs/service/open/rate_limits)も参照してください。|
+
+Dot Assistant では `dot_list_device_content` を使います。

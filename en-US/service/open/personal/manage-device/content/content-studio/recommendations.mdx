@@ -1,0 +1,162 @@
+---
+title: "List Content Studio recommendations"
+description: "Read recommended collections from Content Studio. With a device filter, each count includes only compatible content."
+new: true
+---
+
+import { ApiPlayground } from 'src/shadcn/components/api-playground';
+import { TypeTable } from 'src/shadcn/components/type-table';
+
+Read recommended collections from Content Studio. With a device filter, each count includes only compatible content.
+
+## Quick Guide
+
+### Prerequisites
+
+In the Playground, sign in to Dot and select **Authorize**. In a script, use a [personal API key](/docs/service/open/get_api) or an [OAuth access token](/docs/service/open/personal/create_oauth_client) as a Bearer token.
+
+### Request Examples
+
+<ApiPlayground
+  endpoint="/api/authV2/open/studio/recommendations"
+  method="GET"
+  queryParams={{
+    "deviceId": {
+      "type": "string",
+      "description": "Sign in to choose a device from your list, or enter a serial number manually. Omit to search without a device filter.",
+      "name": "Device serial number"
+    },
+    "pageIndex": {
+      "type": "number",
+      "step": 1,
+      "min": 0,
+      "name": "Page index",
+      "max": 100000,
+      "default": 0
+    },
+    "pageSize": {
+      "type": "number",
+      "step": 1,
+      "min": 1,
+      "name": "Items per page",
+      "max": 50,
+      "default": 20
+    }
+  }}
+  auth={true}
+  defaultOpen={false}
+/>
+
+### Response Example
+
+`HTTP 200`
+
+```json
+{
+  "items": [
+    {
+      "collectionId": "692db0b233098d2a1615d263",
+      "name": "Daily inspiration",
+      "contentCount": 8
+    }
+  ],
+  "total": 1,
+  "pageIndex": 0,
+  "pageSize": 20
+}
+```
+
+## Troubleshooting
+
+### Endpoint
+
+`/api/authV2/open/studio/recommendations`
+
+### Method
+
+`GET`
+
+### Query Parameters
+
+<TypeTable
+  type={{
+    "deviceId": {
+      "type": "string",
+      "description": "Filter to content compatible with this device. Omit to search without a device filter."
+    },
+    "pageIndex": {
+      "type": "integer",
+      "description": "Zero-based page index. Defaults to 0. Maximum 100,000."
+    },
+    "pageSize": {
+      "type": "integer",
+      "description": "Items per page, from 1 to 50. Defaults to 20."
+    }
+  }}
+/>
+
+### Request Schema
+
+Leave the request body empty.
+
+Use the returned collectionId in [List Collection Contents](/docs/service/open/personal/manage-device/content/content-studio/collection) to view the collection’s items.
+
+### Response Schema
+
+<TypeTable
+  type={{
+    "items": {
+      "type": "object[]",
+      "description": "Results on this page.",
+      "required": true,
+      "items": {
+        "collectionId": {
+          "type": "string",
+          "description": "Recommended collection ID.",
+          "required": true
+        },
+        "name": {
+          "type": "string",
+          "description": "Display name.",
+          "required": true
+        },
+        "description": {
+          "type": "string",
+          "description": "Short description, when available."
+        },
+        "contentCount": {
+          "type": "integer",
+          "description": "Number of items that match the current filters.",
+          "required": true
+        }
+      }
+    },
+    "total": {
+      "type": "integer",
+      "description": "Total number of results for the current filters.",
+      "required": true
+    },
+    "pageIndex": {
+      "type": "integer",
+      "description": "Zero-based page index. Defaults to 0. Maximum 100,000.",
+      "required": true
+    },
+    "pageSize": {
+      "type": "integer",
+      "description": "Items per page, from 1 to 50. Defaults to 20.",
+      "required": true
+    }
+  }}
+/>
+
+### Status Codes
+
+| HTTP status | What to do |
+| --- | --- |
+| `400` | Check the values of required path, query, or body fields. |
+| `401` | Renew web authorization or check your API key or access token. |
+| `403` | Check that your account can access this device. |
+| `404` | Check that the device serial number is registered. |
+| `429` | Wait for the number of seconds in `Retry-After`. See [API rate limits](/docs/service/open/rate_limits). |
+
+Use `dot_list_studio_recommendations` with Dot Assistant.

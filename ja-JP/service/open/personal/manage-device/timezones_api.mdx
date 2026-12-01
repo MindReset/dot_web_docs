@@ -1,0 +1,86 @@
+---
+title: タイムゾーン取得
+---
+
+import { ApiPlayground } from 'src/shadcn/components/api-playground';
+import { TypeTable } from 'src/shadcn/components/type-table';
+
+タイムゾーン API では、現在サーバーが対応しているタイムゾーン一覧を取得できます。デバイス設定 API の `timezone` は、この API が返す `key` のみ指定できます。
+
+## クイックガイド
+
+### 必要条件
+
+Playground では Dot にログインして「アカウントで認証」を選択します。スクリプトでは、[個人用 API キー](/docs/service/open/get_api)または [OAuth アクセストークン](/docs/service/open/personal/create_oauth_client)を Bearer トークンとして送信します。
+
+### リクエスト例
+
+<ApiPlayground
+	baseUrl="https://dot.mindreset.tech"
+	endpoint="/api/authV2/open/timezones"
+	method="GET"
+	auth={true}
+	defaultOpen={false}
+/>
+
+### レスポンス例
+
+```json
+[
+	{
+		"key": "Asia/Shanghai",
+		"name": "上海",
+		"utcOffsetMinutes": 480,
+		"utcOffsetLabel": "UTC+8"
+	}
+]
+```
+
+## トラブルシューティング
+
+### リクエストパス
+
+`/api/authV2/open/timezones`
+
+### メソッド
+
+`GET`
+
+### リクエスト構造
+
+リクエスト本文は空にします。
+
+### レスポンス構造
+
+<TypeTable
+	type={{
+		key: {
+			description: 'タイムゾーンの識別子。デバイス設定で使用する値です。',
+			type: 'string',
+			required: true,
+		},
+		name: {
+			description: '現在のユーザー設定言語に基づくタイムゾーン名。',
+			type: 'string',
+			required: true,
+		},
+		utcOffsetMinutes: {
+			description: '現在の UTC オフセット（分）。UTC より東は正の値です。',
+			type: 'number',
+			required: true,
+		},
+		utcOffsetLabel: {
+			description: '現在の UTC オフセット表示ラベル。',
+			type: 'string',
+			required: true,
+		},
+	}}
+/>
+
+### レスポンスコード
+
+| HTTP ステータス | 説明 |
+| --- | --- |
+| `401` | アクセスを再許可するか、API キーや OAuth アクセストークンを確認します。 |
+| `403` | このアカウントではこの API を呼び出せません。 |
+| `429` | `Retry-After` に指定された秒数だけ待ちます。 |

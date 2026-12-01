@@ -1,0 +1,11 @@
+{
+    "title": "創造所",
+    "pages": [
+        "recommendations",
+        "search",
+        "browse",
+        "collection",
+        "detail",
+        "upload-image"
+    ]
+}

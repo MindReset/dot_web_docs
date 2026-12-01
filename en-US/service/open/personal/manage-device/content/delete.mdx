@@ -1,0 +1,158 @@
+---
+title: "Remove device content"
+description: "Remove one item from the device’s loop or fixed list."
+new: true
+---
+
+import { ApiPlayground } from 'src/shadcn/components/api-playground';
+import { TypeTable } from 'src/shadcn/components/type-table';
+
+Remove one item from the device’s loop or fixed list.
+
+## Quick Guide
+
+### Prerequisites
+
+1. In the Playground, sign in to Dot and select **Authorize**. In a script, use a [personal API key](/docs/service/open/get_api) or an [OAuth access token](/docs/service/open/personal/create_oauth_client) as a Bearer token.
+2. Get the [serial number](/docs/service/open/personal/manage-device/get_device_id) for a device you can control.
+
+### Request Examples
+
+<ApiPlayground
+  endpoint="/api/authV2/open/device/:deviceId/tasks/:taskType/:taskKey/delete"
+  method="POST"
+  pathParams={{
+    "deviceId": {
+      "type": "string",
+      "name": "Device serial number",
+      "required": true
+    },
+    "taskType": {
+      "type": "select",
+      "required": true,
+      "name": "Content list",
+      "default": "loop",
+      "options": [
+        {
+          "value": "loop",
+          "label": "Loop list"
+        },
+        {
+          "value": "fixed",
+          "label": "Fixed list"
+        }
+      ]
+    },
+    "taskKey": {
+      "type": "string",
+      "name": "Content item key",
+      "required": true
+    }
+  }}
+  bodyParams={{
+    "revision": {
+      "type": "string",
+      "name": "List revision",
+      "required": true
+    }
+  }}
+  auth={true}
+  defaultOpen={false}
+/>
+
+```json
+{
+  "revision": "0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef"
+}
+```
+
+### Response Example
+
+`HTTP 200`
+
+```json
+{
+  "taskKey": "q3Ck109u5Lfm",
+  "revision": "fedcba9876543210fedcba9876543210fedcba9876543210fedcba9876543210"
+}
+```
+
+## Troubleshooting
+
+### Endpoint
+
+`/api/authV2/open/device/:deviceId/tasks/:taskType/:taskKey/delete`
+
+### Method
+
+`POST`
+
+### Path Parameters
+
+<TypeTable
+  type={{
+    "deviceId": {
+      "type": "string",
+      "description": "Serial number of a device the caller can access.",
+      "required": true
+    },
+    "taskType": {
+      "type": "\"loop\" | \"fixed\"",
+      "description": "Choose the loop or fixed list.",
+      "required": true
+    },
+    "taskKey": {
+      "type": "string",
+      "description": "Target item key returned by the list endpoint.",
+      "required": true
+    }
+  }}
+/>
+
+### Request Schema
+
+<TypeTable
+  type={{
+    "revision": {
+      "type": "string",
+      "description": "Latest revision from the device content list. A string of 64 lowercase hexadecimal characters.",
+      "required": true
+    }
+  }}
+/>
+
+Get the revision from [List device content](/docs/service/open/personal/manage-device/content/list) first. It applies to that device and list only.
+
+Confirm the device, list, and taskKey before submitting. The response returns the removed item’s taskKey.
+
+### Response Schema
+
+<TypeTable
+  type={{
+    "taskKey": {
+      "type": "string",
+      "description": "Key of the affected item.",
+      "required": true
+    },
+    "revision": {
+      "type": "string",
+      "description": "List revision after the operation. Use it for the next update.",
+      "required": true
+    }
+  }}
+/>
+
+### Status Codes
+
+| HTTP status | What to do |
+| --- | --- |
+| `400` | Check the values of required path, query, or body fields. |
+| `401` | Renew web authorization or check your API key or access token. |
+| `403` | Check that your account can access this device. |
+| `404 CONTENT_TASK_NOT_FOUND` | The item was not found. Read the list again and check the taskKey. |
+| `409 CONTENT_LIST_CHANGED` | The list changed. Use [List device content](/docs/service/open/personal/manage-device/content/list) to obtain a new revision and confirm the target before retrying. |
+| `400 CONTENT_LAYOUT_UNSUPPORTED` | Manage combined items in the Dot app. |
+| `404` | Check that the device serial number is registered. |
+| `429` | Wait for the number of seconds in `Retry-After`. See [API rate limits](/docs/service/open/rate_limits). |
+
+Use `dot_delete_device_content` with Dot Assistant.

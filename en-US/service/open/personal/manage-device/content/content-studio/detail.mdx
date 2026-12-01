@@ -1,0 +1,332 @@
+---
+title: "Read content details"
+description: "Read an item and its input fields to determine what to send when adding it or editing its settings."
+new: true
+---
+
+import { ApiPlayground } from 'src/shadcn/components/api-playground';
+import { TypeTable } from 'src/shadcn/components/type-table';
+
+Read an item and its input fields to determine what to send when adding it or editing its settings.
+
+## Quick Guide
+
+### Prerequisites
+
+In the Playground, sign in to Dot and select **Authorize**. In a script, use a [personal API key](/docs/service/open/get_api) or an [OAuth access token](/docs/service/open/personal/create_oauth_client) as a Bearer token.
+
+### Request Examples
+
+<ApiPlayground
+  endpoint="/api/authV2/open/studio/:contentId"
+  method="GET"
+  pathParams={{
+    "contentId": {
+      "type": "string",
+      "name": "Content ID",
+      "example": "mindreset.post_it_note",
+      "required": true
+    }
+  }}
+  queryParams={{
+    "deviceId": {
+      "type": "string",
+      "description": "Sign in to choose a device from your list, or enter a serial number manually. Omit to search without a device filter.",
+      "name": "Device serial number"
+    },
+    "includeProfiles": {
+      "type": "boolean",
+      "name": "Look up saved profiles",
+      "description": "Set to true to look up the third-party profiles this account has saved for this content."
+    }
+  }}
+  auth={true}
+  defaultOpen={false}
+/>
+
+### Response Example
+
+`HTTP 200`
+
+```json
+{
+  "contentId": "mindreset.post_it_note",
+  "name": "Note",
+  "categories": [
+    "REMINDER"
+  ],
+  "status": "RELEASED",
+  "inputFields": [
+    {
+      "key": "content",
+      "label": "Content",
+      "type": "TEXT_AREA",
+      "editable": true
+    }
+  ],
+  "supportsSavedConnection": false
+}
+```
+
+## Troubleshooting
+
+### Endpoint
+
+`/api/authV2/open/studio/:contentId`
+
+### Method
+
+`GET`
+
+### Path Parameters
+
+<TypeTable
+  type={{
+    "contentId": {
+      "type": "string",
+      "description": "Content ID returned by Content Studio. Use the value as returned.",
+      "required": true
+    }
+  }}
+/>
+
+### Query Parameters
+
+<TypeTable
+  type={{
+    "deviceId": {
+      "type": "string",
+      "description": "Filter to content compatible with this device. Omit to search without a device filter."
+    },
+    "includeProfiles": {
+      "type": "boolean",
+      "description": "Set to true to look up the third-party profiles this account has saved for this content."
+    }
+  }}
+/>
+
+### Request Schema
+
+Leave the request body empty.
+
+### Response Schema
+
+<TypeTable
+  type={{
+    "contentId": {
+      "type": "string",
+      "description": "Content ID returned by Content Studio. Use the value as returned.",
+      "required": true
+    },
+    "name": {
+      "type": "string",
+      "description": "Display name.",
+      "required": true
+    },
+    "description": {
+      "type": "string",
+      "description": "Short description, when available."
+    },
+    "categories": {
+      "type": "string[]",
+      "description": "Category keys assigned to the item.",
+      "required": true
+    },
+    "status": {
+      "type": "string",
+      "description": "Content release status, such as RELEASED or TESTING.",
+      "required": true
+    },
+    "inputFields": {
+      "type": "object[]",
+      "description": "Template inputs. Additional properties depend on the field type.",
+      "required": true,
+      "items": {
+        "key": {
+          "type": "string",
+          "description": "Key to use in settings.",
+          "required": true
+        },
+        "label": {
+          "type": "string",
+          "description": "Display label of the field.",
+          "required": true
+        },
+        "type": {
+          "type": "string",
+          "description": "Input type, such as TEXT, SELECT, NUMBER_PAD, or IMAGE.",
+          "required": true
+        },
+        "description": {
+          "type": "string",
+          "description": "Description of the input."
+        },
+        "placeholder": {
+          "type": "string",
+          "description": "Example or placeholder displayed in the form."
+        },
+        "autoFillPlaceholder": {
+          "type": "string | number",
+          "description": "Suggested placeholder based on the device or account."
+        },
+        "required": {
+          "type": "boolean",
+          "description": "Whether this input is required."
+        },
+        "editable": {
+          "type": "boolean",
+          "description": "Whether this field can be set directly via settings.",
+          "required": true
+        },
+        "options": {
+          "type": "object[]",
+          "description": "Available options for select inputs.",
+          "items": {
+            "value": {
+              "type": "string | number",
+              "description": "Value to submit.",
+              "required": true
+            },
+            "label": {
+              "type": "string",
+              "description": "Display name.",
+              "required": true
+            }
+          }
+        },
+        "default": {
+          "type": "string | number",
+          "description": "Default value declared by the template."
+        },
+        "limit": {
+          "type": "integer",
+          "description": "Input length limit declared by the template."
+        },
+        "aspect": {
+          "type": "number[]",
+          "description": "Width and height ratio for image inputs."
+        },
+        "providerId": {
+          "type": "string",
+          "description": "Identifier of the linked third-party service."
+        },
+        "regex": {
+          "type": "string",
+          "description": "Text matching expression declared by the template."
+        },
+        "availableRegion": {
+          "type": "string[]",
+          "description": "Regions available for location selection."
+        },
+        "status": {
+          "type": "string",
+          "description": "Release status of the input field."
+        }
+      }
+    },
+    "supportsSavedConnection": {
+      "type": "boolean",
+      "description": "Whether the template supports a saved third-party connection.",
+      "required": true
+    },
+    "savedConnections": {
+      "type": "object",
+      "description": "Returned when includeProfiles is true and the content supports saved profiles. Contains profile IDs, names, and status.",
+      "parameters": {
+        "defaultProfileId": {
+          "type": "UUID | null",
+          "description": "The default profile ID, or null if no default has been set.",
+          "required": true
+        },
+        "profiles": {
+          "type": "object[]",
+          "description": "Profiles this account has saved for the service used by this content.",
+          "required": true,
+          "items": {
+            "id": {
+              "type": "UUID",
+              "description": "Profile ID for connection.profileId.",
+              "required": true
+            },
+            "name": {
+              "type": "string",
+              "description": "Profile name.",
+              "required": true
+            },
+            "status": {
+              "type": "\"saved\"",
+              "description": "Saved.",
+              "required": true
+            }
+          }
+        }
+      }
+    }
+  }}
+/>
+
+### Values for content settings
+
+Use the names and types from inputFields when submitting settings. Use null to clear an optional value. Submit values directly only for fields with editable set to true.
+
+When details return supportsSavedConnection: true, use connection to choose a saved profile, or send `{"mode":"custom","value":"YOUR_PROVIDER_VALUE"}` from your own script to supply the provider value. Dot encrypts the value for that item. The account holder still needs to grant access for third-party OAuth services.
+
+To choose a saved profile in code, pass `includeProfiles=true` to this endpoint, find the profile by name in `savedConnections.profiles`, and use its `id` as `connection.profileId`.
+
+| Input type | JSON value |
+| --- | --- |
+| `TEXT / TEXT_ASCII / TEXT_AREA` | A string. TEXT_ASCII accepts ASCII characters only. |
+| `NUMBER_PAD / DIAL_PAD` | A finite number or a plain decimal string. |
+| `SELECT` | A value from options. Keep the original value type. |
+| `DATE` | An ISO 8601 date or date-time string. |
+| `LOCATION_SELECT` | An array of strings. |
+| `LOCATION` | An object with name and location strings. |
+| `IMAGE` | A file object for an image already uploaded by this account. Supports PNG, JPEG, GIF, and WebP. |
+| `API_KEY / DIDA_365 / THIRD_PARTY_APP` | Link the service in Dot and use connection to select an available configuration. |
+
+#### Image file fields
+
+Use [Upload a content image](/docs/service/open/personal/manage-device/content/content-studio/upload-image) to get the file object, then put it in the corresponding settings field.
+
+<TypeTable
+  type={{
+    "type": {
+      "type": "'cloud'",
+      "required": true
+    },
+    "key": {
+      "type": "string",
+      "description": "Storage key returned after the upload. Use it as returned.",
+      "required": true
+    },
+    "name": {
+      "type": "string",
+      "description": "File name.",
+      "required": true
+    },
+    "size": {
+      "type": "number",
+      "description": "File size in bytes.",
+      "required": true
+    },
+    "mime": {
+      "type": "string",
+      "description": "Image MIME type, such as image/png.",
+      "required": true
+    }
+  }}
+/>
+
+### Status Codes
+
+| HTTP status | What to do |
+| --- | --- |
+| `400` | Check the values of required path, query, or body fields. |
+| `401` | Renew web authorization or check your API key or access token. |
+| `403` | Check that your account can access this device. |
+| `404 CONTENT_NOT_AVAILABLE` | Content unavailable. Check the content ID, device compatibility, and region. |
+| `404` | Check that the device serial number is registered. |
+| `429` | Wait for the number of seconds in `Retry-After`. See [API rate limits](/docs/service/open/rate_limits). |
+| `503 third_party_input_unavailable` | Saved profile lookup is temporarily unavailable. Try again later or omit includeProfiles to read the content details. |
+
+Use `dot_get_studio_content` with Dot Assistant. Set `includeProfiles: true` to look up saved profiles.

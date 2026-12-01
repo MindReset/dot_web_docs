@@ -7,7 +7,7 @@ description: 创建个人 OAuth 客户端，并用访问令牌调用 Dot. 设备
 
 ## 创建客户端
 
-1. 在 Dot. App 打开「更多 → API 密钥与 OAuth」，或在网页端打开[我的账户 → API 密钥与 OAuth](/panel?tab=my-account&accountTab=api-keys)。
+1. 在 Dot. App 打开「更多 → API 密钥与 OAuth」，或在网页端打开[我的账户 → API 访问](/panel?tab=my-account&accountTab=api-keys)。
 2. 在「OAuth 客户端」中选择「创建 OAuth 客户端」，输入名称。
 3. 复制客户端 ID 和客户端密钥，保存在服务端。客户端密钥只在创建时显示。
 
@@ -15,15 +15,18 @@ description: 创建个人 OAuth 客户端，并用访问令牌调用 Dot. 设备
 
 ## 获取访问令牌
 
-在服务端用 HTTP Basic 认证发送客户端 ID 和密钥，并以 `client_credentials` 换取访问令牌。以下示例只请求读取设备列表的权限。省略 `scope` 时会请求该客户端的所有权限。API 仍按账号的当前设备权限处理请求。
+在服务端向 `POST /api/authV2/oauth2/token` 发送 `application/x-www-form-urlencoded` 请求。通过 HTTP Basic 提供客户端 ID 和密钥，并在请求体设置 `grant_type=client_credentials`。
 
 ```bash
 curl --user "$DOT_CLIENT_ID:$DOT_CLIENT_SECRET" \
   --data 'grant_type=client_credentials' \
-  --data 'scope=dot.devices:read' \
   https://dot.mindreset.tech/api/authV2/oauth2/token
 ```
 
+成功响应中的 `access_token` 用于调用 API，`expires_in` 是令牌剩余有效秒数。令牌到期后，用同一个客户端重新请求。
+
 ## 调用设备 API
 
-调用[设备列表 API](/docs/service/open/list_devices_api)时，在 `Authorization` 请求头中传入 `Bearer <access_token>`。令牌过期后，可用同一个客户端重新获取。需要更换密钥时，在网页端的「API 密钥与 OAuth」中重置客户端密钥并更新使用方。
+调用[设备列表 API](/docs/service/open/personal/manage-device/list_devices_api)等设备接口时，在 `Authorization` 请求头发送 `Bearer <access_token>`。
+
+如需更换客户端密钥，在网页端的「我的账户 → API 访问」重置密钥，再更新使用它的脚本或服务。

@@ -1,0 +1,567 @@
+---
+title: Canvas コンテンツを制御
+---
+
+import Link from "fumadocs-core/link";
+import { ApiPlayground } from "src/shadcn/components/api-playground";
+import { canvasPlaygroundFields } from 'src/components/Docs/canvasPlaygroundFields';
+
+## クイックガイド
+
+### 必要条件
+
+1. Playground では Dot にログインして「アカウントで認証」を選択します。スクリプトでは、[個人用 API キー](/docs/service/open/get_api)または [OAuth アクセストークン](/docs/service/open/personal/create_oauth_client)を Bearer トークンとして送信します。
+2. 操作できるデバイスの[シリアル番号](/docs/service/open/personal/manage-device/get_device_id)を取得します。
+3. デバイスが電源とネットワークに接続されていることを確認します；
+4. [コンテンツを追加](/docs/service/open/personal/manage-device/content/add)で `mindreset.canvas_api` をデバイスのループリストまたは固定リストに追加します。
+
+<Callout type="info" title="Canvas API の用途">
+  Text API はテキストカードをすばやく送る用途に向いており、Image API は 1
+  枚の画像表示に向いています。Canvas API
+  では、自分のデータからカード、ダッシュボード、小さなビジュアル実験を作れます。
+</Callout>
+
+<Callout type="info" title="画面構造の書き方">
+  Canvas API は `windowData` で画面構造を表します。書き方は React-elements-like
+  objects に近く、各要素はオブジェクトで、`type` が要素種別、`props`
+  がスタイルと内容、`props.children`
+  がテキスト、子要素、または子要素の配列になります。
+</Callout>
+
+<Callout type="info" title="最外層コンテナには通常 padding は不要です">
+  デバイスのレイアウトは `windowData.default`
+  の外側で基本的な余白を処理します。最外層要素は構造、背景、整列を優先してください。全面表示、背景色変更、FULL
+  レイアウトの上書きが必要な場合は `layoutFull` を渡します。
+</Callout>
+
+<Callout type="info" title="コンテンツリストと表示タイミング">
+	更新するコンテンツをループリストまたは固定リストから選びます。指定しない場合はループリストを使用します。タスク識別子は選択したリスト内だけで検索し、省略時はそのリストの最初の対応する API コンテンツを更新します。
+
+	ループリストでは即時表示を有効にすると、オンラインのデバイスへ更新を要求します。バッテリー駆動でスリープ中の場合は保存し、自動起動時に取得します。固定リストでは [固定スケジュール](/docs/service/open/personal/manage-device/content/schedule)に従い、現在表示中でも次回の予定された更新を待ちます。API は時間設定を変更しません。詳しくは<Link href="/docs/quote_0/faq/refresh_timing">時間の仕組み</Link>をご覧ください。
+</Callout>
+
+即時更新はデバイスごとに 2 秒に 1 回までです。`429` が返った場合は、`Retry-After` が示す秒数だけ待ってから再試行してください。詳しくは [API のレート制限](/docs/service/open/rate_limits)をご覧ください。
+
+### リクエスト例
+
+<ApiPlayground
+  baseUrl="https://dot.mindreset.tech"
+  endpoint="/api/authV2/open/device/:deviceId/canvas"
+  method="POST"
+  pathParams={{
+    deviceId: {
+      type: "string",
+      required: true,
+      name: "デバイスシリアル番号",
+    },
+  }}
+  bodyParams={{
+    taskType: {
+      type: "select",
+      name: "コンテンツリスト",
+      default: "loop",
+      description: "更新するコンテンツのリスト。ループリストまたは固定リストを選び、省略時はループリストを使用します。",
+      options: [
+        { value: "loop", label: "ループリスト" },
+        { value: "fixed", label: "固定リスト" },
+      ],
+    },
+    refreshNow: {
+      type: "boolean",
+      name: "すぐに表示",
+      description: "ループリストでは、有効にすると即時表示を要求し、無効にすると保存のみ行います。固定リストではこの設定に関係なく、現在表示中でも次回の予定された更新を待ちます。",
+      default: true,
+    },
+    taskKey: {
+      type: "string",
+      name: "タスク識別子",
+      description:
+        "選択したリストの一覧 API で取得したタスク識別子。省略すると、そのリストの最初の対応する API コンテンツを更新します。ほかのリストは検索しません。",
+    },
+    taskAlias: {
+      type: "string",
+      name: "タスク別名",
+      description:
+        "デバイスタスク一覧で複数の Canvas API コンテンツを区別するために使います。デバイス表示には影響しません。",
+    },
+    ...canvasPlaygroundFields("ja-JP", {
+      badge: "DOT OPENAPI",
+      title: "Canvas API",
+      message: "JSON で画面内容、状態、レイアウトを組み合わせます。",
+      status: "LIVE",
+      footer: "WRITE / SEND / DONE",
+    }),
+    link: {
+      type: "string",
+      name: "タップリンク",
+    },
+    border: {
+      type: "select",
+      name: "画面の枠色",
+      default: 0,
+      options: [
+        { value: 0, label: "白" },
+        { value: 1, label: "黒" },
+      ],
+    },
+  }}
+  auth={true}
+  defaultOpen={false}
+/>
+
+#### 固定リストのコンテンツを更新する
+
+固定リストを取得し、レスポンスから `CANVAS_API` コンテンツを探して、その `key` を `taskKey` として使います。
+
+```bash
+curl 'https://dot.mindreset.tech/api/authV2/open/device/{{deviceId}}/fixed/list' \
+  -H 'Authorization: Bearer dot_app_{{apiKey}}'
+```
+
+同じ書き込み API に、`taskType: "fixed"` と取得した `taskKey` をリクエストのトップレベルで送ります。次のリクエストは保存のみを行い、`refreshNow: true` でも固定コンテンツを早めに表示・更新しません。
+
+```bash
+curl -X POST 'https://dot.mindreset.tech/api/authV2/open/device/{{deviceId}}/canvas' \
+  -H 'Authorization: Bearer dot_app_{{apiKey}}' \
+  -H 'Content-Type: application/json' \
+  -d '{
+  "taskType": "fixed",
+  "taskKey": "{{taskKey}}",
+  "refreshNow": true,
+  "data": {
+    "title": "今日の進捗"
+  },
+  "windowData": {
+    "default": [
+      {
+        "type": "div",
+        "props": {
+          "tw": "flex w-full h-full items-center justify-center bg-white text-black",
+          "children": "{{get inputData \"title\"}}"
+        }
+      }
+    ]
+  }
+}'
+```
+
+### レスポンス例
+
+以下はループコンテンツを即時表示した場合のレスポンス例です。
+
+```json
+{
+  "message": "デバイス ABCD1234ABCD Canvas API コンテンツが切り替わりました。"
+}
+```
+
+## トラブルシューティング
+
+### リクエストパス
+
+`/api/authV2/open/device/:deviceId/canvas`
+
+### メソッド
+
+`POST`
+
+### パスパラメータ
+
+<TypeTable
+  type={{
+    "deviceId": {
+      "type": "string",
+      "description": "デバイスのシリアル番号。",
+      "required": true
+    }
+  }}
+/>
+
+### リクエスト構造
+
+Canvas API のリクエストは、内容データと画面構造を組み合わせて送信します。`data` には画面から読み取る値を入れ、`windowData` には要素構造を記述します。必要に応じて、`taskAlias` でデバイスタスク一覧の別名を設定し、`layoutFull` で FULL レイアウトを調整し、`link` でタップリンクを設定し、`border` で画面の枠色を選択できます。
+
+`taskType`、`taskKey`、`refreshNow` はリクエストのトップレベルに置き、`data` に入れないでください。
+
+フィールドの意味が衝突しないように、`data` の中では `type`、`key`、`windowData`、`layoutFull`、`taskAlias`、`link`、`border`、`__proto__`、`constructor`、`prototype` をキーとして使用しないでください。
+
+```json
+{
+  "refreshNow": true,
+  "taskAlias": "Morning canvas",
+  "data": {
+    "badge": "DOT OPENAPI",
+    "title": "Canvas API",
+    "message": "JSON で画面内容、状態、レイアウトを組み合わせます。",
+    "status": "LIVE",
+    "footer": "WRITE / SEND / DONE"
+  },
+  "windowData": {
+    "default": [
+      {
+        "type": "div",
+        "props": {
+          "tw": "flex flex-col w-full h-full min-w-0 min-h-0 bg-white text-black gap-[8px]",
+          "children": [
+            {
+              "type": "div",
+              "props": {
+                "tw": "flex flex-row items-center justify-between shrink-0 text-10-chillduansans",
+                "children": [
+                  {
+                    "type": "span",
+                    "props": {
+                      "tw": "font-bold",
+                      "children": "{{get inputData \"badge\" default=\"DOT OPENAPI\"}}"
+                    }
+                  },
+                  {
+                    "type": "span",
+                    "props": {
+                      "children": "{{get inputData \"status\" default=\"LIVE\"}}"
+                    }
+                  }
+                ]
+              }
+            },
+            {
+              "type": "div",
+              "props": {
+                "tw": "flex flex-col flex-1 min-h-0 justify-center gap-[6px]",
+                "children": [
+                  {
+                    "type": "div",
+                    "props": {
+                      "tw": "text-28-chillduansans font-bold leading-none min-w-0",
+                      "style": {
+                        "lineClamp": 2,
+                        "overflow": "hidden",
+                        "textOverflow": "ellipsis"
+                      },
+                      "children": "{{get inputData \"title\" default=\"Canvas API\"}}"
+                    }
+                  },
+                  {
+                    "type": "div",
+                    "props": {
+                      "tw": "text-16-chillduansans leading-[1.16] min-w-0",
+                      "style": {
+                        "lineClamp": 3,
+                        "overflow": "hidden",
+                        "textOverflow": "ellipsis"
+                      },
+                      "children": "{{get inputData \"message\" default=\"\"}}"
+                    }
+                  }
+                ]
+              }
+            },
+            {
+              "type": "div",
+              "props": {
+                "tw": "flex flex-row items-center gap-[6px] shrink-0 text-10-chillduansans",
+                "children": [
+                  {
+                    "type": "span",
+                    "props": {
+                      "tw": "w-[6px] h-[6px] rounded-full bg-black shrink-0",
+                      "children": ""
+                    }
+                  },
+                  {
+                    "type": "span",
+                    "props": {
+                      "tw": "min-w-0",
+                      "style": {
+                        "overflow": "hidden",
+                        "textOverflow": "ellipsis",
+                        "whiteSpace": "nowrap"
+                      },
+                      "children": "{{get inputData \"footer\" default=\"WRITE / SEND / DONE\"}}"
+                    }
+                  }
+                ]
+              }
+            }
+          ]
+        }
+      }
+    ]
+  },
+  "layoutFull": {
+    "tw": "p-[12px]"
+  },
+  "link": "https://dot.mindreset.tech",
+  "border": 0
+}
+```
+
+### windowData の書き方
+
+- `windowData` には `default` レイヤー配列が必要です；
+- 要素は通常 `{ "type": "div", "props": { ... } }` の形で書きます；
+- `props.tw` には Tailwind-like なスタイル、`props.style` には明示的なインラインスタイルを書きます；
+- `div` は既定で `flex` コンテナとして扱われます。別の表示方法が必要な場合は、`props.tw` に `block`、`grid`、`hidden` などの display class を書くか、`props.style.display` を指定します；
+- `props.children` は文字列、1 つの要素オブジェクト、または要素配列を指定できます；
+- 動的な内容は `{{get inputData "user.name" default="-"}}` のように、リクエスト `data` の値を読み取れます；
+- リスト構造では、繰り返すノードの `props` 内に `$for` を書けます。`$empty` は `$for` と同じ階層に置き、配列が空のときにそのノードを置き換えます；
+- よく使う要素は `div`、`span`、`img` です；
+- 画像には data URI または匿名アクセス可能な `http(s)` 画像 URL を使用できます；
+- 最外層コンテナに追加の padding は不要です。`layoutFull` を省略した場合はデバイス FULL レイアウトの既定余白が使われます。FULL レイアウトを上書きしたい場合は `layoutFull.tw` または `layoutFull.style` を使用します；
+- 安定したレンダリングのため、リクエストのサイズと複雑さには制限があります。
+
+#### リスト構造：`$for` / `$empty`
+
+`$for` は JSON コンパイル時に要素を展開します。ブラウザ上の JavaScript ループではありません。繰り返したいノードの `props` に書き、繰り返される単位はそのノード自身です。`items` は現在のテンプレートコンテキストから配列を読む JSON path です。`as` と `index` はループ本文にローカル値を注入します。`limit` は任意で、省略するとすべての行を生成し、画面上に何行見えるかはデバイスのレイアウトに従います。
+
+```json
+{
+  "type": "div",
+  "props": {
+    "$for": {
+      "items": "inputData.tasks",
+      "as": "task",
+      "index": "index"
+    },
+    "$empty": {
+      "type": "div",
+      "props": {
+        "children": "タスクはありません"
+      }
+    },
+    "children": "{{index}}. {{get task \"title\" default=\"\"}}"
+  }
+}
+```
+
+#### 条件とフォーマット
+
+要素全体を追加、置換、削除する構造レベルの条件には `$ifAny` / `$then` / `$else` を使います。`$ifAny` には 1 つの JSON path、または path 配列を指定できます。いずれかの値が存在し内容を持つ場合は `$then`、それ以外は `$else` が使われます。
+
+```json
+{
+  "$ifAny": ["inputData.icon", "inputData.signature"],
+  "$then": {
+    "type": "div",
+    "props": {
+      "children": "{{get inputData \"signature\" default=\"\"}}"
+    }
+  },
+  "$else": {
+    "type": "div",
+    "props": {
+      "children": "署名はありません"
+    }
+  }
+}
+```
+
+文字列内の短い条件分岐にはテンプレート構文の `if` / `else` または `compare` を使います。値が存在し内容を持つかを見る場合は `if`、2 つの値を明示的に比較する場合は `compare` を使います：
+
+```hbs
+{{#if (get inputData "title" default="")}}{{get
+    inputData
+    "title"
+  }}{{else}}無題{{/if}}
+{{#compare inputData.status "===" "done"}}完了{{else}}進行中{{/compare}}
+```
+
+日付表示には `formatDate`、数字表示には `formatCompactNumber` を使います。K/M のような compact 表示ではなく通常の数値表示が必要な場合は、3 番目の引数に `standard` を指定します。
+
+```hbs
+{{formatDate inputData.date "yyyy/MM/dd" "Asia/Shanghai"}}
+{{formatDate inputData.date "EEE" "Asia/Shanghai"}}
+{{formatCompactNumber inputData.count}}
+{{formatCompactNumber inputData.count "ja-JP" "standard" 0}}
+```
+
+### 対応しているスタイルとカスタム Tailwind クラス
+
+Canvas API は、デバイス向けの静的レンダリングに適したスタイル能力を提供します。スタイルの境界は **React object-like 要素構造 + 静的 CSS サブセット**に、Dot. 独自の Tailwind フォント utility、ブレークポイント処理、画像処理クラスを足したものです。
+
+| 書き方                               | 対応元                            | 説明                                                                                 |
+| ------------------------------------ | --------------------------------- | ------------------------------------------------------------------------------------ |
+| `props.style`                        | Dot Canvas 静的スタイルサブセット | ピクセル値や明示的なスタイルに向いています。                                         |
+| `props.tw`                           | Tailwind-like 構文 + Dot. 拡張    | レイアウト、色、余白、フォントクラス、画像処理クラスを素早く書く用途に向いています。 |
+| `layoutFull.tw` / `layoutFull.style` | Dot. layout 外枠の上書き          | 全画面表示、背景、padding の上書きに使います。                                       |
+
+Dot Canvas の `props.style` サポート一覧は、静的 CSS の対応表に合わせています。主なカテゴリには、CSS 変数、`display`、`position`、`color`、`margin`、`padding`、`top/right/bottom/left`、`width/height`、`minWidth/minHeight/maxWidth/maxHeight`、`border*`、`borderRadius*`、Flexbox、`gap`、`fontFamily`、`fontSize`、`fontWeight`、`fontStyle`、`tabSize`、`textAlign`、`textIndent`、`textTransform`、`textOverflow`、`textDecoration`、`textShadow`、`letterSpacing`、`lineHeight`、`whiteSpace`、`lineClamp`、`wordBreak`、`textWrap`、`backgroundColor`、`backgroundImage`、`backgroundPosition`、`backgroundSize`、`backgroundClip`、`backgroundRepeat`、`transform`、`transformOrigin`、`objectFit`、`objectPosition`、`opacity`、`boxSizing`、`boxShadow`、`overflow`、`filter`、`clipPath`、`mask*`、`WebkitTextStroke*` があります。
+
+このスタイル一覧は `props.style` の範囲だけを示します。以下のフォントクラス、ブレークポイント処理、`img-*` 画像処理クラスは、Dot. が `props.tw` に追加しているカスタム Tailwind 拡張レイヤーです。
+
+重要な制限：Canvas API は完全なブラウザ環境ではありません。`<style>`、外部 `<link>`、`<script>` は使えません。3D transform、`z-index`、`calc()` も対応していません。`currentColor` は `color` プロパティでのみ信頼できます。高度な組版機能や RTL 言語も現在の主な対象ではありません。Canvas API でも JSX、任意の JS 式、React hooks、ブラウザ API、外部 CSS、カスタムコンポーネントは使えません。
+
+よく使う `props.tw` には、`flex`、`flex-row`、`flex-col`、`flex-1`、`shrink-0`、`grow`、`items-*`、`justify-*`、`w-full`、`h-full`、`w-[84px]`、`h-[40px]`、`min-w-0`、`min-h-0`、`max-h-[200px]`、`gap-*`、`gap-[5px]`、`p-*`、`px-[8px]`、`py-[5px]`、`bg-*`、`text-*`、`border*`、`rounded*`、`overflow-hidden`、`box-border`、`box-content`、`fill-black`、`fill-white` があります。Tailwind クラスが不確かな場合は `props.style` を優先してください。
+
+文字には次のフォントクラスを使えます：
+
+| 種類                | 構文                                    | 例                            |
+| ------------------- | --------------------------------------- | ----------------------------- |
+| 通常フォント        | `text-{size}-{font}`                    | `text-18-chillduansans`       |
+| 任意 px サイズ      | `text-[Npx]-{font}`                     | `text-[20px]-playfairdisplay` |
+| Tailwind サイズキー | `text-{xs/sm/base/lg/xl/2xl...}-{font}` | `text-lg-chillduansans`       |
+| ピクセルフォント    | `text-pixel-{size}[-variant]`           | `text-pixel-12-zpix`          |
+
+よく使う通常フォント key：`chillduansans`、`chillksans`、`chillorganic`、`chillroundf`、`chillroundgothic`、`logoscunboundedsans`、`maokenyingbikaishuj0.09`、`playfairdisplay`、`zihunzhoukesong`。
+
+ピクセルフォントクラス：`text-pixel-8`、`text-pixel-8-quan`、`text-pixel-10`、`text-pixel-12`、`text-pixel-12-xiaoya`、`text-pixel-12-zpix`、`text-pixel-16`、`text-pixel-16-cusong`、`text-pixel-16-unifont`、`text-pixel-16-unifontmono`、`text-pixel-24`。
+
+テキスト組版では、`props.style` に `fontSize`、`fontWeight`、`lineHeight`、`letterSpacing`、`whiteSpace`、`wordBreak`、`lineClamp`、`textOverflow`、`overflow` を使うのが安定しています。複数行本文の例：
+
+```json
+{
+  "tw": "text-18-chillduansans",
+  "style": {
+    "lineHeight": "20px",
+    "whiteSpace": "pre-wrap",
+    "wordBreak": "break-word",
+    "overflow": "hidden"
+  }
+}
+```
+
+画像要素では、`img.props.tw` に電子ペーパー向け画像処理クラスを追加できます：
+
+```txt
+img-dither-none
+img-dither-diffusion
+img-dither-ordered
+
+img-kernel-threshold
+img-kernel-atkinson
+img-kernel-burkes
+img-kernel-floyd-steinberg
+img-kernel-sierra2
+img-kernel-stucki
+img-kernel-jarvis-judice-ninke
+img-kernel-diffusion-row
+img-kernel-diffusion-column
+img-kernel-diffusion-2d
+
+img-levels-2
+img-levels-3
+img-levels-4
+img-levels-8
+img-levels-16
+```
+
+画像の配置には `style.objectFit` と `style.objectPosition`、たとえば `contain` / `center bottom` を使ってください。`aspect-ratio`、CSS Grid、絶対配置、疑似クラス、メディアクエリ、外部 CSS、スクリプト、カスタムコンポーネントには依存しないでください。これらは Canvas API の安定サポート範囲ではありません。
+
+### レスポンス構造
+
+<TypeTable
+  type={{
+    "message": {
+      "type": "string",
+      "description": "リクエスト結果。",
+      "required": true
+    }
+  }}
+/>
+
+### レスポンスコード
+
+| HTTP ステータス | 説明 |
+| --- | --- |
+| `200` | コンテンツを保存したか、デバイスに更新を要求しました。 |
+| `400` | リクエスト項目とキャンバスの要素を確認します。 |
+| `404` | デバイスと対象の項目キーを確認します。 |
+| `429` | `Retry-After` に指定された秒数だけ待ちます。 |
+
+#### よくあるエラー例
+
+未対応の要素タイプ：
+
+```json
+{
+  "windowData": {
+    "default": [
+      {
+        "type": "button",
+        "props": {
+          "children": "Bad type"
+        }
+      }
+    ]
+  }
+}
+```
+
+レスポンス：
+
+```json
+{
+  "message": "デバイス ABCD1234ABCD の canvas 要素 button はサポートされていません（位置：windowData.default[0].type）。現在は div、span、img のみ使用できます。"
+}
+```
+
+未対応の属性：
+
+```json
+{
+  "windowData": {
+    "default": [
+      {
+        "type": "div",
+        "props": {
+          "children": [
+            {
+              "type": "span",
+              "props": {
+                "onClick": "alert(1)",
+                "children": "Unsafe"
+              }
+            }
+          ]
+        }
+      }
+    ]
+  }
+}
+```
+
+レスポンス：
+
+```json
+{
+  "message": "デバイス ABCD1234ABCD の canvas 属性 onClick はサポートされていません（位置：windowData.default[0].props.children[0].props.onClick）。"
+}
+```
+
+無効な画像 src：
+
+```json
+{
+  "windowData": {
+    "default": [
+      {
+        "type": "div",
+        "props": {
+          "children": [
+            {
+              "type": "img",
+              "props": {
+                "src": "data:image/png;base64,not-a-png"
+              }
+            }
+          ]
+        }
+      }
+    ]
+  }
+}
+```
+
+レスポンス：
+
+```json
+{
+  "message": "デバイス ABCD1234ABCD の canvas 画像 src が無効です（位置：windowData.default[0].props.children[0].props.src）。data:image/*;base64,... または匿名アクセス可能な http(s) 画像 URL を指定してください。"
+}
+```
+
+#### リストと表示タイミングの確認
+
+- `400`：`taskType` には `loop` または `fixed` を指定してください。
+- `404`：一覧取得と書き込みで同じ `taskType` を使い、そのリスト内の対応する API コンテンツの `taskKey` を指定してください。`taskType` の省略時はループリストを選択します。
+- 固定コンテンツの保存後も画面が変わらない場合：固定スケジュールを確認し、次回の予定された更新を待ってください。`refreshNow: true` でも固定コンテンツは即時更新されません。

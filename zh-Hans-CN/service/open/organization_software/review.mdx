@@ -7,14 +7,15 @@ new: true
 import { ApiPlayground } from 'src/shadcn/components/api-playground';
 import { TypeTable } from 'src/shadcn/components/type-table';
 
-[提交正式版](/docs/service/open/organization_software/publish)后，可以在组织的「软件」里打开版本查看审核进度，也可以用组织凭据[查询版本详情](/docs/service/open/organization_software/organization_versions)。审核通过后，正式版会自动生效。
+[提交正式版](/docs/service/open/organization_software/publish)后，可以在组织的「软件」里打开版本查看审核进度，也可以通过组织 API [查询版本详情](/docs/service/open/organization_software/organization_versions)。审核通过后，正式版会自动生效。
 
-## 在网页上处理审核
+## 快速指引
 
-- 正式版草稿点击「提交审核」后变为**待审核**。需要改动时可「撤回审核」，回到草稿。
-- 状态为**需修改**时，查看审核意见，点「修改后重新提交」。可编辑说明、保留或替换软件文件，再提交同一个版本。
+### 必要条件
 
-## 用组织 API 重新提交
+在表单中登录 Dot 并点击「获取授权」。通过脚本调用时，在 `Authorization` 请求头中以 `Bearer` 发送[组织 API 密钥或 OAuth 访问令牌](/docs/service/open/organization/credentials)。
+
+### 请求示例
 
 正式版进入 `rejected` 状态时，先[查询版本详情](/docs/service/open/organization_software/organization_versions)读取 `reviewReason`、`id` 和本轮 `reviewId`。准备上传时沿用 `firmwareId` 和 `version`，将详情的 `id` 填入 `revision.versionId`，并传入 `revision.reviewId`。
 
@@ -55,7 +56,45 @@ import { TypeTable } from 'src/shadcn/components/type-table';
   }}
 />
 
-### 请求体
+### 响应示例
+
+保留已有文件且没有替换文件时，准备上传返回以下响应。确认后返回同一版本及新的审核 ID。
+
+```json
+{
+  "uploadId": "000000000000000000000102",
+  "expiresAt": "2030-01-01T00:15:00.000Z",
+  "uploads": {}
+}
+```
+
+以下为响应节选。
+
+确认重新提交后，返回同一版本的待审核状态。
+
+```json
+{
+  "id": "000000000000000000000104",
+  "firmwareId": "000000000000000000000101",
+  "version": "1.2.0",
+  "status": "RELEASED",
+  "state": "pending",
+  "reviewId": "00000000-0000-4000-8000-000000000106"
+}
+```
+
+## 问题排查
+
+### 请求路径
+
+- `POST` `/api/authV2/organization/software/upload`
+- `POST` `/api/authV2/organization/software/upload/complete`
+
+### 请求方法
+
+`POST`
+
+### 请求结构
 
 <TypeTable
   type={{
@@ -130,4 +169,20 @@ import { TypeTable } from 'src/shadcn/components/type-table';
   }}
 />
 
+### 响应结构
+
 拿到新的 `uploadId` 后，按[上传步骤](/docs/service/open/organization_software/upload)上传 `uploads` 中的文件，再确认上传。如果收到 `409 ORGANIZATION_SOFTWARE_STATE_CHANGED`，先重新查询版本详情，再使用当前的 `reviewId`。
+
+### 响应说明
+
+| HTTP 状态码 | 处理方法 |
+| --- | --- |
+| `401 / 403` | 重新获取组织授权，或检查组织凭据及其权限。 |
+| `404` | 核对软件 ID、版本 ID 和发布状态。 |
+| `409` | 重新查询版本详情，确认版本状态后再操作。 |
+| `429` | 按 `Retry-After` 指定的秒数等待后重试。 |
+
+### 在网页上处理审核
+
+- 正式版草稿点击「提交审核」后变为**待审核**。需要改动时可「撤回审核」，回到草稿。
+- 状态为**需修改**时，查看审核意见，点「修改后重新提交」。可编辑说明、保留或替换软件文件，再提交同一个版本。

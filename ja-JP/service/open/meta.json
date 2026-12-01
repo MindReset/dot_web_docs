@@ -1,7 +1,7 @@
 {
     "title": "オープンプラットフォーム",
     "pages": [
-        "what_is_api",
+        "connect-your-agent",
         "rate_limits",
         "personal",
         "organization"

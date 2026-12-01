@@ -6,44 +6,52 @@ new: true
 
 Devices can query published versions, download and verify an OTA file, and install the update through their device software. Your website can also offer files for first-time wired flashing or recovery.
 
-## OTA update steps
+## Quick Guide
+
+### Prerequisites
+
+First [query the version from the device](/docs/service/open/organization_software/version_query) to get the OTA download URL.
+
+### Request Examples
+
+Send GET to `ota.downloadUrl` from the version query and follow the redirect.
+
+Set `OTA_DOWNLOAD_URL` to `ota.downloadUrl` from the version response, then save the binary.
+
+```bash
+curl --fail --location --output firmware.bin "$OTA_DOWNLOAD_URL"
+```
+
+#### OTA update steps
 
 <Steps>
 <Step>
-### Query the version
+##### Query the version
 
 [Query from the device](/docs/service/open/organization_software/version_query) with the software ID `firmwareId` and installed version `currentVersion`. For a routine update, proceed when `needUpdate` is `true` and `ota` contains file details.
 
 </Step>
 <Step>
-### Follow the 302 and download
+##### Follow the 302 and download
 
 Send `GET` to `ota.downloadUrl`. Follow the HTTP `302` redirect to the signed CDN URL in `Location` and read the binary file from the successful response. With cURL, use `--location`.
 
 </Step>
 <Step>
-### Verify the file
+##### Verify the file
 
 Confirm that the device series, model, and hardware edition in the query response match the device. After downloading, compare the file's byte count and SHA-256 with `ota.size` and `ota.sha256`.
 
 </Step>
 <Step>
-### Install the update
+##### Install the update
 
 Once verification passes, install the file through the device software's OTA update process.
 
 </Step>
 </Steps>
 
-## Signature lifetime and retries
-
-While the release is live, each request to `ota.downloadUrl` returns a fresh signed CDN URL. The URL in the `302` response's `Location` header is **valid for up to three minutes** from issuance. Start the CDN download request within that window.
-
-The CDN checks the signature when it receives the request. A single download that starts within the window and keeps transferring can generally take longer than three minutes. Retrying, resuming, or downloading another range makes a new request. If the signature has expired, request the original `ota.downloadUrl` for a fresh URL.
-
-To resume a download, send a `Range` request to the CDN. Append to the partial file only if the response is `206 Partial Content` and the starting offset in `Content-Range` equals the number of bytes already saved. If the CDN returns `200 OK`, replace the partial file with the full response.
-
-## Response example
+### Response Example
 
 This example downloads the `Desk Clock` beta. After the redirect, the HTTP `200 OK` response contains the OTA file as binary data.
 
@@ -62,11 +70,31 @@ This example expects `1176976` bytes and SHA-256 `a4b13eb3a234a0446faeed2e1d07a2
 
 ## Troubleshooting
 
+### Endpoint
+
+`ota.downloadUrl`
+
+### Method
+
+`GET`
+
+### Response Schema
+
+#### Signature lifetime and retries
+
+While the release is live, each request to `ota.downloadUrl` returns a fresh signed CDN URL. The URL in the `302` response's `Location` header is **valid for up to three minutes** from issuance. Start the CDN download request within that window.
+
+The CDN checks the signature when it receives the request. A single download that starts within the window and keeps transferring can generally take longer than three minutes. Retrying, resuming, or downloading another range makes a new request. If the signature has expired, request the original `ota.downloadUrl` for a fresh URL.
+
+To resume a download, send a `Range` request to the CDN. Append to the partial file only if the response is `206 Partial Content` and the starting offset in `Content-Range` equals the number of bytes already saved. If the CDN returns `200 OK`, replace the partial file with the full response.
+
+### Status Codes
+
 - If the CDN returns HTTP `403` because the signature expired, request `ota.downloadUrl` again.
 - If the download endpoint returns HTTP `404`, check whether the release and organization are still available. Disabled or revoked releases and unavailable organizations stop receiving new signed links. Query the same software ID and channel again, then evaluate whether to update.
 - If the download endpoint returns HTTP `503`, retry later.
 
-## Download files for wired flashing
+### Download files for wired flashing
 
 Offer a full flash image or split flash package from a published version for first-time installation or recovery.
 

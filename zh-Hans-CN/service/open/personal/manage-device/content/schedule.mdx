@@ -1,0 +1,205 @@
+---
+title: "调整固定排程"
+description: "为固定条目设置开始时间、持续时长，以及每日、每周或仅一次的显示计划。"
+new: true
+---
+
+import { ApiPlayground } from 'src/shadcn/components/api-playground';
+import { TypeTable } from 'src/shadcn/components/type-table';
+
+为固定条目设置开始时间、持续时长，以及每日、每周或仅一次的显示计划。
+
+## 快速指引
+
+### 必要条件
+
+1. 在 Playground 中登录 Dot 并点击「获取授权」。通过脚本调用时，在 `Authorization` 请求头中以 `Bearer` 发送[个人 API 密钥](/docs/service/open/get_api)或 [OAuth 访问令牌](/docs/service/open/personal/create_oauth_client)。
+2. 准备一台当前账号有权访问的设备及其[设备序列号](/docs/service/open/personal/manage-device/get_device_id)。
+
+### 请求示例
+
+在「请求体」中选择开始时间和结束时间。每周重复时点选星期，全选或不选都表示每天。
+
+<ApiPlayground
+  endpoint="/api/authV2/open/device/:deviceId/tasks/:taskType/:taskKey/schedule"
+  method="POST"
+  pathParams={{
+    "deviceId": {
+      "type": "string",
+      "name": "设备序列号",
+      "required": true
+    },
+    "taskType": {
+      "type": "select",
+      "required": true,
+      "name": "内容列表",
+      "default": "fixed",
+      "options": [
+        {
+          "value": "fixed",
+          "label": "固定列表"
+        }
+      ]
+    },
+    "taskKey": {
+      "type": "string",
+      "name": "条目标识",
+      "required": true
+    }
+  }}
+  bodyParams={{
+    "revision": {
+      "type": "string",
+      "name": "列表版本",
+      "required": true
+    },
+    "schedule": {
+      "type": "studio-schedule",
+      "name": "固定排程",
+      "example": {
+        "startTime": "08:30",
+        "durationSeconds": 1800,
+        "weekdays": [
+          1,
+          3,
+          5
+        ]
+      },
+      "required": true
+    }
+  }}
+  auth={true}
+  defaultOpen={false}
+/>
+
+```json
+{
+  "revision": "0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef",
+  "schedule": {
+    "startTime": "08:30",
+    "durationSeconds": 1800,
+    "weekdays": [
+      1,
+      3,
+      5
+    ]
+  }
+}
+```
+
+### 响应示例
+
+`HTTP 200`
+
+```json
+{
+  "taskKey": "q3Ck109u5Lfm",
+  "revision": "fedcba9876543210fedcba9876543210fedcba9876543210fedcba9876543210"
+}
+```
+
+## 问题排查
+
+### 请求路径
+
+`/api/authV2/open/device/:deviceId/tasks/:taskType/:taskKey/schedule`
+
+### 请求方法
+
+`POST`
+
+### 路径参数
+
+<TypeTable
+  type={{
+    "deviceId": {
+      "type": "string",
+      "description": "调用者可访问的设备序列号。",
+      "required": true
+    },
+    "taskType": {
+      "type": "\"fixed\"",
+      "description": "固定列表",
+      "required": true
+    },
+    "taskKey": {
+      "type": "string",
+      "description": "由列表接口返回的目标条目标识。",
+      "required": true
+    }
+  }}
+/>
+
+### 请求结构
+
+<TypeTable
+  type={{
+    "revision": {
+      "type": "string",
+      "description": "从列出设备内容取得的最新版本。由 64 个小写十六进制字符组成。",
+      "required": true
+    },
+    "schedule": {
+      "type": "object",
+      "description": "固定排程",
+      "required": true,
+      "parameters": {
+        "startTime": {
+          "type": "string",
+          "description": "设备本地开始时间，24 小时制 HH:mm。",
+          "required": true
+        },
+        "durationSeconds": {
+          "type": "integer",
+          "description": "持续秒数，范围 1–86400，可跨午夜。",
+          "required": true
+        },
+        "weekdays": {
+          "type": "integer[]",
+          "description": "每周重复的日期，星期一为 1，星期日为 7。使用 1–7 个值。和 date 二选一，均省略则每天执行。"
+        },
+        "date": {
+          "type": "string",
+          "description": "仅执行一次的设备本地日期，格式 YYYY-MM-DD。"
+        }
+      }
+    }
+  }}
+/>
+
+先从[列出设备内容](/docs/service/open/personal/manage-device/content/list)取得 revision。此版本只对应同一台设备和同一个列表。
+
+这些修改会保存到列表。若希望现在显示一条已添加的内容，可以使用[指定显示内容](/docs/service/open/personal/manage-device/content/display)。
+
+### 响应结构
+
+<TypeTable
+  type={{
+    "taskKey": {
+      "type": "string",
+      "description": "此次操作的条目标识。",
+      "required": true
+    },
+    "revision": {
+      "type": "string",
+      "description": "操作后的列表版本。下一次修改时可以使用该值。",
+      "required": true
+    }
+  }}
+/>
+
+### 响应说明
+
+| HTTP 状态 | 处理方法 |
+| --- | --- |
+| `400` | 核对路径、查询参数和正文中必填字段的取值。|
+| `401` | 重新获取网页授权，或检查密钥和访问令牌。|
+| `403` | 确认当前账号有权访问该设备。 |
+| `404 CONTENT_TASK_NOT_FOUND` | 找不到该条目。先刷新列表，再核对 taskKey。|
+| `400 CONTENT_INVALID_SCHEDULE` | 开始时间和日期必须在设备时区有效。|
+| `409 CONTENT_LIST_CHANGED` | 列表已变化。从[列出设备内容](/docs/service/open/personal/manage-device/content/list)重新取得 revision 并确认目标后重试。|
+| `400 CONTENT_LAYOUT_UNSUPPORTED` | 组合条目请在 Dot App 中管理。|
+| `404` | 检查设备序列号是否已注册。|
+| `429` | 按 `Retry-After` 指定的秒数等待。参见[请求限速](/docs/service/open/rate_limits)。|
+
+通过 Dot 助手 调用 `dot_update_fixed_content_schedule`。

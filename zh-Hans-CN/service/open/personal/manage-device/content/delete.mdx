@@ -1,0 +1,158 @@
+---
+title: "删除设备内容"
+description: "从该设备的循环或固定列表中移除一个条目。"
+new: true
+---
+
+import { ApiPlayground } from 'src/shadcn/components/api-playground';
+import { TypeTable } from 'src/shadcn/components/type-table';
+
+从该设备的循环或固定列表中移除一个条目。
+
+## 快速指引
+
+### 必要条件
+
+1. 在 Playground 中登录 Dot 并点击「获取授权」。通过脚本调用时，在 `Authorization` 请求头中以 `Bearer` 发送[个人 API 密钥](/docs/service/open/get_api)或 [OAuth 访问令牌](/docs/service/open/personal/create_oauth_client)。
+2. 准备一台当前账号有权访问的设备及其[设备序列号](/docs/service/open/personal/manage-device/get_device_id)。
+
+### 请求示例
+
+<ApiPlayground
+  endpoint="/api/authV2/open/device/:deviceId/tasks/:taskType/:taskKey/delete"
+  method="POST"
+  pathParams={{
+    "deviceId": {
+      "type": "string",
+      "name": "设备序列号",
+      "required": true
+    },
+    "taskType": {
+      "type": "select",
+      "required": true,
+      "name": "内容列表",
+      "default": "loop",
+      "options": [
+        {
+          "value": "loop",
+          "label": "循环列表"
+        },
+        {
+          "value": "fixed",
+          "label": "固定列表"
+        }
+      ]
+    },
+    "taskKey": {
+      "type": "string",
+      "name": "条目标识",
+      "required": true
+    }
+  }}
+  bodyParams={{
+    "revision": {
+      "type": "string",
+      "name": "列表版本",
+      "required": true
+    }
+  }}
+  auth={true}
+  defaultOpen={false}
+/>
+
+```json
+{
+  "revision": "0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef"
+}
+```
+
+### 响应示例
+
+`HTTP 200`
+
+```json
+{
+  "taskKey": "q3Ck109u5Lfm",
+  "revision": "fedcba9876543210fedcba9876543210fedcba9876543210fedcba9876543210"
+}
+```
+
+## 问题排查
+
+### 请求路径
+
+`/api/authV2/open/device/:deviceId/tasks/:taskType/:taskKey/delete`
+
+### 请求方法
+
+`POST`
+
+### 路径参数
+
+<TypeTable
+  type={{
+    "deviceId": {
+      "type": "string",
+      "description": "调用者可访问的设备序列号。",
+      "required": true
+    },
+    "taskType": {
+      "type": "\"loop\" | \"fixed\"",
+      "description": "选择循环或固定列表。",
+      "required": true
+    },
+    "taskKey": {
+      "type": "string",
+      "description": "由列表接口返回的目标条目标识。",
+      "required": true
+    }
+  }}
+/>
+
+### 请求结构
+
+<TypeTable
+  type={{
+    "revision": {
+      "type": "string",
+      "description": "从列出设备内容取得的最新版本。由 64 个小写十六进制字符组成。",
+      "required": true
+    }
+  }}
+/>
+
+先从[列出设备内容](/docs/service/open/personal/manage-device/content/list)取得 revision。此版本只对应同一台设备和同一个列表。
+
+发送前确认设备、列表和 taskKey。返回的 taskKey 是已移除的条目。
+
+### 响应结构
+
+<TypeTable
+  type={{
+    "taskKey": {
+      "type": "string",
+      "description": "此次操作的条目标识。",
+      "required": true
+    },
+    "revision": {
+      "type": "string",
+      "description": "操作后的列表版本。下一次修改时可以使用该值。",
+      "required": true
+    }
+  }}
+/>
+
+### 响应说明
+
+| HTTP 状态 | 处理方法 |
+| --- | --- |
+| `400` | 核对路径、查询参数和正文中必填字段的取值。|
+| `401` | 重新获取网页授权，或检查密钥和访问令牌。|
+| `403` | 确认当前账号有权访问该设备。 |
+| `404 CONTENT_TASK_NOT_FOUND` | 找不到该条目。先刷新列表，再核对 taskKey。|
+| `409 CONTENT_LIST_CHANGED` | 列表已变化。从[列出设备内容](/docs/service/open/personal/manage-device/content/list)重新取得 revision 并确认目标后重试。|
+| `400 CONTENT_LAYOUT_UNSUPPORTED` | 组合条目请在 Dot App 中管理。|
+| `404` | 检查设备序列号是否已注册。|
+| `429` | 按 `Retry-After` 指定的秒数等待。参见[请求限速](/docs/service/open/rate_limits)。|
+
+通过 Dot 助手 调用 `dot_delete_device_content`。

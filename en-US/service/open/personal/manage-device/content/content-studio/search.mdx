@@ -1,0 +1,181 @@
+---
+title: "Search Content Studio"
+description: "Search Content Studio by keyword. Optionally filter to content compatible with a device."
+new: true
+---
+
+import { ApiPlayground } from 'src/shadcn/components/api-playground';
+import { TypeTable } from 'src/shadcn/components/type-table';
+
+Search Content Studio by keyword. Optionally filter to content compatible with a device.
+
+## Quick Guide
+
+### Prerequisites
+
+In the Playground, sign in to Dot and select **Authorize**. In a script, use a [personal API key](/docs/service/open/get_api) or an [OAuth access token](/docs/service/open/personal/create_oauth_client) as a Bearer token.
+
+### Request Examples
+
+<ApiPlayground
+  endpoint="/api/authV2/open/studio/search"
+  method="GET"
+  queryParams={{
+    "deviceId": {
+      "type": "string",
+      "description": "Sign in to choose a device from your list, or enter a serial number manually. Omit to search without a device filter.",
+      "name": "Device serial number"
+    },
+    "pageIndex": {
+      "type": "number",
+      "step": 1,
+      "min": 0,
+      "name": "Page index",
+      "max": 100000,
+      "default": 0
+    },
+    "pageSize": {
+      "type": "number",
+      "step": 1,
+      "min": 1,
+      "name": "Items per page",
+      "max": 50,
+      "default": 20
+    },
+    "search": {
+      "type": "string",
+      "name": "Search term",
+      "example": "Note",
+      "required": true
+    }
+  }}
+  auth={true}
+  defaultOpen={false}
+/>
+
+### Response Example
+
+`HTTP 200`
+
+```json
+{
+  "items": [
+    {
+      "contentId": "mindreset.post_it_note",
+      "name": "Note",
+      "categories": [
+        "REMINDER"
+      ],
+      "status": "RELEASED"
+    }
+  ],
+  "total": 1,
+  "pageIndex": 0,
+  "pageSize": 20
+}
+```
+
+## Troubleshooting
+
+### Endpoint
+
+`/api/authV2/open/studio/search`
+
+### Method
+
+`GET`
+
+### Query Parameters
+
+<TypeTable
+  type={{
+    "deviceId": {
+      "type": "string",
+      "description": "Filter to content compatible with this device. Omit to search without a device filter."
+    },
+    "pageIndex": {
+      "type": "integer",
+      "description": "Zero-based page index. Defaults to 0. Maximum 100,000."
+    },
+    "pageSize": {
+      "type": "integer",
+      "description": "Items per page, from 1 to 50. Defaults to 20."
+    },
+    "search": {
+      "type": "string",
+      "description": "Search term, 1–30 characters.",
+      "required": true
+    }
+  }}
+/>
+
+### Request Schema
+
+Leave the request body empty.
+
+Use the returned contentId with [Read content details](/docs/service/open/personal/manage-device/content/content-studio/detail) to inspect available inputs.
+
+### Response Schema
+
+<TypeTable
+  type={{
+    "items": {
+      "type": "object[]",
+      "description": "Results on this page.",
+      "required": true,
+      "items": {
+        "contentId": {
+          "type": "string",
+          "description": "Content ID returned by Content Studio. Use the value as returned.",
+          "required": true
+        },
+        "name": {
+          "type": "string",
+          "description": "Display name.",
+          "required": true
+        },
+        "description": {
+          "type": "string",
+          "description": "Short description, when available."
+        },
+        "categories": {
+          "type": "string[]",
+          "description": "Category keys assigned to the item.",
+          "required": true
+        },
+        "status": {
+          "type": "string",
+          "description": "Content release status, such as RELEASED or TESTING.",
+          "required": true
+        }
+      }
+    },
+    "total": {
+      "type": "integer",
+      "description": "Total number of results for the current filters.",
+      "required": true
+    },
+    "pageIndex": {
+      "type": "integer",
+      "description": "Zero-based page index. Defaults to 0. Maximum 100,000.",
+      "required": true
+    },
+    "pageSize": {
+      "type": "integer",
+      "description": "Items per page, from 1 to 50. Defaults to 20.",
+      "required": true
+    }
+  }}
+/>
+
+### Status Codes
+
+| HTTP status | What to do |
+| --- | --- |
+| `400` | Check the values of required path, query, or body fields. |
+| `401` | Renew web authorization or check your API key or access token. |
+| `403` | Check that your account can access this device. |
+| `404` | Check that the device serial number is registered. |
+| `429` | Wait for the number of seconds in `Retry-After`. See [API rate limits](/docs/service/open/rate_limits). |
+
+Use `dot_search_studio_content` with Dot Assistant.

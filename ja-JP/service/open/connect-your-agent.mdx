@@ -1,0 +1,140 @@
+---
+title: Dot Assistant
+description: AI チャットで個人のデバイスを確認し、表示するコンテンツや組織のデバイスソフトウェアを管理できます。
+new: true
+---
+
+Dot Assistant を使うと、いつもの AI チャットから Dot の状態を確認したり、画面に表示する内容を選んだりできます。使い方は普段の会話と同じです。接続したら、知りたいことや、やってほしいことをチャットに書きます。
+
+## できること
+
+### 手元の Dot を確認する
+
+> 登録しているデバイスを一覧にして。机の上の Dot は、いま何を表示していて、バッテリーはどれくらい残っている？
+
+AI がアカウントに登録されているデバイスを調べて、表示内容とバッテリー残量をチャットで教えてくれます。一覧からデバイスを選び、そのまま「次のコンテンツに切り替えて」と頼んだり、短いメッセージを表示したりできます。
+
+### 創造所でコンテンツを探して表示する
+
+創造所では、天気やカレンダーなど、すぐに使える表示用のコンテンツを探せます。
+
+> 机の上の Dot で使える天気のコンテンツを探して。
+
+AI が見つけた候補から使いたいものを選んで、「これを追加して、毎朝 8 時に表示して」と頼めます。すでに入っているコンテンツを確認し、順番に表示するものと、決まった時間に表示するものを整理することもできます。
+
+### チームで作ったデバイスソフトウェアを公開する
+
+組織を接続すると、チームが管理しているソフトウェアのプロジェクトやバージョンを確認できます。
+
+> チームのソフトウェアのプロジェクトと、今あるバージョンを見せて。
+
+アップロード先のプロジェクトとバージョンを確認したら、手元のファイルを公開テスト版の下書きとして保存するよう頼めます。公開の準備ができたら、テスト版の公開を改めて依頼します。正式版は Dot の審査に提出し、審査を通過すると公開されます。
+
+## AI はどうやって Dot にアクセスする？
+
+API は、ソフトウェアが情報を問い合わせたり、操作を頼んだりするための窓口です。たとえば AI がバッテリー残量を問い合わせると、Dot は接続したアカウントにアクセス権があることを確かめ、結果を返します。AI はその結果をチャットで伝えます。ショートカットやスクリプト、自作アプリでも、オープンプラットフォームの API を使って表示内容を自動で更新できます。
+
+## お使いの AI エージェントに接続する
+
+リモート MCP に対応した AI エージェントに Dot Assistant を追加します。個人のデバイスには個人用 OAuth クライアントを、デバイスソフトウェアの管理には組織用 OAuth クライアントを使います。[セットアップガイド](/docs/service/open/assistant-setup)を読むか、設定手順をお使いの AI エージェントに送ってください。コンテンツを追加したりスケジュールを変更したりするには、ガイドに沿ってコンテンツ管理の権限を有効にします。
+
+<DotAssistantSetup />
+
+<GithubInfo owner="MindReset" repo="dot_assistant" />
+
+## リモート MCP ツール
+
+読み取り専用：
+
+- `dot_list_devices`
+- `dot_get_device_status`
+- `dot_get_device_settings`
+- `dot_list_timezones`
+- `dot_list_device_content`
+- `dot_validate_canvas`
+
+Dot Assistant で創造所のおすすめやコンテンツを検索し、デバイスのコンテンツや固定スケジュールを管理できます。指定したコンテンツを表示することもできます。ツールと権限は[デバイスのコンテンツを管理する](/docs/service/open/personal/manage-device/content)を参照してください。
+
+デバイスを変更するツール：
+
+- `dot_update_device_settings`
+- `dot_switch_next_content`
+- `dot_send_text`
+- `dot_send_image`
+- `dot_send_canvas`
+
+組織を接続した場合は、`dot_org_list_projects` と `dot_org_list_versions` でデバイスソフトウェアを確認できます。[アップロード手順](/docs/service/open/assistant-setup#デバイスソフトウェアを下書きとしてアップロードする)に沿って下書きを保存し、`dot_org_publish_version` でテスト版を公開するか、正式版を審査に提出します。
+
+書き込み後にネットワークエラーが発生した場合は、同じ内容を再送する前にデバイスの状態またはタスク一覧を確認してください。
+
+## Agent Skill のインストール
+
+お使いの AI エージェントが Agent Skill に対応している場合は、以下のコマンドで追加できます。クライアントごとの手順は[連携ガイド](https://github.com/MindReset/dot_assistant/blob/main/docs/agent-support.md)をご覧ください。
+
+Dot Assistant の Agent Skills をまとめてインストールできます。
+
+```bash
+npx skills add https://github.com/MindReset/dot_assistant.git
+```
+
+デバイス操作のみ：
+
+```bash
+npx skills add https://github.com/MindReset/dot_assistant.git --skill dot-device-openapi
+```
+
+Canvas 設計のみ：
+
+```bash
+npx skills add https://github.com/MindReset/dot_assistant.git --skill dot-canvas-designer
+```
+
+## OpenAPI 連携
+
+以下のスキーマを使ってデバイス API を直接呼び出すか、OpenAPI 対応クライアントにインポートできます。
+
+```text
+https://raw.githubusercontent.com/MindReset/dot_assistant/main/openapi/dot-openapi.yaml
+```
+
+[個人用 API キー](/docs/service/open/get_api)または [OAuth アクセストークン](/docs/service/open/personal/create_oauth_client)を Bearer 認証情報として送信します。
+
+```http
+Authorization: Bearer <credential>
+```
+
+schema には、デバイス検出、状態、設定、タイムゾーン、タスク一覧、コンテンツ切り替え、Text、Image、Canvas API が含まれます。
+
+## ループリストまたは固定リストを選ぶ
+
+3 種類の書き込み API はトップレベルの `taskType: "loop" | "fixed"` に対応し、省略時は `loop` です。`taskKey` は選択したリスト内だけで検索します。省略時はそのリスト内の最初の同種 API コンテンツを更新し、別のリストは検索しません。
+
+`refreshNow` はループコンテンツの即時表示だけを制御します。固定コンテンツは Dot. App の時間設定に従います。API は時間設定の変更や即時更新を行わず、現在表示中の固定コンテンツでも次回の予定された更新を待ちます。
+
+AI エージェントで `task_type` を `"fixed"` にして `dot_list_device_content` を呼び出し、対象の Text API コンテンツの `taskKey` を確認します。同じ `device_id` で `dot_send_text` を呼び出します。`content` の `taskType` に `"fixed"`、`taskKey` に確認した `taskKey`、`title` に表示するタイトルを設定します。
+
+## API と payload の制限
+
+- 即時更新はデバイスごとに 2 秒に 1 回までです。詳しくは [API のレート制限](/docs/service/open/rate_limits)をご覧ください。
+- Text、Image、Canvas の書き込みには、選択したループリストまたは固定リストに対応する API コンテンツが必要です。
+- デバイス設定の interval は整数分の倍数で指定します。最小値はモデルと電源モードにより異なります。[デバイス設定](./device_settings_api)を参照してください。最大値は 43,200,000 ミリ秒（12 時間）です。
+- Canvas の `data` は 64 KB、`windowData` は 128 KB、`layoutFull` は 8 KB までです。
+- Canvas レイアウトは最大 80 要素、最大ネスト深度 16 です。
+- Canvas の文字列は 4,000 文字までです。
+- `taskType`、`taskKey`、`refreshNow`、`taskAlias` はリクエストのトップレベルに置き、Canvas の `data` に入れないでください。
+
+## エラーとトラブルシューティング
+
+- リモート MCP が `401` を返す場合は、選択したプロファイルの OAuth アクセストークンをクライアントが送信していることを確認してください。
+- `404`：デバイスのシリアル番号と、対応するコンテンツタスクを確認します。
+- `429` の場合は、レスポンスヘッダーの `Retry-After` が示す秒数だけ待ってから再試行してください。
+- Canvas コンテンツは、送信前に `dot_validate_canvas` で確認できます。
+- Text、Image、Canvas のタスクエラー：一覧取得と書き込みで同じ `taskType` を使い、そのリスト内の対応する API コンテンツの `taskKey` を指定してください。`taskType` の省略時はループリストを選択します。
+
+## 関連リンク
+
+- [API key の取得](/docs/service/open/get_api)
+- [デバイスシリアル番号の取得](/docs/service/open/personal/manage-device/get_device_id)
+- [OpenAPI ドキュメント](/docs/service/open)
+- [Dot Assistant リポジトリ](https://github.com/MindReset/dot_assistant)
+- [MCP 設定例](/docs/service/open/assistant-setup)

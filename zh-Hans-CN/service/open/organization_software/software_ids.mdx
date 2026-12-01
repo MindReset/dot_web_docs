@@ -9,35 +9,15 @@ import { TypeTable } from 'src/shadcn/components/type-table';
 
 设备软件 ID 对应一个软件项目。每次上传新版本时，从列表选择同一个项目，后续设备查询也沿用这个 ID。
 
-## 创建 Desk Clock
+## 快速指引
 
-1. 打开「我的组织 → Field Lab → 软件」。
-2. 点「管理软件 ID → 新建软件」，填写 `Desk Clock`。
-3. 选择小纸 Pico。项目创建时绑定设备，查询参数为 `series: "read"`、`model: "read_0"` 和 `edition: 1`。
-4. 创建后，选中项目并复制设备软件 ID。后文以 `000000000000000000000101` 为例。
+### 必要条件
 
-在「上传新版本」时也可以直接选「新建软件」。以后为 `Desk Clock` 发布版本时，选择已有项目即可。
+在 Playground 可以获取组织授权，也可以填写[组织 API 密钥或 OAuth 访问令牌](/docs/service/open/organization/credentials)。项目归属于调用时使用的组织，并与创建时选定的设备绑定。
 
-## 区分几个 ID
+### 请求示例
 
-| 值 | 用途 |
-| --- | --- |
-| 组织 ID | 标识 `Field Lab` 及其团队。 |
-| 设备软件 ID `firmwareId` | 标识 `Desk Clock`。组织软件的版本查询使用这个 24 位十六进制 ID。 |
-| 设备 ID | 标识具体设备，设备查询的请求字段为 `id`。 |
-| 版本 ID `id` | 标识一个版本，由上传确认返回，用于发布和查询详情。 |
-| 上传 ID `uploadId` | 标识一次上传准备，用于确认上传。 |
-| 审核 ID `reviewId` | 标识一轮正式版审核，修改后重新提交时使用。 |
-
-## 重命名和归档
-
-重命名项目后，可以继续使用复制过的设备软件 ID。归档会把项目从上传选项中隐藏，已发布的版本及其下载入口仍可使用，已有提审会继续处理。恢复项目后可以再上传版本。
-
-## 通过 API 管理软件 ID
-
-先按[组织凭据](/docs/service/open/organization/credentials)取得 API 密钥或 OAuth 访问令牌。API 根据凭据识别组织，根据创建时选择的设备绑定项目。
-
-### 查找已有项目
+#### 查找已有项目
 
 <ApiPlayground
   endpoint="/api/authV2/organization/software/projects"
@@ -45,9 +25,7 @@ import { TypeTable } from 'src/shadcn/components/type-table';
   auth="organization"
 />
 
-响应为项目数组，包含 `firmwareId`、`name` 和 `target`。已归档项目另有 `archivedAt`。复制要更新的项目的 `firmwareId`，在上传和查询版本时使用。
-
-### 创建设备软件 ID
+#### 创建设备软件 ID
 
 填写软件名称并选择适用设备。目前只支持小纸 Pico。提交 Quote/0 会收到 HTTP `400` 和错误代码 `ORGANIZATION_SOFTWARE_UNSUPPORTED_DEVICE`。
 
@@ -61,7 +39,83 @@ import { TypeTable } from 'src/shadcn/components/type-table';
   }}
 />
 
-#### 请求体
+#### 归档设备软件 ID
+
+停止为项目上传新版本时，填写要归档的 `firmwareId` 并发送请求。
+
+<ApiPlayground
+  endpoint="/api/authV2/organization/software/projects/archive"
+  method="POST"
+  auth="organization"
+  bodyParams={{
+    firmwareId: { type: "string", name: "设备软件 ID", required: true, example: "000000000000000000000101" },
+  }}
+/>
+
+### 响应示例
+
+以下为响应节选。
+
+#### 查找已有项目
+
+```json
+[
+  {
+    "firmwareId": "000000000000000000000101",
+    "name": "Desk Clock",
+    "target": {
+      "series": "read",
+      "model": "read_0",
+      "edition": 1
+    }
+  }
+]
+```
+
+#### 创建设备软件 ID
+
+```json
+{
+  "firmwareId": "000000000000000000000101",
+  "name": "Desk Clock",
+  "target": {
+    "series": "read",
+    "model": "read_0",
+    "edition": 1
+  }
+}
+```
+
+#### 归档响应
+
+```json
+{
+  "firmwareId": "000000000000000000000101",
+  "name": "Desk Clock",
+  "target": {
+    "series": "read",
+    "model": "read_0",
+    "edition": 1
+  },
+  "archivedAt": "2030-01-01T00:00:00.000Z"
+}
+```
+
+## 问题排查
+
+### 请求路径
+
+- `GET` `/api/authV2/organization/software/projects`
+- `POST` `/api/authV2/organization/software/projects/create`
+- `POST` `/api/authV2/organization/software/projects/archive`
+
+### 请求方法
+
+`GET` / `POST`
+
+### 请求结构
+
+#### 创建设备软件 ID
 
 <TypeTable
   type={{
@@ -78,24 +132,7 @@ import { TypeTable } from 'src/shadcn/components/type-table';
   }}
 />
 
-响应包含服务端分配的 `firmwareId`、软件名称 `name` 和设备绑定 `target`。用同一个 `firmwareId` [上传后续版本](/docs/service/open/organization_software/upload)。
-
-更新旧脚本时，将请求体中的 `requestId` 改为 `targets`。每次成功提交都会新建项目。遇到超时或未收到结果时，先查询项目列表，确认结果后再提交。
-
-### 归档设备软件 ID
-
-停止为项目上传新版本时，填写要归档的 `firmwareId` 并发送请求。
-
-<ApiPlayground
-  endpoint="/api/authV2/organization/software/projects/archive"
-  method="POST"
-  auth="organization"
-  bodyParams={{
-    firmwareId: { type: "string", name: "设备软件 ID", required: true, example: "000000000000000000000101" },
-  }}
-/>
-
-#### 请求体
+#### 归档设备软件 ID
 
 <TypeTable
   type={{
@@ -107,4 +144,45 @@ import { TypeTable } from 'src/shadcn/components/type-table';
   }}
 />
 
+### 响应结构
+
+响应为项目数组，包含 `firmwareId`、`name` 和 `target`。已归档项目另有 `archivedAt`。复制要更新的项目的 `firmwareId`，在上传和查询版本时使用。
+
+响应包含服务端分配的 `firmwareId`、软件名称 `name` 和设备绑定 `target`。用同一个 `firmwareId` [上传后续版本](/docs/service/open/organization_software/upload)。
+
+更新旧脚本时，将请求体中的 `requestId` 改为 `targets`。每次成功提交都会新建项目。遇到超时或未收到结果时，先查询项目列表，确认结果后再提交。
+
 响应包含 `archivedAt`。归档后，已发布的版本仍可查询和下载。需要继续上传时，可在网页的设备软件 ID 管理中恢复项目。
+
+### 响应说明
+
+| HTTP 状态码 | 处理方法 |
+| --- | --- |
+| `401 / 403` | 重新获取组织授权，或检查组织凭据及其权限。 |
+| `400` | 检查软件名称、目标设备或设备软件 ID。 |
+| `404` | 确认项目属于当前组织。 |
+| `429` | 按 `Retry-After` 指定的秒数等待后重试。 |
+
+### 创建 Desk Clock
+
+1. 打开「我的组织 → Field Lab → 软件」。
+2. 点「管理软件 ID → 新建软件」，填写 `Desk Clock`。
+3. 选择小纸 Pico。项目创建时绑定设备，查询参数为 `series: "read"`、`model: "read_0"` 和 `edition: 1`。
+4. 创建后，选中项目并复制设备软件 ID。后文以 `000000000000000000000101` 为例。
+
+在「上传新版本」时也可以直接选「新建软件」。以后为 `Desk Clock` 发布版本时，选择已有项目即可。
+
+### 区分几个 ID
+
+| 值 | 用途 |
+| --- | --- |
+| 组织 ID | 标识 `Field Lab` 及其团队。 |
+| 设备软件 ID `firmwareId` | 标识 `Desk Clock`。组织软件的版本查询使用这个 24 位十六进制 ID。 |
+| 设备 ID | 标识具体设备，设备查询的请求字段为 `id`。 |
+| 版本 ID `id` | 标识一个版本，由上传确认返回，用于发布和查询详情。 |
+| 上传 ID `uploadId` | 标识一次上传准备，用于确认上传。 |
+| 审核 ID `reviewId` | 标识一轮正式版审核，修改后重新提交时使用。 |
+
+### 重命名和归档
+
+重命名项目后，可以继续使用复制过的设备软件 ID。归档会把项目从上传选项中隐藏，已发布的版本及其下载入口仍可使用，已有提审会继续处理。恢复项目后可以再上传版本。

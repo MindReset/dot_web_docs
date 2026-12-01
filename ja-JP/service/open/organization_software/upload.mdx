@@ -9,35 +9,15 @@ import { TypeTable } from 'src/shadcn/components/type-table';
 
 Dot. のウェブサイトで `Field Lab` の「ソフトウェア」を開きます。組織への参加と[デバイスソフトウェア ID](/docs/service/open/organization_software/software_ids)が必要です。この例を試すには、プロジェクトに紐付くデバイス用にビルドした OTA の `.bin` ファイルを用意してください。
 
-## ウェブサイトで下書きを保存する
+## クイックガイド
 
-1. バージョンのアップロードを選び、`Desk Clock` を指定します。
-2. 「公開テスト」を選び、`1.2.0-beta.1` を入力します。
-3. OTA 欄に `desk-clock-1.2.0-beta.1.bin` を選びます。簡体字中国語、英語、日本語のリリースノートをそれぞれ入力でき、入力後は下書きを保存します。
-
-## ファイルとバージョン番号
-
-バージョンごとに、ソフトウェアファイルを 1 種類以上アップロードしてください。1 ファイルの上限は 32 MiB です。リリースノートは任意です。デバイスの照会結果に OTA ダウンロード情報を含める場合は、OTA 用のアプリケーションイメージをアップロードします。
-
-| ファイル | 形式 | 用途 |
-| --- | --- | --- |
-| 分割書き込みパッケージ | `.tgz`、`.tar.gz` | 複数のイメージをそれぞれの指定アドレスに書き込みます。 |
-| 完全書き込みイメージ | `.bin` | 初回書き込みやデバイスの復旧に使います。 |
-| OTA 用アプリケーションイメージ | `.bin` | インストール済みのソフトウェアを更新します。 |
-
-バージョン番号は下表の SemVer 形式で 31 文字以内にします。内部テストは `alpha.1`、公開テストは `beta.1` から始まります。同じデバイスソフトウェア ID 内で、チャネルごとに番号を繰り上げます。アップロードの前に[使用できるバージョン番号を確認](/docs/service/open/organization_software/organization_versions)できます。
-
-| チャネル | API の値 | 例 | 公開方法 |
-| --- | --- | --- | --- |
-| 内部テスト | `ALPHA` | `1.2.0-alpha.1` | 下書きから公開します。 |
-| 公開テスト | `TESTING` | `1.2.0-beta.1` | 下書きから公開します。 |
-| 正式リリース | `RELEASED` | `1.2.0` | Dot. の審査に提出し、承認後に公開されます。 |
-
-## 組織 API でアップロードする
+### 必要条件
 
 [組織の認証情報](/docs/service/open/organization/credentials)と[デバイスソフトウェア ID](/docs/service/open/organization_software/software_ids)を用意します。以下の手順で Read Pico の公開テスト版を下書きとして保存します。
 
-### 1. アップロードを準備する
+### リクエスト例
+
+#### 1. アップロードを準備する
 
 `POST /api/authV2/organization/software/upload` に JSON を送信します。対象のデバイスはプロジェクトの紐付けで決まります。フォームは選んだファイルの名前、バイト数、SHA-256 を取得します。
 
@@ -79,7 +59,79 @@ Dot. のウェブサイトで `Field Lab` の「ソフトウェア」を開き�
   }}
 />
 
-#### リクエストボディ
+#### 2. ファイルをアップロードする
+
+`uploads` のファイルごとに、署名付き URL に `PUT` を送信します。応答に含まれるヘッダーを使用します。
+
+<ApiPlayground signedFile="upload" />
+
+#### 3. アップロードを完了する
+
+すべてのファイルをアップロードしたら、`expiresAt` までに `uploadId` を送信します。準備時と同じ API キー、または同じ OAuth クライアントで取得したアクセストークンを使います。新規アップロードでは、バイト数と SHA-256 の検証後に `state: "draft"` が返ります。公開には応答のバージョン `id` を使います。完了リクエストがタイムアウトした場合は、同じ `uploadId` と認証情報で再試行できます。
+
+<ApiPlayground
+  endpoint="/api/authV2/organization/software/upload/complete"
+  method="POST"
+  auth="organization"
+  bodyParams={{
+    uploadId: { type: "string", name: "アップロード ID", required: true, example: "000000000000000000000102" },
+  }}
+/>
+
+### レスポンス例
+
+#### アップロードを準備する
+
+返された `uploadId` はアップロードの完了時に使います。`uploads` にはファイルの種類ごとに署名付き URL とヘッダーが含まれます。有効期間は準備から 15 分間です。期限は応答の `expiresAt` を確認してください。
+
+```json
+{
+  "uploadId": "000000000000000000000102",
+  "expiresAt": "2030-01-01T00:15:00.000Z",
+  "uploads": {
+    "ota": {
+      "url": "https://uploads.example.com/desk-clock-1.2.0-beta.1.bin?signature=example",
+      "headers": {
+        "x-cos-acl": "private"
+      }
+    }
+  }
+}
+```
+
+#### アップロードを完了する
+
+これらの例はレスポンスの一部です。
+
+通常のアップロードを完了すると下書きが返ります。
+
+```json
+{
+  "id": "000000000000000000000103",
+  "firmwareId": "000000000000000000000101",
+  "version": "1.2.0-beta.1",
+  "status": "TESTING",
+  "state": "draft"
+}
+```
+
+## トラブルシューティング
+
+### リクエストパス
+
+- `POST` `/api/authV2/organization/software/upload`
+- `PUT` `uploads.<kind>.url`
+- `POST` `/api/authV2/organization/software/upload/complete`
+
+### メソッド
+
+`POST` / `PUT`
+
+### リクエスト構造
+
+#### 1. アップロードを準備する
+
+##### リクエスト構造
 
 <TypeTable
   type={{
@@ -138,7 +190,7 @@ Dot. のウェブサイトで `Field Lab` の「ソフトウェア」を開き�
   }}
 />
 
-#### ファイルのメタデータ
+##### ファイルのメタデータ
 
 <TypeTable
   type={{
@@ -160,30 +212,9 @@ Dot. のウェブサイトで `Field Lab` の「ソフトウェア」を開き�
   }}
 />
 
-返された `uploadId` はアップロードの完了時に使います。`uploads` にはファイルの種類ごとに署名付き URL とヘッダーが含まれます。有効期間は準備から 15 分間です。期限は応答の `expiresAt` を確認してください。
+#### 2. ファイルをアップロードする
 
-```json
-{
-  "uploadId": "000000000000000000000102",
-  "expiresAt": "2030-01-01T00:15:00.000Z",
-  "uploads": {
-    "ota": {
-      "url": "https://uploads.example.com/desk-clock-1.2.0-beta.1.bin?signature=example",
-      "headers": {
-        "x-cos-acl": "private"
-      }
-    }
-  }
-}
-```
-
-### 2. ファイルをアップロードする
-
-`uploads` のファイルごとに、署名付き URL に `PUT` を送信します。応答に含まれるヘッダーを使用します。
-
-<ApiPlayground signedFile="upload" />
-
-#### 署名付きアップロードのリクエスト項目
+##### 署名付きアップロードのリクエスト項目
 
 <TypeTable
   type={{
@@ -205,20 +236,9 @@ Dot. のウェブサイトで `Field Lab` の「ソフトウェア」を開き�
   }}
 />
 
-### 3. アップロードを完了する
+#### 3. アップロードを完了する
 
-すべてのファイルをアップロードしたら、`expiresAt` までに `uploadId` を送信します。準備時と同じ API キー、または同じ OAuth クライアントで取得したアクセストークンを使います。新規アップロードでは、バイト数と SHA-256 の検証後に `state: "draft"` が返ります。公開には応答のバージョン `id` を使います。完了リクエストがタイムアウトした場合は、同じ `uploadId` と認証情報で再試行できます。
-
-<ApiPlayground
-  endpoint="/api/authV2/organization/software/upload/complete"
-  method="POST"
-  auth="organization"
-  bodyParams={{
-    uploadId: { type: "string", name: "アップロード ID", required: true, example: "000000000000000000000102" },
-  }}
-/>
-
-#### リクエストボディ
+##### リクエスト構造
 
 <TypeTable
   type={{
@@ -230,7 +250,13 @@ Dot. のウェブサイトで `Field Lab` の「ソフトウェア」を開き�
   }}
 />
 
-## アップロードのトラブルシューティング
+### レスポンス構造
+
+準備すると `uploadId`、`expiresAt`、`uploads` が返ります。ファイルの送信後、`expiresAt` までに `uploadId` で確定します。
+
+確定時はバージョンの `id` と `state` が返ります。通常のアップロードでは `draft` が返り、`id` を使って公開できます。正式版の再提出では `pending` と新しい `reviewId` が返ります。
+
+### レスポンスコード
 
 | エラー | 対処方法 |
 | --- | --- |
@@ -242,3 +268,27 @@ Dot. のウェブサイトで `Field Lab` の「ソフトウェア」を開き�
 | `409 ORGANIZATION_SOFTWARE_PROJECT_ARCHIVED` | ウェブサイトでソフトウェア ID を復元してから再試行します。 |
 
 下書きを保存したら、[バージョンの公開](/docs/service/open/organization_software/publish)に進みます。API を使う場合は、アップロード完了時に返るバージョン `id` を控えてください。
+
+### ウェブサイトで下書きを保存する
+
+1. バージョンのアップロードを選び、`Desk Clock` を指定します。
+2. 「公開テスト」を選び、`1.2.0-beta.1` を入力します。
+3. OTA 欄に `desk-clock-1.2.0-beta.1.bin` を選びます。簡体字中国語、英語、日本語のリリースノートをそれぞれ入力でき、入力後は下書きを保存します。
+
+### ファイルとバージョン番号
+
+バージョンごとに、ソフトウェアファイルを 1 種類以上アップロードしてください。1 ファイルの上限は 32 MiB です。リリースノートは任意です。デバイスの照会結果に OTA ダウンロード情報を含める場合は、OTA 用のアプリケーションイメージをアップロードします。
+
+| ファイル | 形式 | 用途 |
+| --- | --- | --- |
+| 分割書き込みパッケージ | `.tgz`、`.tar.gz` | 複数のイメージをそれぞれの指定アドレスに書き込みます。 |
+| 完全書き込みイメージ | `.bin` | 初回書き込みやデバイスの復旧に使います。 |
+| OTA 用アプリケーションイメージ | `.bin` | インストール済みのソフトウェアを更新します。 |
+
+バージョン番号は下表の SemVer 形式で 31 文字以内にします。内部テストは `alpha.1`、公開テストは `beta.1` から始まります。同じデバイスソフトウェア ID 内で、チャネルごとに番号を繰り上げます。アップロードの前に[使用できるバージョン番号を確認](/docs/service/open/organization_software/organization_versions)できます。
+
+| チャネル | API の値 | 例 | 公開方法 |
+| --- | --- | --- | --- |
+| 内部テスト | `ALPHA` | `1.2.0-alpha.1` | 下書きから公開します。 |
+| 公開テスト | `TESTING` | `1.2.0-beta.1` | 下書きから公開します。 |
+| 正式リリース | `RELEASED` | `1.2.0` | Dot. の審査に提出し、承認後に公開されます。 |

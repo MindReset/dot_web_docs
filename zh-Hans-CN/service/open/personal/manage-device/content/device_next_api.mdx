@@ -1,0 +1,110 @@
+---
+title: 切换到下一个内容
+---
+
+import { ApiPlayground } from 'src/shadcn/components/api-playground';
+import { TypeTable } from 'src/shadcn/components/type-table';
+
+## 快速指引
+
+### 必要条件
+
+1. 在 Playground 中登录 Dot 并点击「获取授权」。通过脚本调用时，在 `Authorization` 请求头中以 `Bearer` 发送[个人 API 密钥](/docs/service/open/get_api)或 [OAuth 访问令牌](/docs/service/open/personal/create_oauth_client)。
+2. 准备一台当前账号有权访问的设备及其[设备序列号](/docs/service/open/personal/manage-device/get_device_id)。
+3. 确保设备已唤醒并连接网络。
+
+同一台设备每 2 秒最多接受一次立即刷新请求。收到 `429` 时，请按 `Retry-After` 指定的秒数等待。详见 [请求限速](/docs/service/open/rate_limits)。
+
+### 请求示例
+
+<ApiPlayground
+	baseUrl="https://dot.mindreset.tech"
+	endpoint="/api/authV2/open/device/:deviceId/next"
+	method="POST"
+	pathParams={{
+		deviceId: {
+			type: 'string',
+			required: true,
+			name: '设备序列号',
+		},
+	}}
+	auth={true}
+	defaultOpen={false}
+/>
+
+### 响应示例
+
+```json
+{
+	"message": "已向设备 ABCD1234ABCD 发送内容切换请求。"
+}
+```
+
+## 问题排查
+
+### 请求路径
+
+`/api/authV2/open/device/:deviceId/next`
+
+### 请求方法
+
+`POST`
+
+### 路径参数
+
+<TypeTable
+	type={{
+		deviceId: {
+			description: '设备序列号',
+			type: 'string',
+			required: true,
+		},
+	}}
+/>
+
+### 请求结构
+
+设备 ID 通过路径参数传入。请求体留空。
+
+### 响应结构
+
+响应中的 `message` 说明请求处理结果。部分错误还会返回 `code`，便于脚本识别。
+
+<TypeTable
+	type={{
+		message: {
+			description: '请求结果的说明，包括成功提示或错误原因。',
+			type: 'string',
+			required: true,
+		},
+		code: {
+			description: '机器可读的错误代码。确认设备处于休眠或睡眠状态时返回 DEVICE_SLEEPING，暂时无法向设备发送指令时返回 DEVICE_UNAVAILABLE。',
+			type: 'string',
+			required: false,
+		},
+	}}
+/>
+
+### 响应说明
+
+| HTTP 状态码 | 含义         | 描述                       |
+| ----------- | ------------ | -------------------------- |
+| `200`       | 指令已发送   | 设备收到指令后仍需获取内容并刷新屏幕 |
+| `400`       | 参数错误     | 设备 ID 格式错误           |
+| `401`       | 未授权       | OAuth 访问令牌无效或已过期，或 Playground 授权已失效 |
+| `403`       | 权限不足     | 您没有权限操作此设备       |
+| `404`       | 设备不存在   | 设备不存在或未注册         |
+| `409`       | 设备正在休眠 | `code` 为 `DEVICE_SLEEPING`，唤醒后重新发送请求 |
+| `409`       | 暂时无法发送指令 | `code` 为 `DEVICE_UNAVAILABLE`，确认设备已唤醒并联网后重试 |
+| `429`       | 请求过于频繁 | 等待 `Retry-After` 指定的时间后再试 |
+| `500`       | 指令发送失败 | 稍后重试 |
+
+### 参考使用
+
+用此 API 可请求已唤醒的设备切换到下一项内容，无需等待计划刷新时间。指令发送后，设备还需要取图并更新屏幕。
+
+- 远程触发内容更新
+- 测试内容切换功能
+- 实现自定义的内容调度逻辑
+
+设备自动休眠时，可以等待定时唤醒。也可根据机型接入电源或使用设备以唤醒。唤醒后重新发送请求。

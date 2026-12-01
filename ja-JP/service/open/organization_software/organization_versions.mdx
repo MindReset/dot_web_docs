@@ -9,7 +9,17 @@ import { TypeTable } from 'src/shadcn/components/type-table';
 
 [組織の認証情報](/docs/service/open/organization/credentials)と[デバイスソフトウェア ID](/docs/service/open/organization_software/software_ids)を取得します。以下のフォームでは、自分の組織の Read Pico ソフトウェアを照会できます。各リクエストに `firmwareId` を指定します。
 
-## バージョンを一覧表示する
+## クイックガイド
+
+### 必要条件
+
+フォームでは Dot にログインしてアクセスを許可します。コードから呼び出す場合は、`Authorization` ヘッダーに[組織用 API キーまたは OAuth アクセストークン](/docs/service/open/organization/credentials)を `Bearer` として送信します。
+
+自分の組織の[デバイスソフトウェア ID](/docs/service/open/organization_software/software_ids)を用意します。
+
+### リクエスト例
+
+#### バージョンを一覧表示する
 
 <ApiPlayground
   endpoint="/api/authV2/organization/software"
@@ -48,9 +58,129 @@ import { TypeTable } from 'src/shadcn/components/type-table';
   }}
 />
 
-### クエリパラメーター
+#### バージョンと審査状況を確認する
 
-配列の要素ごとに、URL に同じパラメーター名を指定します。たとえば、`?channels=ALPHA&channels=TESTING&states=published` は、内部テストまたは公開テストのチャネルで公開済みのバージョンを取得します。各フィルターでは、指定した値のいずれかに一致するバージョンが対象です。
+プロジェクトの `firmwareId` と、一覧またはアップロード完了時に取得したバージョンの `id` を使います。詳細の `releaseNotes` には `zh-Hans-CN`、`en-US`、`ja-JP` が含まれます。正式版が `rejected` の場合は `reviewReason` と今回の `reviewId` を確認し、[修正して再提出](/docs/service/open/organization_software/review)します。
+
+<ApiPlayground
+  endpoint="/api/authV2/organization/software/detail"
+  method="GET"
+  auth="organization"
+  queryParams={{
+    firmwareId: { type: "string", name: "デバイスソフトウェア ID", required: true, example: "000000000000000000000101" },
+    id: { type: "string", name: "バージョン ID", required: true, example: "000000000000000000000103" },
+  }}
+/>
+
+#### 使用できるバージョン番号を確認する
+
+<ApiPlayground
+  endpoint="/api/authV2/organization/software/versions"
+  method="GET"
+  auth="organization"
+  queryParams={{
+    firmwareId: { type: "string", name: "デバイスソフトウェア ID", required: true, example: "000000000000000000000101" },
+  }}
+/>
+
+### レスポンス例
+
+#### 一覧の応答
+
+```json
+{
+  "items": [
+    {
+      "id": "000000000000000000000103",
+      "firmwareId": "000000000000000000000101",
+      "version": "1.2.0-beta.1",
+      "status": "TESTING",
+      "state": "published",
+      "artifacts": {
+        "merged": {
+          "name": "desk-clock-1.2.0-beta.1-merged.bin",
+          "size": 4194304,
+          "sha256": "199198dbaf96cc8f5a3334adf86676abe9a98c24d65f8b74285c3927bbe9fc7d"
+        },
+        "archive": {
+          "name": "desk-clock-1.2.0-beta.1-flash.tar.gz",
+          "size": 1251968,
+          "sha256": "b45b2f438a169bbf805fcb5c6c622cd3583ff7a75ae57dc8a8476f970fed2bd4"
+        },
+        "ota": {
+          "name": "desk-clock-1.2.0-beta.1.bin",
+          "size": 1176976,
+          "sha256": "a4b13eb3a234a0446faeed2e1d07a22f52bf06b40b00e22f219e15211eed6b07"
+        }
+      },
+      "downloads": {
+        "merged": "https://dot.mindreset.tech/download/AgAAAAAAAAAAAAABAwAAAAA",
+        "archive": "https://dot.mindreset.tech/download/AQAAAAAAAAAAAAABAwAAAAA",
+        "ota": "https://dot.mindreset.tech/download/AwAAAAAAAAAAAAABAwAAAAA"
+      }
+    }
+  ],
+  "totalCount": 1
+}
+```
+
+#### バージョン詳細のレスポンス
+
+これらの例はレスポンスの一部です。
+
+```json
+{
+  "id": "000000000000000000000104",
+  "firmwareId": "000000000000000000000101",
+  "version": "1.2.0",
+  "status": "RELEASED",
+  "state": "rejected",
+  "reviewReason": "正式版のリリースノートを追加してください。",
+  "reviewId": "00000000-0000-4000-8000-000000000106"
+}
+```
+
+#### 使用できるバージョン番号のレスポンス
+
+```json
+[
+  {
+    "series": "read",
+    "model": "read_0",
+    "edition": 1,
+    "channels": {
+      "ALPHA": {
+        "latest": null,
+        "reusable": []
+      },
+      "TESTING": {
+        "latest": "1.2.0-beta.1",
+        "reusable": []
+      },
+      "RELEASED": {
+        "latest": null,
+        "reusable": []
+      }
+    }
+  }
+]
+```
+
+## トラブルシューティング
+
+### リクエストパス
+
+- `GET` `/api/authV2/organization/software`
+- `GET` `/api/authV2/organization/software/detail`
+- `GET` `/api/authV2/organization/software/versions`
+
+### メソッド
+
+`GET`
+
+### クエリパラメータ
+
+#### バージョンを一覧表示するのクエリパラメータ
 
 <TypeTable
   type={{
@@ -103,75 +233,7 @@ import { TypeTable } from 'src/shadcn/components/type-table';
   }}
 />
 
-### 一覧の応答
-
-`items` には現在のページのバージョンが作成日時の新しい順に入り、`totalCount` は一致した全件数です。`status` は公開チャネル、`state` は審査や配布の状態です。
-
-| `state` | 意味 |
-| --- | --- |
-| `draft` | 下書き。テスト公開または正式版の審査提出ができます。 |
-| `pending` | 正式版の審査待ちです。 |
-| `rejected` | 要修正です。詳細で審査コメントを確認できます。 |
-| `published` | 公開済みです。デバイスから照会できます。 |
-| `disabled` | 公開配布は停止中です。 |
-| `revoked` | このバージョンの配布は取り消されました。 |
-
-公開済みバージョンのダウンロード URL は、一覧やバージョン詳細の `downloads` に含まれます。同じファイル種別のキーを `artifacts` で参照すると、ファイル名 `name`、バイト数 `size`、チェックサム `sha256` を取得できます。この例のバージョンには 3 種類のファイルがあります。
-
-```json
-{
-  "items": [
-    {
-      "id": "000000000000000000000103",
-      "firmwareId": "000000000000000000000101",
-      "version": "1.2.0-beta.1",
-      "status": "TESTING",
-      "state": "published",
-      "artifacts": {
-        "merged": {
-          "name": "desk-clock-1.2.0-beta.1-merged.bin",
-          "size": 4194304,
-          "sha256": "199198dbaf96cc8f5a3334adf86676abe9a98c24d65f8b74285c3927bbe9fc7d"
-        },
-        "archive": {
-          "name": "desk-clock-1.2.0-beta.1-flash.tar.gz",
-          "size": 1251968,
-          "sha256": "b45b2f438a169bbf805fcb5c6c622cd3583ff7a75ae57dc8a8476f970fed2bd4"
-        },
-        "ota": {
-          "name": "desk-clock-1.2.0-beta.1.bin",
-          "size": 1176976,
-          "sha256": "a4b13eb3a234a0446faeed2e1d07a22f52bf06b40b00e22f219e15211eed6b07"
-        }
-      },
-      "downloads": {
-        "merged": "https://dot.mindreset.tech/download/AgAAAAAAAAAAAAABAwAAAAA",
-        "archive": "https://dot.mindreset.tech/download/AQAAAAAAAAAAAAABAwAAAAA",
-        "ota": "https://dot.mindreset.tech/download/AwAAAAAAAAAAAAABAwAAAAA"
-      }
-    }
-  ],
-  "totalCount": 1
-}
-```
-
-[有線書き込み用ファイルのダウンロード](/docs/service/open/organization_software/download)を参照してください。デバイスの照会結果と同じバージョンを表示するには、まず[公開済みバージョンを照会](/docs/service/open/organization_software/organization_version_query)し、同じチャネルの一覧で返された `version` に一致する項目を探します。
-
-## バージョンと審査状況を確認する
-
-プロジェクトの `firmwareId` と、一覧またはアップロード完了時に取得したバージョンの `id` を使います。詳細の `releaseNotes` には `zh-Hans-CN`、`en-US`、`ja-JP` が含まれます。正式版が `rejected` の場合は `reviewReason` と今回の `reviewId` を確認し、[修正して再提出](/docs/service/open/organization_software/review)します。
-
-<ApiPlayground
-  endpoint="/api/authV2/organization/software/detail"
-  method="GET"
-  auth="organization"
-  queryParams={{
-    firmwareId: { type: "string", name: "デバイスソフトウェア ID", required: true, example: "000000000000000000000101" },
-    id: { type: "string", name: "バージョン ID", required: true, example: "000000000000000000000103" },
-  }}
-/>
-
-### クエリパラメーター
+#### バージョンと審査状況を確認するのクエリパラメータ
 
 <TypeTable
   type={{
@@ -188,18 +250,7 @@ import { TypeTable } from 'src/shadcn/components/type-table';
   }}
 />
 
-## 使用できるバージョン番号を確認する
-
-<ApiPlayground
-  endpoint="/api/authV2/organization/software/versions"
-  method="GET"
-  auth="organization"
-  queryParams={{
-    firmwareId: { type: "string", name: "デバイスソフトウェア ID", required: true, example: "000000000000000000000101" },
-  }}
-/>
-
-### クエリパラメーター
+#### 使用できるバージョン番号を確認するのクエリパラメータ
 
 <TypeTable
   type={{
@@ -211,6 +262,35 @@ import { TypeTable } from 'src/shadcn/components/type-table';
   }}
 />
 
+### リクエスト構造
+
+クエリパラメータは URL に指定し、リクエスト本文は空にします。
+
+### レスポンス構造
+
+`items` には現在のページのバージョンが作成日時の新しい順に入り、`totalCount` は一致した全件数です。`status` は公開チャネル、`state` は審査や配布の状態です。
+
+| `state` | 意味 |
+| --- | --- |
+| `draft` | 下書き。テスト公開または正式版の審査提出ができます。 |
+| `pending` | 正式版の審査待ちです。 |
+| `rejected` | 要修正です。詳細で審査コメントを確認できます。 |
+| `published` | 公開済みです。デバイスから照会できます。 |
+| `disabled` | 公開配布は停止中です。 |
+| `revoked` | このバージョンの配布は取り消されました。 |
+
+公開済みバージョンのダウンロード URL は、一覧やバージョン詳細の `downloads` に含まれます。同じファイル種別のキーを `artifacts` で参照すると、ファイル名 `name`、バイト数 `size`、チェックサム `sha256` を取得できます。この例のバージョンには 3 種類のファイルがあります。
+
+[有線書き込み用ファイルのダウンロード](/docs/service/open/organization_software/download)を参照してください。デバイスの照会結果と同じバージョンを表示するには、まず[公開済みバージョンを照会](/docs/service/open/organization_software/organization_version_query)し、同じチャネルの一覧で返された `version` に一致する項目を探します。
+
 アップロード前に `GET /versions` で使用できるバージョン番号を確認できます。応答の配列には、デバイスごとに `channels.ALPHA`、`channels.TESTING`、`channels.RELEASED` が含まれます。各チャネルの `latest` は登録済みの最上位バージョンで、登録がなければ `null` です。それより高い番号か、`reusable` にある番号を使います。アップロードが `409` を返した場合は、照会し直して番号を選びます。
 
 使用できるバージョン番号が決まったら、[新しいバージョンをアップロード](/docs/service/open/organization_software/upload)できます。現在配布しているバージョンを調べる場合は、[サーバーから公開済みのバージョンを照会](/docs/service/open/organization_software/organization_version_query)します。
+
+### レスポンスコード
+
+| HTTP ステータス | 対処方法 |
+| --- | --- |
+| `401 / 403` | 組織のアクセスを再許可するか、組織用の認証情報とスコープを確認します。 |
+| `404` | ソフトウェア ID、バージョン ID、公開状態を確認します。 |
+| `429` | `Retry-After` に指定された秒数だけ待ってから再試行します。 |

@@ -53,7 +53,7 @@ Dot. 为第三方设备软件提供云端托管。你可以上传编译好的软
 
 ## 团队与软件 ID
 
-每个组织最多有 100 位成员，包括所有者。成员可以在网页上管理软件项目和版本。所有者可以指定管理员，共同管理邀请和组织凭据。具体权限见[创建与管理组织](/docs/service/open/organization/membership)。
+每个组织最多有 100 位成员，包括所有者。成员可以在网页上管理软件项目和版本。所有者可以指定管理员，共同管理邀请、API 密钥和 OAuth 客户端。具体权限见[创建与管理组织](/docs/service/open/organization/membership)。
 
 一个组织可以维护多款软件，设备软件 ID 的数量没有上限。为每款软件创建独立的 ID，后续上传、发布和查询都沿用该 ID，各项目分别保留版本记录。参见[管理设备软件 ID](/docs/service/open/organization_software/software_ids)。
 
@@ -69,7 +69,7 @@ Dot. 为第三方设备软件提供云端托管。你可以上传编译好的软
 
 版本号按设备软件 ID 和渠道独立递增。查询时未指定版本号，会返回所选渠道中版本号最高的已生效版本。省略渠道时，默认查询正式版。
 
-每个版本可以附上简体中文、英文和日文的发布说明。成员可以在网页的版本详情中查看，也可使用组织凭据从版本详情接口读取 `releaseNotes`。参见[版本列表与详情](/docs/service/open/organization_software/organization_versions)。
+每个版本可以附上简体中文、英文和日文的发布说明。成员可以在网页的版本详情中查看，也可通过组织 API 读取 `releaseNotes`。参见[版本列表与详情](/docs/service/open/organization_software/organization_versions)。
 
 ## 管理发布状态
 
@@ -80,8 +80,8 @@ Dot. 为第三方设备软件提供云端托管。你可以上传编译好的软
 
 ## 用组织 API 发布
 
-接入 CI 或发布脚本前，先用表单[验证组织凭据](/docs/service/open/organization/credentials)。提交后可[查询版本详情和审核进度](/docs/service/open/organization_software/organization_versions)，也可[从服务端确认当前分发的版本](/docs/service/open/organization_software/organization_version_query)。
+接入 CI 或发布脚本前，可用 Playground [验证组织 API 密钥或 OAuth 访问令牌](/docs/service/open/organization/credentials)。提交后可[查询版本详情和审核进度](/docs/service/open/organization_software/organization_versions)，也可[从服务端确认当前分发的版本](/docs/service/open/organization_software/organization_version_query)。
 
-本指南以 `Field Lab` 发布 `Desk Clock` 公测版 `1.2.0-beta.1` 为例。「填充示例」使用占位 ID `000000000000000000000101` 等演示值。发送请求前，请换成自己的 ID 和凭据，上传时选择实际的软件文件。
+本指南以 `Field Lab` 发布 `Desk Clock` 公测版 `1.2.0-beta.1` 为例。「填充示例」使用占位 ID `000000000000000000000101` 等演示值。发送请求前，请使用自己的组织和软件 ID，上传时选择实际的软件文件。
 
 <HrefInlineTOC prefix="/docs/service/open/organization_software" />

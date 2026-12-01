@@ -8,7 +8,7 @@ For incorrect instructions, broken links, translation issues, or missing explana
 
 For device, account, purchase, or app support, use the channels listed on the [official contact page](https://dot.mindreset.tech/docs/contact). Do not post order details, account information, device identifiers, or personal content in public issues.
 
-For Dot Skill installation, helper script, or MCP problems, use [Dot Skill support](https://github.com/MindReset/dot_skill/blob/main/SUPPORT.md).
+For help connecting Dot Assistant or using its local helper, see [Dot Assistant support](https://github.com/MindReset/dot_assistant/blob/main/SUPPORT.md).
 
 ## Security
 

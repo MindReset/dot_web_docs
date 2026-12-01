@@ -9,35 +9,15 @@ import { TypeTable } from 'src/shadcn/components/type-table';
 
 デバイスソフトウェア ID は一つのソフトウェアプロジェクトを識別します。新しいバージョンをアップロードするたびに同じプロジェクトを選び、デバイスからの照会にも同じ ID を使います。
 
-## Desk Clock を作成する
+## クイックガイド
 
-1. 組織一覧から `Field Lab` を開き、「ソフトウェア」を選びます。
-2. 「ソフトウェア ID を管理」から新規作成を選び、名前に `Desk Clock` を入力します。
-3. Read Pico を選びます。プロジェクト作成時にデバイスが紐付きます。照会では `series: "read"`、`model: "read_0"`、`edition: 1` を指定します。
-4. 作成したプロジェクトを選び、デバイスソフトウェア ID をコピーします。以降は `000000000000000000000101` を例として使います。
-
-バージョンのアップロード画面からもソフトウェアを新規作成できます。次回以降の `Desk Clock` の公開では、既存のプロジェクトを選びます。
-
-## 各 ID の用途
-
-| 値 | 用途 |
-| --- | --- |
-| 組織 ID | `Field Lab` とそのチームを識別します。 |
-| デバイスソフトウェア ID（`firmwareId`） | `Desk Clock` を識別します。組織ソフトウェアのバージョン照会には、この 24 桁の 16 進数 ID を使います。 |
-| デバイス ID | 個々のデバイスを識別します。デバイス ID で照会する場合は、リクエストの `id` に指定します。 |
-| バージョン ID（`id`） | 一つのバージョンを識別します。アップロード完了時に取得し、公開や詳細の照会に使います。 |
-| アップロード ID（`uploadId`） | 一回のアップロード準備を識別し、完了リクエストに使います。 |
-| 審査 ID（`reviewId`） | 正式版の一回の審査を識別し、修正後の再提出に使います。 |
-
-## 名前の変更とアーカイブ
-
-名前を変更しても、同じデバイスソフトウェア ID を使えます。アーカイブするとアップロード時の選択肢に表示されなくなります。公開済みのバージョンとダウンロードリンクは引き続き利用でき、提出済みの審査も継続します。再びアップロードするには、プロジェクトを復元してください。
-
-## API でソフトウェア ID を管理する
+### 必要条件
 
 [組織の認証情報](/docs/service/open/organization/credentials)から API キーまたは OAuth アクセストークンを取得します。組織は認証情報から判定されます。プロジェクトは作成時に選択したデバイスに紐づきます。
 
-### 作成済みのプロジェクトを確認する
+### リクエスト例
+
+#### 作成済みのプロジェクトを確認する
 
 <ApiPlayground
   endpoint="/api/authV2/organization/software/projects"
@@ -45,9 +25,7 @@ import { TypeTable } from 'src/shadcn/components/type-table';
   auth="organization"
 />
 
-応答はプロジェクトの配列で、`firmwareId`、`name`、`target` を含みます。アーカイブ済みのプロジェクトには `archivedAt` も含まれます。更新対象の `firmwareId` をコピーし、バージョンのアップロードや照会に使います。
-
-### デバイスソフトウェア ID を作成する
+#### デバイスソフトウェア ID を作成する
 
 ソフトウェア名と対象デバイスを指定します。現在の対応機種は Read Pico のみです。Quote/0 を指定すると、HTTP `400` とエラーコード `ORGANIZATION_SOFTWARE_UNSUPPORTED_DEVICE` が返ります。
 
@@ -61,7 +39,83 @@ import { TypeTable } from 'src/shadcn/components/type-table';
   }}
 />
 
-#### リクエストボディ
+#### デバイスソフトウェア ID をアーカイブする
+
+新しいバージョンのアップロードを停止するには、対象の `firmwareId` を入力し、アーカイブのリクエストを送信します。
+
+<ApiPlayground
+  endpoint="/api/authV2/organization/software/projects/archive"
+  method="POST"
+  auth="organization"
+  bodyParams={{
+    firmwareId: { type: "string", name: "デバイスソフトウェア ID", required: true, example: "000000000000000000000101" },
+  }}
+/>
+
+### レスポンス例
+
+これらの例はレスポンスの一部です。
+
+#### 作成済みのプロジェクトを確認する
+
+```json
+[
+  {
+    "firmwareId": "000000000000000000000101",
+    "name": "Desk Clock",
+    "target": {
+      "series": "read",
+      "model": "read_0",
+      "edition": 1
+    }
+  }
+]
+```
+
+#### デバイスソフトウェア ID を作成する
+
+```json
+{
+  "firmwareId": "000000000000000000000101",
+  "name": "Desk Clock",
+  "target": {
+    "series": "read",
+    "model": "read_0",
+    "edition": 1
+  }
+}
+```
+
+#### アーカイブ時のレスポンス
+
+```json
+{
+  "firmwareId": "000000000000000000000101",
+  "name": "Desk Clock",
+  "target": {
+    "series": "read",
+    "model": "read_0",
+    "edition": 1
+  },
+  "archivedAt": "2030-01-01T00:00:00.000Z"
+}
+```
+
+## トラブルシューティング
+
+### リクエストパス
+
+- `GET` `/api/authV2/organization/software/projects`
+- `POST` `/api/authV2/organization/software/projects/create`
+- `POST` `/api/authV2/organization/software/projects/archive`
+
+### メソッド
+
+`GET` / `POST`
+
+### リクエスト構造
+
+#### デバイスソフトウェア ID を作成する
 
 <TypeTable
   type={{
@@ -78,24 +132,7 @@ import { TypeTable } from 'src/shadcn/components/type-table';
   }}
 />
 
-応答にはサーバーが割り当てた `firmwareId`、ソフトウェア名 `name`、対象デバイス `target` が含まれます。以降の[バージョンのアップロード](/docs/service/open/organization_software/upload)には同じ `firmwareId` を使います。
-
-既存のスクリプトを更新する場合は、リクエストボディの `requestId` を `targets` に置き換えてください。送信に成功するたびに新しいプロジェクトが作成されます。結果が確認できない場合は、再送信する前にプロジェクト一覧を確認してください。
-
-### デバイスソフトウェア ID をアーカイブする
-
-新しいバージョンのアップロードを停止するには、対象の `firmwareId` を入力し、アーカイブのリクエストを送信します。
-
-<ApiPlayground
-  endpoint="/api/authV2/organization/software/projects/archive"
-  method="POST"
-  auth="organization"
-  bodyParams={{
-    firmwareId: { type: "string", name: "デバイスソフトウェア ID", required: true, example: "000000000000000000000101" },
-  }}
-/>
-
-#### リクエストボディ
+#### デバイスソフトウェア ID をアーカイブする
 
 <TypeTable
   type={{
@@ -107,4 +144,45 @@ import { TypeTable } from 'src/shadcn/components/type-table';
   }}
 />
 
+### レスポンス構造
+
+応答はプロジェクトの配列で、`firmwareId`、`name`、`target` を含みます。アーカイブ済みのプロジェクトには `archivedAt` も含まれます。更新対象の `firmwareId` をコピーし、バージョンのアップロードや照会に使います。
+
+応答にはサーバーが割り当てた `firmwareId`、ソフトウェア名 `name`、対象デバイス `target` が含まれます。以降の[バージョンのアップロード](/docs/service/open/organization_software/upload)には同じ `firmwareId` を使います。
+
+既存のスクリプトを更新する場合は、リクエストボディの `requestId` を `targets` に置き換えてください。送信に成功するたびに新しいプロジェクトが作成されます。結果が確認できない場合は、再送信する前にプロジェクト一覧を確認してください。
+
 応答には `archivedAt` が含まれます。公開済みのバージョンは引き続き照会・ダウンロードできます。アップロードを再開するには、ウェブサイトのデバイスソフトウェア ID 管理画面でプロジェクトを復元します。
+
+### レスポンスコード
+
+| HTTP ステータス | 対処方法 |
+| --- | --- |
+| `401 / 403` | 組織のアクセスを再許可するか、組織用の認証情報とスコープを確認します。 |
+| `400` | ソフトウェア名、対象デバイス、デバイスソフトウェア ID を確認します。 |
+| `404` | プロジェクトが現在の組織のものであることを確認します。 |
+| `429` | `Retry-After` に指定された秒数だけ待ってから再試行します。 |
+
+### Desk Clock を作成する
+
+1. 組織一覧から `Field Lab` を開き、「ソフトウェア」を選びます。
+2. 「ソフトウェア ID を管理」から新規作成を選び、名前に `Desk Clock` を入力します。
+3. Read Pico を選びます。プロジェクト作成時にデバイスが紐付きます。照会では `series: "read"`、`model: "read_0"`、`edition: 1` を指定します。
+4. 作成したプロジェクトを選び、デバイスソフトウェア ID をコピーします。以降は `000000000000000000000101` を例として使います。
+
+バージョンのアップロード画面からもソフトウェアを新規作成できます。次回以降の `Desk Clock` の公開では、既存のプロジェクトを選びます。
+
+### 各 ID の用途
+
+| 値 | 用途 |
+| --- | --- |
+| 組織 ID | `Field Lab` とそのチームを識別します。 |
+| デバイスソフトウェア ID（`firmwareId`） | `Desk Clock` を識別します。組織ソフトウェアのバージョン照会には、この 24 桁の 16 進数 ID を使います。 |
+| デバイス ID | 個々のデバイスを識別します。デバイス ID で照会する場合は、リクエストの `id` に指定します。 |
+| バージョン ID（`id`） | 一つのバージョンを識別します。アップロード完了時に取得し、公開や詳細の照会に使います。 |
+| アップロード ID（`uploadId`） | 一回のアップロード準備を識別し、完了リクエストに使います。 |
+| 審査 ID（`reviewId`） | 正式版の一回の審査を識別し、修正後の再提出に使います。 |
+
+### 名前の変更とアーカイブ
+
+名前を変更しても、同じデバイスソフトウェア ID を使えます。アーカイブするとアップロード時の選択肢に表示されなくなります。公開済みのバージョンとダウンロードリンクは引き続き利用でき、提出済みの審査も継続します。再びアップロードするには、プロジェクトを復元してください。

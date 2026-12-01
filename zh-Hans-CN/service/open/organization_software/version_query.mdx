@@ -18,9 +18,15 @@ export const releaseNotesParam = {
   options: Object.entries(releaseNoteLocales).map(([value, label]) => ({ value, label })),
 };
 
+## 快速指引
+
+### 必要条件
+
 使用 `POST /api/authV2/device/firmware/query` 查询已发布的设备软件。此接口无需登录或提供 API 密钥。查询组织软件时，传入 [设备软件 ID](/docs/service/open/organization_software/software_ids) 和该软件绑定的设备信息。
 
-## 设备 ID 查询
+### 请求示例
+
+#### 设备 ID 查询
 
 推荐使用设备 ID 查询。读取设备的 MAC 地址，去掉冒号并将字母转为大写。例如，`02:ab:cd:ef:12:34` 转换为 `02ABCDEF1234`。
 
@@ -49,7 +55,7 @@ export const releaseNotesParam = {
   }}
 />
 
-## 按型号查询
+#### 按型号查询
 
 也可以按型号查询。填写设备软件 ID，并提供设备系列、型号和硬件版本。以下示例查询小纸 Pico 的公测版。
 
@@ -109,7 +115,42 @@ export const releaseNotesParam = {
   }}
 />
 
-## 请求字段
+### 响应示例
+
+HTTP `200 OK`。示例请求 `releaseNotes: ["zh-Hans-CN"]` 并选中 `1.2.0-beta.1`。所选版本高于设备当前版本，因此 `needUpdate` 为 `true`。
+
+```json
+{
+  "series": "read",
+  "model": "read_0",
+  "edition": 1,
+  "status": "TESTING",
+  "firmwareId": "000000000000000000000101",
+  "version": "1.2.0-beta.1",
+  "needUpdate": true,
+  "updateVersion": "1.2.0-beta.1",
+  "releaseNotes": [
+    { "locale": "zh-Hans-CN", "content": "提高从休眠唤醒后画面的刷新稳定性。" }
+  ],
+  "ota": {
+    "downloadUrl": "https://dot.mindreset.tech/download/AwAAAAAAAAAAAAABAwAAAAA",
+    "size": 1176976,
+    "sha256": "a4b13eb3a234a0446faeed2e1d07a22f52bf06b40b00e22f219e15211eed6b07"
+  }
+}
+```
+
+## 问题排查
+
+### 请求路径
+
+`/api/authV2/device/firmware/query`
+
+### 请求方法
+
+`POST`
+
+### 请求结构
 
 两个查询方式都使用 JSON 请求体。选用设备 ID 或型号信息来标识设备。
 
@@ -155,30 +196,7 @@ export const releaseNotesParam = {
   }}
 />
 
-## 响应示例
-
-HTTP `200 OK`。示例请求 `releaseNotes: ["zh-Hans-CN"]` 并选中 `1.2.0-beta.1`。所选版本高于设备当前版本，因此 `needUpdate` 为 `true`。
-
-```json
-{
-  "series": "read",
-  "model": "read_0",
-  "edition": 1,
-  "status": "TESTING",
-  "firmwareId": "000000000000000000000101",
-  "version": "1.2.0-beta.1",
-  "needUpdate": true,
-  "updateVersion": "1.2.0-beta.1",
-  "releaseNotes": [
-    { "locale": "zh-Hans-CN", "content": "提高从休眠唤醒后画面的刷新稳定性。" }
-  ],
-  "ota": {
-    "downloadUrl": "https://dot.mindreset.tech/download/AwAAAAAAAAAAAAABAwAAAAA",
-    "size": 1176976,
-    "sha256": "a4b13eb3a234a0446faeed2e1d07a22f52bf06b40b00e22f219e15211eed6b07"
-  }
-}
-```
+### 响应结构
 
 - `version` 和 `updateVersion` 指向本次选中的版本。
 - 只有选中的版本高于 `currentVersion` 时，`needUpdate` 才为 `true`。未提供当前版本时也会返回版本信息，`needUpdate` 为 `false`。
@@ -209,7 +227,7 @@ HTTP `200 OK`。示例请求 `releaseNotes: ["zh-Hans-CN"]` 并选中 `1.2.0-bet
 
 `GET /api/authV2/device/ota` 已弃用，已部署的设备仍可调用。新接入使用本页的 POST 查询与 `ota.downloadUrl`。
 
-## 排查
+### 响应说明
 
 请求体无效时，HTTP `400` 响应包含以下错误信息。
 
@@ -226,4 +244,4 @@ HTTP `200 OK`。示例请求 `releaseNotes: ["zh-Hans-CN"]` 并选中 `1.2.0-bet
 | `429` | 同一 IP 对此接口每秒最多 10 次请求。降低频率后重试。 |
 | `500` | 查询未完成，稍后重试。 |
 
-发布服务可[用组织凭据查询已发布版本](/docs/service/open/organization_software/organization_version_query)。需要查看草稿或审核进度时，使用[版本列表与详情](/docs/service/open/organization_software/organization_versions)。
+发布服务可[通过组织 API 查询已发布版本](/docs/service/open/organization_software/organization_version_query)。需要查看草稿或审核进度时，使用[版本列表与详情](/docs/service/open/organization_software/organization_versions)。

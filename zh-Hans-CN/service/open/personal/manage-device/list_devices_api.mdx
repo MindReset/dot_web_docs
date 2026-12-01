@@ -1,0 +1,111 @@
+---
+title: 获取设备列表
+---
+
+import { ApiPlayground } from 'src/shadcn/components/api-playground';
+import { TypeTable } from 'src/shadcn/components/type-table';
+
+## 快速指引
+
+### 必要条件
+
+在 Playground 中登录 Dot 并点击「获取授权」。通过脚本调用时，在 `Authorization` 请求头中以 `Bearer` 发送[个人 API 密钥](/docs/service/open/get_api)或 [OAuth 访问令牌](/docs/service/open/personal/create_oauth_client)。
+
+同一客户端 IP 对此路径每秒最多 10 次请求。详见 [请求限速](/docs/service/open/rate_limits)。
+
+### 请求示例
+
+<ApiPlayground
+	baseUrl="https://dot.mindreset.tech"
+	endpoint="/api/authV2/open/devices"
+	method="GET"
+	auth={true}
+	defaultOpen={false}
+/>
+
+### 响应示例
+
+```json
+[
+	{
+		"alias": "我的 Dot",
+		"location": "书房",
+		"series": "quote",
+		"model": "quote_0",
+		"edition": 1,
+		"id": "ABCD1234ABCD"
+	},
+	{
+		"alias": "工作台 Dot",
+		"location": "办公室",
+		"series": "quote",
+		"model": "quote_0",
+		"edition": 2,
+		"id": "ABCD5112ABCD"
+	}
+]
+```
+
+## 问题排查
+
+### 请求路径
+
+`/api/authV2/open/devices`
+
+### 请求方法
+
+`GET`
+
+### 请求结构
+
+请求体留空。
+
+### 响应结构
+
+<TypeTable
+	type={{
+		'[]': {
+			description: '设备列表数组',
+			type: 'array',
+			required: true,
+			items: {
+				alias: {
+					description: '设备别名',
+					type: 'string',
+				},
+				location: {
+					description: '设备位置',
+					type: 'string',
+				},
+				id: {
+					description: '设备序列号',
+					type: 'string',
+					required: true,
+				},
+				series: {
+					description: '设备所属系列。',
+					type: 'string',
+					required: true,
+				},
+				model: {
+					description: '设备的具体型号。',
+					type: 'string',
+					required: true,
+				},
+				edition: {
+					description: '设备版本。',
+					type: 'number',
+					required: true,
+				},
+			},
+		},
+	}}
+/>
+
+### 响应说明
+
+| code  | 含义       | 描述                 |
+| ----- | ---------- | -------------------- |
+| `200` | 成功       | 成功获取设备列表     |
+| `401` | 未授权     | OAuth 访问令牌无效或已过期，或 Playground 授权已失效 |
+| `500` | 服务器错误 | 服务器内部错误       |

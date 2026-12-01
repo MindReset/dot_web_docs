@@ -15,15 +15,14 @@ description: 個人用 OAuth クライアントを作成し、アクセストー
 
 ## アクセストークンを取得する
 
-サーバーから HTTP Basic 認証で ID とシークレットを送り、`client_credentials` でアクセストークンを取得します。この例ではデバイス一覧の読み取り権限を要求します。`scope` を省略すると、クライアントに割り当てられたすべてのスコープを要求します。API の利用には、アカウントの現在のデバイス権限が適用されます。
+サーバーから HTTP Basic 認証で ID とシークレットを送り、`client_credentials` でアクセストークンを取得します。
 
 ```bash
 curl --user "$DOT_CLIENT_ID:$DOT_CLIENT_SECRET" \
   --data 'grant_type=client_credentials' \
-  --data 'scope=dot.devices:read' \
   https://dot.mindreset.tech/api/authV2/oauth2/token
 ```
 
 ## デバイス API を呼び出す
 
-[デバイス一覧 API](/docs/service/open/list_devices_api)を呼び出すときは、`Authorization: Bearer <access_token>` を送ります。期限が切れたら同じクライアントで新しいトークンを取得できます。シークレットを変更するときは、Web の「API キーと OAuth」で再発行し、連携先を更新してください。
+[デバイス一覧 API](/docs/service/open/personal/manage-device/list_devices_api)を呼び出すときは、`Authorization: Bearer <access_token>` を送ります。期限が切れたら同じクライアントで新しいトークンを取得できます。シークレットを変更するときは、Web の「API キーと OAuth」で再発行し、連携先を更新してください。

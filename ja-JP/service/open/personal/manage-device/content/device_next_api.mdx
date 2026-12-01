@@ -1,0 +1,110 @@
+---
+title: 次のコンテンツへ切り替え
+---
+
+import { ApiPlayground } from 'src/shadcn/components/api-playground';
+import { TypeTable } from 'src/shadcn/components/type-table';
+
+## クイックガイド
+
+### 必要条件
+
+1. Playground では Dot にログインして「アカウントで認証」を選択します。スクリプトでは、[個人用 API キー](/docs/service/open/get_api)または [OAuth アクセストークン](/docs/service/open/personal/create_oauth_client)を Bearer トークンとして送信します。
+2. 操作できるデバイスの[シリアル番号](/docs/service/open/personal/manage-device/get_device_id)を取得します。
+3. デバイスが起動していて、ネットワークに接続されていることを確認します。
+
+即時更新はデバイスごとに 2 秒に 1 回までです。`429` が返った場合は、`Retry-After` が示す秒数だけ待ってから再試行してください。詳しくは [API のレート制限](/docs/service/open/rate_limits)をご覧ください。
+
+### リクエスト例
+
+<ApiPlayground
+	baseUrl="https://dot.mindreset.tech"
+	endpoint="/api/authV2/open/device/:deviceId/next"
+	method="POST"
+	pathParams={{
+		deviceId: {
+			type: 'string',
+			required: true,
+			name: 'デバイスのシリアル番号',
+		},
+	}}
+	auth={true}
+	defaultOpen={false}
+/>
+
+### レスポンス例
+
+```json
+{
+	"message": "デバイス ABCD1234ABCD にコンテンツ切り替えリクエストを送信しました。"
+}
+```
+
+## トラブルシューティング
+
+### リクエストパス
+
+`/api/authV2/open/device/:deviceId/next`
+
+### メソッド
+
+`POST`
+
+### パスパラメータ
+
+<TypeTable
+	type={{
+		deviceId: {
+			description: 'デバイスのシリアル番号',
+			type: 'string',
+			required: true,
+		},
+	}}
+/>
+
+### リクエスト構造
+
+パスにデバイス ID を指定します。リクエスト本文は空にしてください。
+
+### レスポンス構造
+
+処理結果は `message` で確認できます。一部のエラーでは、スクリプトで判定できる `code` も返します。
+
+<TypeTable
+	type={{
+		message: {
+			description: '処理結果やエラーの内容。',
+			type: 'string',
+			required: true,
+		},
+		code: {
+			description: 'エラーコード。デバイスがスリープ中の場合は DEVICE_SLEEPING、リクエストを送信できなかった場合は DEVICE_UNAVAILABLE を返します。',
+			type: 'string',
+			required: false,
+		},
+	}}
+/>
+
+### レスポンスコード
+
+| HTTP ステータス | 意味             | 説明                                   |
+| :-------------- | :--------------- | :------------------------------------- |
+| `200`           | リクエスト送信済み | リクエストを受信した後、デバイスはコンテンツを取得して画面を更新します。 |
+| `400`           | パラメータ不正   | デバイスIDの形式エラー                 |
+| `401`           | 未認証           | OAuth アクセストークンが無効または期限切れ、もしくは Playground の認証が期限切れ |
+| `403`           | 権限不足         | このデバイスを操作する権限なし         |
+| `404`           | 未検出           | デバイスが存在しない・未登録           |
+| `409`           | スリープ中       | `code` は `DEVICE_SLEEPING` です。デバイスが復帰したら再送信してください。 |
+| `409`           | デバイスに送信できない | `code` は `DEVICE_UNAVAILABLE` です。デバイスが復帰し、ネットワークに接続していることを確認してから再送信してください。 |
+| `429`           | レート制限       | `Retry-After` が示す時間だけ待ってから再試行してください。 |
+| `500`           | 送信失敗         | しばらくしてから再試行してください。 |
+
+### 参考ユースケース
+
+起動中のデバイスに、コンテンツループの次の項目への切り替えをリクエストできます。リクエストの送信後、デバイスがコンテンツを取得して画面を更新します。
+
+- リモートでコンテンツ更新をトリガー
+- コンテンツ切替機能のテスト
+- カスタムコンテンツスケジューリングロジックの実装
+
+自動でスリープした場合は、予定時刻まで待つと復帰します。機種によっては、電源に接続するか、デバイスを操作して復帰させることもできます。デバイスが復帰したら、もう一度リクエストを送信してください。

@@ -1,0 +1,217 @@
+---
+title: "Update content"
+description: "Change inputs on an existing device item, such as a title, selection, or saved third-party configuration."
+new: true
+---
+
+import { ApiPlayground } from 'src/shadcn/components/api-playground';
+import { TypeTable } from 'src/shadcn/components/type-table';
+
+Change inputs on an existing device item, such as a title, selection, or saved third-party configuration.
+
+Text, Image, and Canvas items each have a dedicated update endpoint. Find the matching template in Content Studio and add it to the device, then use one of the endpoints below to update the display.
+
+<HrefInlineTOC prefix="/docs/service/open/personal/manage-device/content/settings" />
+
+## Quick Guide
+
+### Prerequisites
+
+1. In the Playground, sign in to Dot and select **Authorize**. In a script, use a [personal API key](/docs/service/open/get_api) or an [OAuth access token](/docs/service/open/personal/create_oauth_client) as a Bearer token.
+2. Get the [serial number](/docs/service/open/personal/manage-device/get_device_id) for a device you can control.
+
+### Request Examples
+
+<ApiPlayground
+  endpoint="/api/authV2/open/device/:deviceId/tasks/:taskType/:taskKey/settings"
+  method="POST"
+  pathParams={{
+    "deviceId": {
+      "type": "string",
+      "name": "Device serial number",
+      "required": true
+    },
+    "taskType": {
+      "type": "select",
+      "required": true,
+      "name": "Content list",
+      "default": "loop",
+      "options": [
+        {
+          "value": "loop",
+          "label": "Loop list"
+        },
+        {
+          "value": "fixed",
+          "label": "Fixed list"
+        }
+      ]
+    },
+    "taskKey": {
+      "type": "string",
+      "name": "Content item key",
+      "required": true
+    }
+  }}
+  bodyParams={{
+    "revision": {
+      "type": "string",
+      "name": "List revision",
+      "required": true
+    },
+    "settings": {
+      "type": "dictionary",
+      "name": "Input settings",
+      "example": {
+        "content": "Water the plants before leaving."
+      },
+      "required": true,
+      "item": {
+        "type": "json-value"
+      },
+      "default": {}
+    },
+    "connection": {
+      "type": "studio-connection",
+      "name": "Connection method",
+      "keepCurrent": true
+    }
+  }}
+  auth={true}
+  defaultOpen={false}
+/>
+
+```json
+{
+  "revision": "0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef",
+  "settings": {
+    "content": "Water the plants before leaving."
+  }
+}
+```
+
+### Response Example
+
+`HTTP 200`
+
+```json
+{
+  "taskKey": "q3Ck109u5Lfm",
+  "revision": "fedcba9876543210fedcba9876543210fedcba9876543210fedcba9876543210"
+}
+```
+
+## Troubleshooting
+
+### Endpoint
+
+`/api/authV2/open/device/:deviceId/tasks/:taskType/:taskKey/settings`
+
+### Method
+
+`POST`
+
+### Path Parameters
+
+<TypeTable
+  type={{
+    "deviceId": {
+      "type": "string",
+      "description": "Serial number of a device the caller can access.",
+      "required": true
+    },
+    "taskType": {
+      "type": "\"loop\" | \"fixed\"",
+      "description": "Choose the loop or fixed list.",
+      "required": true
+    },
+    "taskKey": {
+      "type": "string",
+      "description": "Target item key returned by the list endpoint.",
+      "required": true
+    }
+  }}
+/>
+
+### Request Schema
+
+<TypeTable
+  type={{
+    "revision": {
+      "type": "string",
+      "description": "Latest revision from the device content list. A string of 64 lowercase hexadecimal characters.",
+      "required": true
+    },
+    "settings": {
+      "type": "object",
+      "description": "JSON object keyed by template input names. Use null to clear an optional value.",
+      "required": true
+    },
+    "connection": {
+      "type": "object",
+      "description": "Apply a third-party configuration already linked in Dot.",
+      "parameters": {
+        "mode": {
+          "type": "\"default\" | \"profile\" | \"custom\" | \"none\"",
+          "description": "Use default for a default connection, profile for a specific profile, custom for a provider value for this item, or none for an optional connection.",
+          "required": true
+        },
+        "profileId": {
+          "type": "UUID",
+          "description": "In the Playground, select Use another profile, then choose a saved profile by name. In code, use savedConnections.profiles[].id from the content details. Required only when mode is profile."
+        },
+        "value": {
+          "type": "string",
+          "description": "Required for custom mode. The provider credential or identifier, up to 2,048 characters. Submit from code."
+        }
+      }
+    }
+  }}
+/>
+
+Get the revision from [List device content](/docs/service/open/personal/manage-device/content/list) first. It applies to that device and list only.
+
+Only the keys in settings change. The example updates the content field of a note. Check the actual input names and values with [Read content details](/docs/service/open/personal/manage-device/content/content-studio/detail). To update only a connection, send an empty settings object. For image inputs, use an uploaded image file record from your account.
+
+This saves the list change. To show an existing item now, use [Display a specific item](/docs/service/open/personal/manage-device/content/display).
+
+For an image field, use the object returned by [Upload a content image](/docs/service/open/personal/manage-device/content/content-studio/upload-image).
+
+When details return supportsSavedConnection: true, use connection to choose a saved profile, or send `{"mode":"custom","value":"YOUR_PROVIDER_VALUE"}` from your own script to supply the provider value. Dot encrypts the value for that item. The account holder still needs to grant access for third-party OAuth services.
+
+### Response Schema
+
+<TypeTable
+  type={{
+    "taskKey": {
+      "type": "string",
+      "description": "Key of the affected item.",
+      "required": true
+    },
+    "revision": {
+      "type": "string",
+      "description": "List revision after the operation. Use it for the next update.",
+      "required": true
+    }
+  }}
+/>
+
+### Status Codes
+
+| HTTP status | What to do |
+| --- | --- |
+| `400` | Check the values of required path, query, or body fields. |
+| `401` | Renew web authorization or check your API key or access token. |
+| `403` | Check that your account can access this device. |
+| `404 CONTENT_TASK_NOT_FOUND` | The item was not found. Read the list again and check the taskKey. |
+| `400 CONTENT_INVALID_SETTING` | Check editable inputs and their permitted values. |
+| `400 CONTENT_SETTINGS_TOO_LARGE` | The JSON settings object must fit within 64 KiB. |
+| `400 CONTENT_SETTING_REQUIRED` | Keep a valid value for required inputs. |
+| `400 CONTENT_CONNECTION_REQUIRED` | If the template requires a service, check its connection requirements in the content details. |
+| `404 CONTENT_NOT_AVAILABLE` | Content unavailable. Check the content ID, device compatibility, and region. |
+| `409 CONTENT_LIST_CHANGED` | The list changed. Use [List device content](/docs/service/open/personal/manage-device/content/list) to obtain a new revision and confirm the target before retrying. |
+| `400 CONTENT_LAYOUT_UNSUPPORTED` | Manage combined items in the Dot app. |
+| `404` | Check that the device serial number is registered. |
+| `429` | Wait for the number of seconds in `Retry-After`. See [API rate limits](/docs/service/open/rate_limits). |
+
+Use `dot_update_device_content_settings` with Dot Assistant.

@@ -9,11 +9,13 @@ import { TypeTable } from 'src/shadcn/components/type-table';
 
 まず[バージョンをアップロードして下書きに保存](/docs/service/open/organization_software/upload)します。内部テスト版と公開テスト版はすぐに公開されます。正式版は Dot. の審査を通過すると公開されます。
 
-## ウェブサイトで公開する
+## クイックガイド
 
-組織の「ソフトウェア」から下書きを開きます。内部テスト版または公開テスト版は「バージョンを公開」、正式版は「審査に提出」を選びます。
+### 必要条件
 
-## 組織 API で公開する
+フォームでは Dot にログインしてアクセスを許可します。コードから呼び出す場合は、`Authorization` ヘッダーに[組織用 API キーまたは OAuth アクセストークン](/docs/service/open/organization/credentials)を `Bearer` として送信します。
+
+### リクエスト例
 
 デバイスソフトウェア ID と、アップロード完了時に返る下書きのバージョン `id` を送信します。内部テスト版と公開テスト版は `state: "published"`、正式版の審査提出は `state: "pending"` が返ります。提出後は[審査状況を確認](/docs/service/open/organization_software/review)できます。
 
@@ -27,7 +29,46 @@ import { TypeTable } from 'src/shadcn/components/type-table';
   }}
 />
 
-### リクエストボディ
+### レスポンス例
+
+これらの例はレスポンスの一部です。
+
+#### 公開テスト版
+
+```json
+{
+  "id": "000000000000000000000103",
+  "firmwareId": "000000000000000000000101",
+  "version": "1.2.0-beta.1",
+  "status": "TESTING",
+  "state": "published"
+}
+```
+
+#### 審査に提出した正式版
+
+```json
+{
+  "id": "000000000000000000000104",
+  "firmwareId": "000000000000000000000101",
+  "version": "1.2.0",
+  "status": "RELEASED",
+  "state": "pending",
+  "reviewId": "00000000-0000-4000-8000-000000000106"
+}
+```
+
+## トラブルシューティング
+
+### リクエストパス
+
+`/api/authV2/organization/software/publish`
+
+### メソッド
+
+`POST`
+
+### リクエスト構造
 
 <TypeTable
   type={{
@@ -44,9 +85,24 @@ import { TypeTable } from 'src/shadcn/components/type-table';
   }}
 />
 
+### レスポンス構造
+
 公開テスト版の公開後は、[`TESTING` チャネルを照会して OTA のダウンロード URL を取得](/docs/service/open/organization_software/version_query)できます。
 
-## 公開済みのバージョンを管理する
+### レスポンスコード
+
+| HTTP ステータス | 対処方法 |
+| --- | --- |
+| `401 / 403` | 組織のアクセスを再許可するか、組織用の認証情報とスコープを確認します。 |
+| `404` | ソフトウェア ID、バージョン ID、公開状態を確認します。 |
+| `409` | バージョンの詳細を再取得し、現在の状態を確認してから再試行します。 |
+| `429` | `Retry-After` に指定された秒数だけ待ってから再試行します。 |
+
+### ウェブサイトで公開する
+
+組織の「ソフトウェア」から下書きを開きます。内部テスト版または公開テスト版は「バージョンを公開」、正式版は「審査に提出」を選びます。
+
+### 公開済みのバージョンを管理する
 
 - **公開済み**。公開 API で照会できます。OTA ファイルがある場合は、応答の `ota.downloadUrl` から[署名付き URL でダウンロード](/docs/service/open/organization_software/download)できます。配布を停止したバージョンは、現在の公開条件を満たせば再公開できます。
 - **公開取り消し済み**。そのバージョンの配布と署名付き URL の発行が終了します。同じ ID とチャネルで再利用できるバージョン番号は、アップロード画面で確認できます。

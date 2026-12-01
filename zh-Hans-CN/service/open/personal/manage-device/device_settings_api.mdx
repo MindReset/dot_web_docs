@@ -1,0 +1,271 @@
+---
+title: 设备设置
+---
+
+import { ApiPlayground } from 'src/shadcn/components/api-playground';
+import { TypeTable } from 'src/shadcn/components/type-table';
+
+设备设置 API 可读取或修改自有设备的设置。写入只支持 `POST`，未传入的字段会保持不变。
+
+## 快速指引
+
+### 必要条件
+
+1. 在 Playground 中登录 Dot 并点击「获取授权」。通过脚本调用时，在 `Authorization` 请求头中以 `Bearer` 发送[个人 API 密钥](/docs/service/open/get_api)或 [OAuth 访问令牌](/docs/service/open/personal/create_oauth_client)。
+2. 准备本账号绑定的设备及其[设备序列号](/docs/service/open/personal/manage-device/get_device_id)。
+
+### 请求示例
+
+#### 读取设置
+
+<ApiPlayground
+	baseUrl="https://dot.mindreset.tech"
+	endpoint="/api/authV2/open/device/:deviceId/settings"
+	method="GET"
+	pathParams={{
+		deviceId: {
+			type: 'string',
+			required: true,
+			name: '设备序列号',
+		},
+	}}
+	auth={true}
+	defaultOpen={false}
+/>
+
+#### 更新设置
+
+更新睡眠时段时，一起选择是否启用、开始时间和结束时间。两个时间必须不同，并按设备所在时区解释。保留当前时段时，将这三项留空。
+
+<ApiPlayground
+	baseUrl="https://dot.mindreset.tech"
+	endpoint="/api/authV2/open/device/:deviceId/settings"
+	method="POST"
+	pathParams={{
+		deviceId: {
+			type: 'string',
+			required: true,
+			name: '设备序列号',
+		},
+	}}
+	bodyParams={{
+		alias: { type: 'string', name: '设备名称', example: 'Office Dot' },
+		location: { type: 'string', name: '设备位置', example: 'Desk' },
+		timezone: { type: 'string', name: '时区', example: 'Asia/Shanghai' },
+		'interval.powerMs': { type: 'number', name: '接入电源时的切换间隔（毫秒）', step: 60000, min: 60000, max: 43200000, example: 900000 },
+		'interval.batteryMs': { type: 'number', name: '使用电池时的切换间隔（毫秒）', step: 60000, min: 60000, max: 43200000, example: 10800000 },
+		'sleep.enabled': { type: 'boolean', name: '睡眠时段', example: true },
+		'sleep.start': { type: 'datetime', formats: ['time'], name: '睡眠开始时间', example: '23:00' },
+		'sleep.end': { type: 'datetime', formats: ['time'], name: '睡眠结束时间', example: '07:00' },
+	}}
+	bodyFieldsTogether={[[ 'sleep.enabled', 'sleep.start', 'sleep.end' ]]}
+	auth={true}
+	defaultOpen={false}
+/>
+
+### 响应示例
+
+#### 读取设置
+
+```json
+{
+  "deviceId": "ABCD1234ABCD",
+  "alias": "Office Dot",
+  "location": "Desk",
+  "timezone": "Asia/Shanghai",
+  "interval": {
+    "powerMs": 900000,
+    "batteryMs": 10800000
+  },
+  "sleep": {
+    "enabled": true,
+    "start": "23:00",
+    "end": "07:00"
+  }
+}
+```
+
+#### 更新设置
+
+```json
+{
+  "message": "设备 ABCD1234ABCD 的设置已保存。"
+}
+```
+
+## 问题排查
+
+### 请求路径
+
+`/api/authV2/open/device/:deviceId/settings`
+
+### 请求方法
+
+`GET` / `POST`
+
+### 路径参数
+
+<TypeTable
+  type={{
+    "deviceId": {
+      "type": "string",
+      "description": "设备序列号。",
+      "required": true
+    }
+  }}
+/>
+
+### 请求结构
+
+`GET` 不需要请求体。`POST` 发送要修改的字段。
+
+<TypeTable
+	type={{
+		alias: {
+			description: '设备显示的名称，最长 100 字。传空值或空字符串可清除，省略时保留已有设置。',
+			type: 'string | null',
+		},
+		location: {
+			description: '设备所在的位置，最长 100 字。传空值或空字符串可清除，省略时保留已有设置。',
+			type: 'string | null',
+		},
+		timezone: {
+			description: '设备所在时区，使用「获取时区」接口返回的时区标识。',
+			type: 'string',
+		},
+		interval: {
+			description: '内容刷新与设备唤醒间隔设置。',
+			type: 'object',
+			parameters: {
+				powerMs: {
+					description: '接入电源时的自动切换间隔，单位毫秒，须为 60000 的倍数。最小值按型号确定，见下表。',
+					type: 'number',
+				},
+				batteryMs: {
+					description: '使用电池时的自动唤醒与切换间隔，单位毫秒，须为 60000 的倍数。最小值按型号确定，见下表。',
+					type: 'number',
+				},
+			},
+		},
+		sleep: {
+			description: '按设备所在时区设置睡眠时间，采用 HH:mm 格式。结束时间早于开始时间时，表示跨天。',
+			type: 'object',
+			parameters: {
+				enabled: {
+					description: '是否启用睡眠。',
+					type: 'boolean',
+					required: true,
+				},
+				start: {
+					description: '睡眠开始时间，24 小时制 HH:mm。',
+					type: 'string',
+					required: true,
+				},
+				end: {
+					description: '睡眠结束时间，24 小时制 HH:mm，不能与开始时间相同。',
+					type: 'string',
+					required: true,
+				},
+			},
+		},
+	}}
+/>
+
+#### 自动切换间隔
+
+| 设备 | 插电范围 | 电池范围 |
+| --- | --- | --- |
+| Quote/0 | 1 分钟～12 小时 | 1 分钟～12 小时 |
+
+范围针对自动切换。主动刷新不受此间隔限制。超出范围的设置请求会被拒绝。
+
+#### 时区
+
+设备设置 API 的 `timezone` 字段只接受「获取时区」接口返回的 key。请先查看「获取时区」页面了解当前服务支持的时区列表。
+
+### 响应结构
+
+读取返回设备序列号、名称、位置、时区、自动切换间隔及睡眠时段。未设置睡眠时段时，`sleep` 为 `null`。更新返回 `message`，表示设定已保存并请求设备同步，或将在设备下次唤醒时生效。
+
+#### GET
+
+<TypeTable
+  type={{
+    "deviceId": {
+      "type": "string",
+      "description": "设备序列号。",
+      "required": true
+    },
+    "alias": {
+      "type": "string | null",
+      "description": "设备名称。",
+      "required": true
+    },
+    "location": {
+      "type": "string | null",
+      "description": "设备位置。",
+      "required": true
+    },
+    "timezone": {
+      "type": "string",
+      "description": "IANA 时区标识。",
+      "required": true
+    },
+    "interval": {
+      "type": "object",
+      "description": "自动切换间隔，单位为毫秒。",
+      "required": true,
+      "parameters": {
+        "powerMs": {
+          "type": "number",
+          "required": true
+        },
+        "batteryMs": {
+          "type": "number",
+          "required": true
+        }
+      }
+    },
+    "sleep": {
+      "type": "object | null",
+      "description": "设备睡眠时间段，未设定时为 null。",
+      "required": true,
+      "parameters": {
+        "enabled": {
+          "type": "boolean",
+          "required": true
+        },
+        "start": {
+          "type": "string (HH:mm)",
+          "required": true
+        },
+        "end": {
+          "type": "string (HH:mm)",
+          "required": true
+        }
+      }
+    }
+  }}
+/>
+
+#### POST
+
+<TypeTable
+  type={{
+    "message": {
+      "type": "string",
+      "description": "设定已保存和同步的结果。",
+      "required": true
+    }
+  }}
+/>
+
+### 响应说明
+
+| HTTP 状态码 | 说明 |
+| --- | --- |
+| `400` | 检查设备序列号及设置字段的取值。 |
+| `401` | 重新获取网页授权，或核对 API 密钥和 OAuth 访问令牌。 |
+| `403` | 确认当前账号有权访问该设备。 |
+| `404` | 确认设备序列号已注册。 |
+| `429` | 按 `Retry-After` 指定的秒数等待再试。 |

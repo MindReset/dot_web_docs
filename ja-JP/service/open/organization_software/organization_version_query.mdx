@@ -7,7 +7,13 @@ new: true
 import { ApiPlayground } from 'src/shadcn/components/api-playground';
 import { TypeTable } from 'src/shadcn/components/type-table';
 
+## クイックガイド
+
+### 必要条件
+
 公開用スクリプトやサーバーから組織の Read Pico ソフトウェアを確認するには、`POST /api/authV2/organization/software/query` を使います。[組織の認証情報](/docs/service/open/organization/credentials)と、自分の組織の[デバイスソフトウェア ID](/docs/service/open/organization_software/software_ids)を用意します。`firmwareId` に対応するプロジェクトのデバイスが対象になります。
+
+### リクエスト例
 
 <ApiPlayground
   endpoint="/api/authV2/organization/software/query"
@@ -31,7 +37,37 @@ import { TypeTable } from 'src/shadcn/components/type-table';
   }}
 />
 
-## リクエストボディ
+### レスポンス例
+
+```json
+{
+  "series": "read",
+  "model": "read_0",
+  "edition": 1,
+  "status": "TESTING",
+  "firmwareId": "000000000000000000000101",
+  "version": "1.2.0-beta.1",
+  "needUpdate": true,
+  "updateVersion": "1.2.0-beta.1",
+  "ota": {
+    "downloadUrl": "https://dot.mindreset.tech/download/AwAAAAAAAAAAAAABAwAAAAA",
+    "size": 1176976,
+    "sha256": "a4b13eb3a234a0446faeed2e1d07a22f52bf06b40b00e22f219e15211eed6b07"
+  }
+}
+```
+
+## トラブルシューティング
+
+### リクエストパス
+
+`/api/authV2/organization/software/query`
+
+### メソッド
+
+`POST`
+
+### リクエスト構造
 
 <TypeTable
   type={{
@@ -56,10 +92,17 @@ import { TypeTable } from 'src/shadcn/components/type-table';
   }}
 />
 
-## 照会結果
+### レスポンス構造
 
 `POST /query` は[デバイスからの照会](/docs/service/open/organization_software/version_query)と同じ組織ソフトウェアのバージョン情報を返します。`status` を省略すると正式版を照会します。指定の公開済みバージョンを探すには `version`、インストール済みのバージョンと比較するには `currentVersion` を指定します。OTA ファイルがある場合は、`ota.downloadUrl` から[ダウンロードして検証](/docs/service/open/organization_software/download)できます。
 
 一括書き込みイメージや分割書き込みパッケージを取得するには、[バージョン一覧または詳細](/docs/service/open/organization_software/organization_versions)の `downloads` から対応する URL を取得します。[有線書き込み用ファイルのダウンロード](/docs/service/open/organization_software/download)を参照してください。
 
+### レスポンスコード
+
 HTTP `404` の場合は、`firmwareId` が自分の組織の Read Pico プロジェクトに属していることを確認します。公開済みバージョンの照会では、指定したチャネルとバージョンが配布中であることも確認します。
+
+| HTTP ステータス | 対処方法 |
+| --- | --- |
+| `401 / 403` | 組織のアクセスを再許可するか、組織用の認証情報とスコープを確認します。 |
+| `429` | `Retry-After` に指定された秒数だけ待ってから再試行します。 |

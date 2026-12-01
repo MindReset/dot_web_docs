@@ -1,0 +1,196 @@
+---
+title: "Browse Content Studio by Category"
+description: "Browse a category in Content Studio or view content across all categories. Optionally filter by device."
+new: true
+---
+
+import { ApiPlayground } from 'src/shadcn/components/api-playground';
+import { TypeTable } from 'src/shadcn/components/type-table';
+import { StudioCategoryMap } from 'dot_platform_share/constants/device/map';
+
+Browse a category in Content Studio or view content across all categories. Optionally filter by device.
+
+## Quick Guide
+
+### Prerequisites
+
+In the Playground, sign in to Dot and select **Authorize**. In a script, use a [personal API key](/docs/service/open/get_api) or an [OAuth access token](/docs/service/open/personal/create_oauth_client) as a Bearer token.
+
+### Request Examples
+
+<ApiPlayground
+  endpoint="/api/authV2/open/studio/categories/:category"
+  method="GET"
+  pathParams={{
+    "category": {
+      "type": "select",
+      "name": "Category",
+      "description": "Choose a Content Studio category. ALL returns content across all categories.",
+      "required": true,
+      "default": "ALL",
+      "example": "REMINDER",
+      "options": Object.entries(StudioCategoryMap).map(([value, item]) => ({ value, label: item.i18n?.['en-US']?.title ?? value }))
+    }
+  }}
+  queryParams={{
+    "deviceId": {
+      "type": "string",
+      "description": "Sign in to choose a device from your list, or enter a serial number manually. Omit to view results for all devices.",
+      "name": "Device serial number"
+    },
+    "pageIndex": {
+      "type": "number",
+      "step": 1,
+      "min": 0,
+      "name": "Page index",
+      "max": 100000,
+      "default": 0
+    },
+    "pageSize": {
+      "type": "number",
+      "step": 1,
+      "min": 1,
+      "name": "Items per page",
+      "max": 50,
+      "default": 20
+    }
+  }}
+  auth={true}
+  defaultOpen={false}
+/>
+
+### Response Example
+
+`HTTP 200`
+
+```json
+{
+  "items": [
+    {
+      "contentId": "mindreset.post_it_note",
+      "name": "Note",
+      "categories": [
+        "REMINDER"
+      ],
+      "status": "RELEASED"
+    }
+  ],
+  "total": 1,
+  "pageIndex": 0,
+  "pageSize": 20
+}
+```
+
+## Troubleshooting
+
+### Endpoint
+
+`/api/authV2/open/studio/categories/:category`
+
+### Method
+
+`GET`
+
+### Path Parameters
+
+<TypeTable
+  type={{
+    "category": {
+      "type": "string",
+      "description": "Choose a Content Studio category. ALL returns content across all categories.",
+      "required": true,
+      "enumValues": Object.fromEntries(Object.entries(StudioCategoryMap).map(([key, item]) => [key, item.i18n?.['en-US']?.title ?? key]))
+    }
+  }}
+/>
+
+### Query Parameters
+
+<TypeTable
+  type={{
+    "deviceId": {
+      "type": "string",
+      "description": "Filter to content compatible with this device. Omit to view results for all devices."
+    },
+    "pageIndex": {
+      "type": "integer",
+      "description": "Zero-based page index. Defaults to 0. Maximum 100,000."
+    },
+    "pageSize": {
+      "type": "integer",
+      "description": "Items per page, from 1 to 50. Defaults to 20."
+    }
+  }}
+/>
+
+### Request Schema
+
+Leave the request body empty.
+
+Use the returned contentId with [Read content details](/docs/service/open/personal/manage-device/content/content-studio/detail) to inspect available inputs.
+
+### Response Schema
+
+<TypeTable
+  type={{
+    "items": {
+      "type": "object[]",
+      "description": "Results on this page.",
+      "required": true,
+      "items": {
+        "contentId": {
+          "type": "string",
+          "description": "Content ID returned by Content Studio. Use the value as returned.",
+          "required": true
+        },
+        "name": {
+          "type": "string",
+          "description": "Display name.",
+          "required": true
+        },
+        "description": {
+          "type": "string",
+          "description": "Short description, when available."
+        },
+        "categories": {
+          "type": "string[]",
+          "description": "Category keys assigned to the item.",
+          "required": true
+        },
+        "status": {
+          "type": "string",
+          "description": "Content release status, such as RELEASED or TESTING.",
+          "required": true
+        }
+      }
+    },
+    "total": {
+      "type": "integer",
+      "description": "Total number of results for the current filters.",
+      "required": true
+    },
+    "pageIndex": {
+      "type": "integer",
+      "description": "Zero-based page index. Defaults to 0. Maximum 100,000.",
+      "required": true
+    },
+    "pageSize": {
+      "type": "integer",
+      "description": "Items per page, from 1 to 50. Defaults to 20.",
+      "required": true
+    }
+  }}
+/>
+
+### Status Codes
+
+| HTTP status | What to do |
+| --- | --- |
+| `400` | Check the values of required path, query, or body fields. |
+| `401` | Renew web authorization or check your API key or access token. |
+| `403` | Check that your account can access this device. |
+| `400 CONTENT_INVALID_CATEGORY` | Use an available category key or select ALL. |
+| `404` | Check that the device serial number is registered. |
+| `429` | Wait for the number of seconds in `Retry-After`. See [API rate limits](/docs/service/open/rate_limits). |
+
+Use `dot_browse_studio_category` with Dot Assistant.

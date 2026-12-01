@@ -1,0 +1,172 @@
+---
+title: "コンテンツを指定して表示"
+description: "次回の更新で選択した項目を一度だけ表示するよう要求します。その後は既存のスケジュールに従います。"
+new: true
+---
+
+import { ApiPlayground } from 'src/shadcn/components/api-playground';
+import { TypeTable } from 'src/shadcn/components/type-table';
+
+次回の更新で選択した項目を一度だけ表示するよう要求します。その後は既存のスケジュールに従います。
+
+## クイックガイド
+
+### 必要条件
+
+1. Playground では Dot にログインして「アカウントで認証」を選択します。スクリプトでは、[個人用 API キー](/docs/service/open/get_api)または [OAuth アクセストークン](/docs/service/open/personal/create_oauth_client)を Bearer トークンとして送信します。
+2. 操作できるデバイスの[シリアル番号](/docs/service/open/personal/manage-device/get_device_id)を取得します。
+
+### リクエスト例
+
+<ApiPlayground
+  endpoint="/api/authV2/open/device/:deviceId/tasks/:taskType/:taskKey/display"
+  method="POST"
+  pathParams={{
+    "deviceId": {
+      "type": "string",
+      "name": "デバイスのシリアル番号",
+      "required": true
+    },
+    "taskType": {
+      "type": "select",
+      "required": true,
+      "name": "コンテンツリスト",
+      "default": "loop",
+      "options": [
+        {
+          "value": "loop",
+          "label": "ループリスト"
+        },
+        {
+          "value": "fixed",
+          "label": "固定リスト"
+        }
+      ]
+    },
+    "taskKey": {
+      "type": "string",
+      "name": "項目キー",
+      "required": true
+    }
+  }}
+  bodyParams={{
+    "revision": {
+      "type": "string",
+      "name": "リストのリビジョン",
+      "required": true
+    }
+  }}
+  auth={true}
+  defaultOpen={false}
+/>
+
+```json
+{
+  "revision": "0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef"
+}
+```
+
+### レスポンス例
+
+`HTTP 200`
+
+```json
+{
+  "taskKey": "q3Ck109u5Lfm",
+  "revision": "0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef",
+  "refreshRequested": true,
+  "expiresAt": "2026-01-15T09:02:00.000Z"
+}
+```
+
+## トラブルシューティング
+
+### リクエストパス
+
+`/api/authV2/open/device/:deviceId/tasks/:taskType/:taskKey/display`
+
+### メソッド
+
+`POST`
+
+### パスパラメータ
+
+<TypeTable
+  type={{
+    "deviceId": {
+      "type": "string",
+      "description": "呼び出し元がアクセスできるデバイスのシリアル番号です。",
+      "required": true
+    },
+    "taskType": {
+      "type": "\"loop\" | \"fixed\"",
+      "description": "ループリストまたは固定リストを選択します。",
+      "required": true
+    },
+    "taskKey": {
+      "type": "string",
+      "description": "一覧 API が返す対象項目のキー。",
+      "required": true
+    }
+  }}
+/>
+
+### リクエスト構造
+
+<TypeTable
+  type={{
+    "revision": {
+      "type": "string",
+      "description": "デバイスのコンテンツ一覧から取得した最新のリビジョン。小文字の16進数64文字です。",
+      "required": true
+    }
+  }}
+/>
+
+まず[デバイスのコンテンツ一覧を取得](/docs/service/open/personal/manage-device/content/list)から revision を取得します。取得した値は、そのデバイスとリストにのみ使用できます。
+
+手動モードではループ項目を選択します。refreshRequested が false の場合でも、2分以内にデバイスが自ら更新すると要求が適用されます。表示された画面は[デバイスの状態を取得](/docs/service/open/personal/manage-device/device_status_api)で確認できます。次の項目への切り替えと合わせて、1台につき2秒に1回まで更新できます。
+
+### レスポンス構造
+
+<TypeTable
+  type={{
+    "taskKey": {
+      "type": "string",
+      "description": "操作した項目のキー。",
+      "required": true
+    },
+    "revision": {
+      "type": "string",
+      "description": "操作後のリストのリビジョン。次の更新に使用できます。",
+      "required": true
+    },
+    "refreshRequested": {
+      "type": "boolean",
+      "description": "更新通知を送信できたかどうか。実際の画面はデバイスの状態で確認します。",
+      "required": true
+    },
+    "expiresAt": {
+      "type": "string",
+      "description": "ISO 8601 形式の有効期限。リクエストは2分間有効です。",
+      "required": true
+    }
+  }}
+/>
+
+### レスポンスコード
+
+| HTTP ステータス | 対処方法 |
+| --- | --- |
+| `400` | パス、クエリ、本文の必須項目と値を確認します。|
+| `401` | ウェブでアクセスを再許可するか、API キーやアクセストークンを確認します。|
+| `403` | アカウントからこのデバイスにアクセスできるか確認します。 |
+| `404 CONTENT_TASK_NOT_FOUND` | 項目が見つかりません。リストを再取得して taskKey を確認します。|
+| `400 CONTENT_LOOP_REQUIRED` | 手動モードではループリストの項目を選択します。|
+| `409 DEVICE_SLEEPING` | デバイスがスリープから復帰してから再試行します。|
+| `409 CONTENT_LIST_CHANGED` | リストが変更されました。[デバイスのコンテンツ一覧を取得](/docs/service/open/personal/manage-device/content/list)で最新の revision を取得し、対象を確認してから再試行します。|
+| `400 CONTENT_LAYOUT_UNSUPPORTED` | 組み合わせた項目は Dot アプリで管理します。|
+| `404` | デバイスのシリアル番号が登録されているかを確認します。|
+| `429` | `Retry-After` に指定された秒数を待ちます。[API のレート制限](/docs/service/open/rate_limits)も参照してください。|
+
+Dot Assistant では `dot_display_device_content` を使います。

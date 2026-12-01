@@ -1,0 +1,162 @@
+---
+title: "創造所のおすすめを取得"
+description: "創造所のおすすめコレクションを取得します。デバイスを指定すると、その機種に対応する内容だけが件数に含まれます。"
+new: true
+---
+
+import { ApiPlayground } from 'src/shadcn/components/api-playground';
+import { TypeTable } from 'src/shadcn/components/type-table';
+
+創造所のおすすめコレクションを取得します。デバイスを指定すると、その機種に対応する内容だけが件数に含まれます。
+
+## クイックガイド
+
+### 必要条件
+
+Playground では Dot にログインして「アカウントで認証」を選択します。スクリプトでは、[個人用 API キー](/docs/service/open/get_api)または [OAuth アクセストークン](/docs/service/open/personal/create_oauth_client)を Bearer トークンとして送信します。
+
+### リクエスト例
+
+<ApiPlayground
+  endpoint="/api/authV2/open/studio/recommendations"
+  method="GET"
+  queryParams={{
+    "deviceId": {
+      "type": "string",
+      "description": "ログイン後に一覧からデバイスを選ぶか、シリアル番号を手動で入力します。省略するとデバイスで絞り込みません。",
+      "name": "デバイスのシリアル番号"
+    },
+    "pageIndex": {
+      "type": "number",
+      "step": 1,
+      "min": 0,
+      "name": "ページ番号",
+      "max": 100000,
+      "default": 0
+    },
+    "pageSize": {
+      "type": "number",
+      "step": 1,
+      "min": 1,
+      "name": "1ページの件数",
+      "max": 50,
+      "default": 20
+    }
+  }}
+  auth={true}
+  defaultOpen={false}
+/>
+
+### レスポンス例
+
+`HTTP 200`
+
+```json
+{
+  "items": [
+    {
+      "collectionId": "692db0b233098d2a1615d263",
+      "name": "日々のひらめき",
+      "contentCount": 8
+    }
+  ],
+  "total": 1,
+  "pageIndex": 0,
+  "pageSize": 20
+}
+```
+
+## トラブルシューティング
+
+### リクエストパス
+
+`/api/authV2/open/studio/recommendations`
+
+### メソッド
+
+`GET`
+
+### クエリパラメータ
+
+<TypeTable
+  type={{
+    "deviceId": {
+      "type": "string",
+      "description": "このデバイスに対応するコンテンツだけを返します。省略するとデバイスによる絞り込みを行いません。"
+    },
+    "pageIndex": {
+      "type": "integer",
+      "description": "0から始まるページ番号。既定値は0、上限は100,000です。"
+    },
+    "pageSize": {
+      "type": "integer",
+      "description": "1ページの件数。1〜50の範囲で、既定値は20です。"
+    }
+  }}
+/>
+
+### リクエスト構造
+
+リクエスト本文は空にします。
+
+返された collectionId を[コレクションの内容を一覧する](/docs/service/open/personal/manage-device/content/content-studio/collection)に渡すと、収録内容を確認できます。
+
+### レスポンス構造
+
+<TypeTable
+  type={{
+    "items": {
+      "type": "object[]",
+      "description": "このページの結果。",
+      "required": true,
+      "items": {
+        "collectionId": {
+          "type": "string",
+          "description": "おすすめのコレクション ID。",
+          "required": true
+        },
+        "name": {
+          "type": "string",
+          "description": "表示名。",
+          "required": true
+        },
+        "description": {
+          "type": "string",
+          "description": "説明がある場合に返されます。"
+        },
+        "contentCount": {
+          "type": "integer",
+          "description": "現在の条件に一致するコンテンツの件数。",
+          "required": true
+        }
+      }
+    },
+    "total": {
+      "type": "integer",
+      "description": "現在の絞り込み条件に一致する総件数。",
+      "required": true
+    },
+    "pageIndex": {
+      "type": "integer",
+      "description": "0から始まるページ番号。既定値は0、上限は100,000です。",
+      "required": true
+    },
+    "pageSize": {
+      "type": "integer",
+      "description": "1ページの件数。1〜50の範囲で、既定値は20です。",
+      "required": true
+    }
+  }}
+/>
+
+### レスポンスコード
+
+| HTTP ステータス | 対処方法 |
+| --- | --- |
+| `400` | パス、クエリ、本文の必須項目と値を確認します。|
+| `401` | ウェブでアクセスを再許可するか、API キーやアクセストークンを確認します。|
+| `403` | アカウントからこのデバイスにアクセスできるか確認します。 |
+| `404` | デバイスのシリアル番号が登録されているかを確認します。|
+| `429` | `Retry-After` に指定された秒数を待ちます。[API のレート制限](/docs/service/open/rate_limits)も参照してください。|
+
+Dot Assistant では `dot_list_studio_recommendations` を使います。

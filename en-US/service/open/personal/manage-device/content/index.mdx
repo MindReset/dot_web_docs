@@ -1,0 +1,70 @@
+---
+title: "Content"
+description: "Find content for your device and manage its loop and fixed lists."
+new: true
+---
+
+Find content for your device and manage its loop and fixed lists.
+
+Find a template with [Search Content Studio](/docs/service/open/personal/manage-device/content/content-studio/search) or [browse by category](/docs/service/open/personal/manage-device/content/content-studio/browse), then check its inputs with [Read content details](/docs/service/open/personal/manage-device/content/content-studio/detail). Get the revision from [List device content](/docs/service/open/personal/manage-device/content/list) before you [Add device content](/docs/service/open/personal/manage-device/content/add), edit settings, or change a schedule. Use [Display a specific item](/docs/service/open/personal/manage-device/content/display) to request a one-time refresh with an existing item.
+
+To update the frame of a text, image, or canvas item from a script, use the corresponding API. First get the item key, then pass it with the same list type.
+
+To see the device’s current frame, use [Get device status](/docs/service/open/personal/manage-device/device_status_api).
+
+<HrefInlineTOC prefix="/docs/service/open/personal/manage-device/content" />
+
+## Add and update content using only the API
+
+Start with a device linked to your account or shared with you. Sign in to Dot once to create a [personal API key](/docs/service/open/get_api) or [personal OAuth client](/docs/service/open/personal/create_oauth_client). Store the key or OAuth access token in `DOT_TOKEN`. The remaining steps use the API.
+
+The commands use `curl` and `jq`.
+
+List your devices. Confirm the target and copy its `id` into `DOT_DEVICE_ID`.
+
+```bash
+DOT_API="https://dot.mindreset.tech/api/authV2/open"
+dot_request() {
+  dot_path="$1"
+  shift
+  curl --silent --show-error --fail-with-body "$DOT_API/$dot_path" \
+    -H "Authorization: Bearer $DOT_TOKEN" "$@"
+}
+
+dot_request devices
+DOT_DEVICE_ID="REPLACE_WITH_DEVICE_ID"
+```
+
+Use the same device ID to search compatible content and read the template details. This example uses a note. Build `settings` from the returned `inputFields`.
+
+```bash
+dot_request studio/search --get --data-urlencode "deviceId=$DOT_DEVICE_ID" \
+  --data-urlencode "search=post_it_note"
+DOT_CONTENT_ID="mindreset.post_it_note"
+dot_request "studio/$DOT_CONTENT_ID" --get --data-urlencode "deviceId=$DOT_DEVICE_ID"
+```
+
+Read the current loop list `revision` for that device, then add the configured item. The response gives you its `taskKey` and the new `revision`.
+
+```bash
+DOT_LIST="device/$DOT_DEVICE_ID/tasks/loop"
+DOT_REVISION="$(dot_request "$DOT_LIST" | jq -er .revision)"
+DOT_ADDED="$(dot_request "$DOT_LIST" -H "Content-Type: application/json" \
+  --data "$(jq -nc --arg r "$DOT_REVISION" --arg c "$DOT_CONTENT_ID" \
+    --arg text "My first device note" \
+    '{revision:$r,contentId:$c,settings:{content:$text}}')")"
+```
+
+Use the returned `taskKey` and `revision` to update the new item. List content again to verify the `configs`.
+
+```bash
+DOT_TASK_KEY="$(printf '%s' "$DOT_ADDED" | jq -er .taskKey)"
+DOT_REVISION="$(printf '%s' "$DOT_ADDED" | jq -er .revision)"
+dot_request "$DOT_LIST/$DOT_TASK_KEY/settings" -H "Content-Type: application/json" \
+  --data "$(jq -nc --arg r "$DOT_REVISION" --arg text "Updated through the API" \
+    '{revision:$r,settings:{content:$text}}')"
+
+dot_request "$DOT_LIST"
+```
+
+For fixed content, use fixed in place of loop, read the fixed list revision, and supply schedule. For a photo template, [Upload a content image](/docs/service/open/personal/manage-device/content/content-studio/upload-image) first. To use a template that needs third-party account access, grant access to that service in Dot first.

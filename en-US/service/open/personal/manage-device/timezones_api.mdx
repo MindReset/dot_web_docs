@@ -1,0 +1,86 @@
+---
+title: Get Timezones
+---
+
+import { ApiPlayground } from 'src/shadcn/components/api-playground';
+import { TypeTable } from 'src/shadcn/components/type-table';
+
+Use the Timezones API to query the timezone list currently supported by the server. The Device Settings API only accepts `timezone` values from the returned `key` field.
+
+## Quick Guide
+
+### Prerequisites
+
+In the Playground, sign in to Dot and select **Authorize**. In a script, use a [personal API key](/docs/service/open/get_api) or an [OAuth access token](/docs/service/open/personal/create_oauth_client) as a Bearer token.
+
+### Request Examples
+
+<ApiPlayground
+	baseUrl="https://dot.mindreset.tech"
+	endpoint="/api/authV2/open/timezones"
+	method="GET"
+	auth={true}
+	defaultOpen={false}
+/>
+
+### Response Example
+
+```json
+[
+	{
+		"key": "Asia/Shanghai",
+		"name": "Shanghai",
+		"utcOffsetMinutes": 480,
+		"utcOffsetLabel": "UTC+8"
+	}
+]
+```
+
+## Troubleshooting
+
+### Endpoint
+
+`/api/authV2/open/timezones`
+
+### Method
+
+`GET`
+
+### Request Schema
+
+Leave the request body empty.
+
+### Response Schema
+
+<TypeTable
+	type={{
+		key: {
+			description: 'Identifier accepted when setting the device timezone.',
+			type: 'string',
+			required: true,
+		},
+		name: {
+			description: 'Display name in the language selected by the user.',
+			type: 'string',
+			required: true,
+		},
+		utcOffsetMinutes: {
+			description: 'Current UTC offset in minutes. Positive values are east of UTC.',
+			type: 'number',
+			required: true,
+		},
+		utcOffsetLabel: {
+			description: 'Current UTC offset, formatted for display.',
+			type: 'string',
+			required: true,
+		},
+	}}
+/>
+
+### Status Codes
+
+| HTTP status code | Description |
+| --- | --- |
+| `401` | Grant web access again, or check the API key and OAuth access token. |
+| `403` | Your account does not have access to this endpoint. |
+| `429` | Wait for the number of seconds in `Retry-After`. |

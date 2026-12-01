@@ -1,0 +1,14 @@
+{
+    "title": "内容",
+    "pages": [
+        "content-studio",
+        "list",
+        "add",
+        "settings",
+        "schedule",
+        "order",
+        "delete",
+        "display",
+        "device_next_api"
+    ]
+}

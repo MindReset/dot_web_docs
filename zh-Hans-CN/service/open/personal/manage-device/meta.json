@@ -1,0 +1,11 @@
+{
+    "title": "管理设备",
+    "pages": [
+        "get_device_id",
+        "list_devices_api",
+        "device_status_api",
+        "timezones_api",
+        "device_settings_api",
+        "content"
+    ]
+}

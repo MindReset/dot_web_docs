@@ -1,0 +1,217 @@
+---
+title: "コンテンツを変更"
+description: "既存の項目のタイトル、選択値、保存済みのサードパーティ設定などを変更します。"
+new: true
+---
+
+import { ApiPlayground } from 'src/shadcn/components/api-playground';
+import { TypeTable } from 'src/shadcn/components/type-table';
+
+既存の項目のタイトル、選択値、保存済みのサードパーティ設定などを変更します。
+
+テキスト、画像、キャンバスの項目は、対応する API で画面を更新します。創造所でテンプレートを探してデバイスに追加し、下記の API を選びます。
+
+<HrefInlineTOC prefix="/docs/service/open/personal/manage-device/content/settings" />
+
+## クイックガイド
+
+### 必要条件
+
+1. Playground では Dot にログインして「アカウントで認証」を選択します。スクリプトでは、[個人用 API キー](/docs/service/open/get_api)または [OAuth アクセストークン](/docs/service/open/personal/create_oauth_client)を Bearer トークンとして送信します。
+2. 操作できるデバイスの[シリアル番号](/docs/service/open/personal/manage-device/get_device_id)を取得します。
+
+### リクエスト例
+
+<ApiPlayground
+  endpoint="/api/authV2/open/device/:deviceId/tasks/:taskType/:taskKey/settings"
+  method="POST"
+  pathParams={{
+    "deviceId": {
+      "type": "string",
+      "name": "デバイスのシリアル番号",
+      "required": true
+    },
+    "taskType": {
+      "type": "select",
+      "required": true,
+      "name": "コンテンツリスト",
+      "default": "loop",
+      "options": [
+        {
+          "value": "loop",
+          "label": "ループリスト"
+        },
+        {
+          "value": "fixed",
+          "label": "固定リスト"
+        }
+      ]
+    },
+    "taskKey": {
+      "type": "string",
+      "name": "項目キー",
+      "required": true
+    }
+  }}
+  bodyParams={{
+    "revision": {
+      "type": "string",
+      "name": "リストのリビジョン",
+      "required": true
+    },
+    "settings": {
+      "type": "dictionary",
+      "name": "入力設定",
+      "example": {
+        "content": "帰る前に水やりをする。"
+      },
+      "required": true,
+      "item": {
+        "type": "json-value"
+      },
+      "default": {}
+    },
+    "connection": {
+      "type": "studio-connection",
+      "name": "接続方法",
+      "keepCurrent": true
+    }
+  }}
+  auth={true}
+  defaultOpen={false}
+/>
+
+```json
+{
+  "revision": "0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef",
+  "settings": {
+    "content": "帰る前に水やりをする。"
+  }
+}
+```
+
+### レスポンス例
+
+`HTTP 200`
+
+```json
+{
+  "taskKey": "q3Ck109u5Lfm",
+  "revision": "fedcba9876543210fedcba9876543210fedcba9876543210fedcba9876543210"
+}
+```
+
+## トラブルシューティング
+
+### リクエストパス
+
+`/api/authV2/open/device/:deviceId/tasks/:taskType/:taskKey/settings`
+
+### メソッド
+
+`POST`
+
+### パスパラメータ
+
+<TypeTable
+  type={{
+    "deviceId": {
+      "type": "string",
+      "description": "呼び出し元がアクセスできるデバイスのシリアル番号です。",
+      "required": true
+    },
+    "taskType": {
+      "type": "\"loop\" | \"fixed\"",
+      "description": "ループリストまたは固定リストを選択します。",
+      "required": true
+    },
+    "taskKey": {
+      "type": "string",
+      "description": "一覧 API が返す対象項目のキー。",
+      "required": true
+    }
+  }}
+/>
+
+### リクエスト構造
+
+<TypeTable
+  type={{
+    "revision": {
+      "type": "string",
+      "description": "デバイスのコンテンツ一覧から取得した最新のリビジョン。小文字の16進数64文字です。",
+      "required": true
+    },
+    "settings": {
+      "type": "object",
+      "description": "テンプレートの入力項目名をキーにした JSON オブジェクト。任意項目は null で消去できます。",
+      "required": true
+    },
+    "connection": {
+      "type": "object",
+      "description": "Dot で連携済みのサードパーティ設定を適用します。",
+      "parameters": {
+        "mode": {
+          "type": "\"default\" | \"profile\" | \"custom\" | \"none\"",
+          "description": "default は既定の接続、profile は指定した設定、custom はこの項目専用の値、none は接続が任意の場合の接続なしです。",
+          "required": true
+        },
+        "profileId": {
+          "type": "UUID",
+          "description": "Playground で「別の設定を使う」を選び、保存済みの設定を名前で選択します。コードから呼び出す場合は、コンテンツ詳細の savedConnections.profiles[].id を使用します。mode が profile の場合のみ必須です。"
+        },
+        "value": {
+          "type": "string",
+          "description": "custom の場合に必須。サービスの認証情報または識別子で、最大2,048文字です。コードから送信します。"
+        }
+      }
+    }
+  }}
+/>
+
+まず[デバイスのコンテンツ一覧を取得](/docs/service/open/personal/manage-device/content/list)から revision を取得します。取得した値は、そのデバイスとリストにのみ使用できます。
+
+settings に指定した項目だけが更新されます。下の例では付箋の content を更新します。テンプレートで指定されている項目名と値を使用してください。[コンテンツの詳細を取得](/docs/service/open/personal/manage-device/content/content-studio/detail)で確認してください。接続だけを変更する場合は settings に空のオブジェクトを指定します。画像入力には、自分のアカウントでアップロード済みの画像ファイル情報を使います。
+
+変更内容はリストに保存されます。追加済みの項目を今すぐ表示するには、[コンテンツを指定して表示](/docs/service/open/personal/manage-device/content/display)を使います。
+
+画像項目には[コンテンツ画像をアップロード](/docs/service/open/personal/manage-device/content/content-studio/upload-image)が返したファイル情報を使います。
+
+詳細で supportsSavedConnection: true が返る場合、connection で保存済み設定を選ぶか、コードから `{"mode":"custom","value":"YOUR_PROVIDER_VALUE"}` を送信してサービスの値を指定できます。値は項目単位で暗号化されます。サードパーティ OAuth にはアカウント所有者のアクセス許可が必要です。
+
+### レスポンス構造
+
+<TypeTable
+  type={{
+    "taskKey": {
+      "type": "string",
+      "description": "操作した項目のキー。",
+      "required": true
+    },
+    "revision": {
+      "type": "string",
+      "description": "操作後のリストのリビジョン。次の更新に使用できます。",
+      "required": true
+    }
+  }}
+/>
+
+### レスポンスコード
+
+| HTTP ステータス | 対処方法 |
+| --- | --- |
+| `400` | パス、クエリ、本文の必須項目と値を確認します。|
+| `401` | ウェブでアクセスを再許可するか、API キーやアクセストークンを確認します。|
+| `403` | アカウントからこのデバイスにアクセスできるか確認します。 |
+| `404 CONTENT_TASK_NOT_FOUND` | 項目が見つかりません。リストを再取得して taskKey を確認します。|
+| `400 CONTENT_INVALID_SETTING` | 編集可能な入力項目と指定可能な値を確認します。|
+| `400 CONTENT_SETTINGS_TOO_LARGE` | settings の JSON は64 KiB以下にします。|
+| `400 CONTENT_SETTING_REQUIRED` | 必須項目には有効な値を指定します。|
+| `400 CONTENT_CONNECTION_REQUIRED` | 関連サービスが必要な場合は、コンテンツの詳細で接続条件を確認してください。 |
+| `404 CONTENT_NOT_AVAILABLE` | コンテンツを利用できません。コンテンツ ID、デバイスの対応状況、地域を確認します。|
+| `409 CONTENT_LIST_CHANGED` | リストが変更されました。[デバイスのコンテンツ一覧を取得](/docs/service/open/personal/manage-device/content/list)で最新の revision を取得し、対象を確認してから再試行します。|
+| `400 CONTENT_LAYOUT_UNSUPPORTED` | 組み合わせた項目は Dot アプリで管理します。|
+| `404` | デバイスのシリアル番号が登録されているかを確認します。|
+| `429` | `Retry-After` に指定された秒数を待ちます。[API のレート制限](/docs/service/open/rate_limits)も参照してください。|
+
+Dot Assistant では `dot_update_device_content_settings` を使います。
