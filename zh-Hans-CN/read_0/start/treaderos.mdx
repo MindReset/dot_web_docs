@@ -1,18 +1,35 @@
 ---
 title: TreaderOS
 new: true
-description: 在小纸 Pico 上阅读书籍和漫画，按需安装、更新应用，并通过自建宿主同步番茄小说、微信读书、小红书和微博等内容。
+description: 在小纸 Pico 上像手机一样按需安装、更新和卸载应用，不用重刷系统；本地书籍、漫画开箱即用，网络小说、阅读平台和社区内容等联网应用需要自建 Docker 宿主。
 ---
 
 感谢 [bidabrain](https://github.com/bidabrain) 为小纸 Pico 提供系统。
 
-TreaderOS 是运行在小纸 Pico 上的嵌入式开放应用系统。书架、漫画、番茄小说、微信读书、小红书和微博等功能都是独立应用，可以单独安装、更新和卸载。
+TreaderOS 是一个嵌入式开放应用系统。和把功能直接编进固件的系统不同，它只负责显示、触摸、阅读和联网这些基础能力，书架、漫画、图库、网络小说、阅读平台、社区内容等功能都是独立应用：想要哪个装哪个，更新或卸载某个应用不影响其他应用，也不用重新刷写系统。所有应用都能在 [TreaderOS 应用商店](https://bidabrain.github.io/treaderos/store.html) 单独下载。
 
-番茄小说、微信读书、小红书、微博、X 和 WEBTOON 等联网应用需要你自己部署宿主服务，适合拥有 NAS 或私人服务器的用户。设备从宿主同步内容。
+应用用 JavaScript 编写，不用编译。系统负责墨水屏的排版、分页、刷新和三档显示大小，应用风格统一。官方应用开源，可以直接参考；社区开发者提交的应用合并后会自动出现在应用商店。
+
+<Callout type="warn" title="联网应用需要自建宿主">只看本地书籍、漫画和图片时，刷完即可使用。网络小说、阅读平台、社区内容等联网应用的抓取、登录和图片处理在你自己的服务器上完成，需要先用 Docker 部署 TreaderOS 宿主（NAS、常开的电脑、树莓派 4/5 或云服务器，支持 x86_64 和 64 位 ARM）。没有宿主时，这些联网应用无法使用。</Callout>
 
 <figure className="mx-auto w-full max-w-xl">
-<img src="https://raw.githubusercontent.com/bidabrain/treaderos/f05a652c80d7d0fc2419971dbb18323f239ecd30/docs/images/poster.webp" alt="TreaderOS 宣传海报：小纸 Pico 桌面上的番茄书库、漫画、WEBTOON、小红书、微博、X、图库、书架、待办、微信读书、文件管理、虎扑等应用" width="1212" height="1297" loading="lazy" className="m-0 h-auto w-full rounded-lg border" />
+<img src="https://raw.githubusercontent.com/bidabrain/treaderos/2197c067e89cde8e7772bdfce9d82dc78abc4f1d/docs/images/showcase/poster.webp" alt="TreaderOS 海报：小纸 Pico 上的开放应用系统，三台设备分别显示桌面、书架和阅读页" width="1200" height="1300" loading="lazy" className="m-0 h-auto w-full rounded-lg border" />
 </figure>
+
+<div className="my-6 grid grid-cols-2 items-start gap-4">
+  <figure>
+    <img src="https://raw.githubusercontent.com/bidabrain/treaderos/2197c067e89cde8e7772bdfce9d82dc78abc4f1d/docs/images/showcase/launcher.webp" alt="TreaderOS 桌面，显示书架、图库、待办、文件管理和漫画应用图标，底栏是 Wi-Fi、应用和设置" width="684" height="1216" loading="lazy" className="m-0 h-auto w-full rounded-lg border" />
+  </figure>
+  <figure>
+    <img src="https://raw.githubusercontent.com/bidabrain/treaderos/2197c067e89cde8e7772bdfce9d82dc78abc4f1d/docs/images/showcase/apps.webp" alt="TreaderOS 管理应用页，列出已安装的应用、版本号和卸载按钮" width="684" height="1216" loading="lazy" className="m-0 h-auto w-full rounded-lg border" />
+  </figure>
+  <figure>
+    <img src="https://raw.githubusercontent.com/bidabrain/treaderos/2197c067e89cde8e7772bdfce9d82dc78abc4f1d/docs/images/showcase/shelf.webp" alt="TreaderOS 书架，封面网格显示西游记、三国演义等书和阅读进度" width="684" height="1216" loading="lazy" className="m-0 h-auto w-full rounded-lg border" />
+  </figure>
+  <figure>
+    <img src="https://raw.githubusercontent.com/bidabrain/treaderos/2197c067e89cde8e7772bdfce9d82dc78abc4f1d/docs/images/showcase/reader.webp" alt="TreaderOS 阅读页，显示西游记第一回正文" width="684" height="1216" loading="lazy" className="m-0 h-auto w-full rounded-lg border" />
+  </figure>
+</div>
 
 ## 开始之前
 
@@ -49,38 +66,54 @@ TreaderOS 是运行在小纸 Pico 上的嵌入式开放应用系统。书架、�
 
 插入已复制文件的存储卡并开机，自带应用会自动安装。可以先打开书架、漫画、图库、待办或文件管理。
 
-使用联网应用前，请按项目的[宿主部署说明](https://github.com/bidabrain/treaderos/blob/main/host/README.md)在 NAS 或支持 Docker 的机器上部署宿主。在设备「设置 → 宿主」中填写地址并配对，在宿主面板批准后上传应用包，再在设备上同步应用。
+使用联网应用前，请按项目的[宿主部署说明](https://github.com/bidabrain/treaderos/blob/main/host/README.md)在 NAS 或支持 Docker 的机器上部署宿主。在设备「设置 → 宿主」中填写地址并配对，在宿主面板批准后，从[应用商店](https://bidabrain.github.io/treaderos/store.html)下载需要的应用包并在宿主面板上传，再在设备上同步应用。
 
 </Step>
 </Steps>
 
 ## 主要功能
 
-### 阅读与独立应用
+### 独立应用与应用商店
 
-自带书架（TXT、EPUB）、漫画（CBZ）、图库、待办和文件管理。项目提供的联网应用包括番茄小说、微信读书、小红书、微博、X 和 WEBTOON，从宿主同步到设备；帖子类应用以卡片排版显示，带缩略图，打开后先看图片。
+每个功能都是一个应用，在设备的「应用」页可以看到每个应用的版本，单独卸载；新应用从应用商店下载 `.tpk` 安装包，在宿主面板上传，或拷进存储卡的 `Apps/.inbox/` 后开机安装。安装新版本时保留上一版，新版本出问题会自动退回。
+
+### 阅读书籍和漫画
+
+自带书架（TXT、EPUB，封面网格、阅读进度、Wi-Fi 传书）、漫画（CBZ 系列，逐话记进度）、图库（看图、设锁屏壁纸）、待办和文件管理，不需要宿主。
 
 ### 自建宿主与内容同步
 
-宿主是在 NAS 或任何能运行 Docker 的机器上部署的服务，负责联网抓取、把图片转成适合墨水屏的灰度和尺寸，并向设备提供应用包和缓存内容。设备在「设置 → 宿主」中填写地址并配对。
+宿主是在 NAS 或任何能运行 Docker 的机器上部署的服务，负责联网抓取、登录、整本下载，把图片转成适合墨水屏的灰度和尺寸，并向设备提供应用包和内容。设备在「设置 → 宿主」中填写地址并配对，账号和登录信息只保存在宿主上。
 
-### 按键与显示设置
+<figure className="mx-auto w-full max-w-xs">
+<img src="https://raw.githubusercontent.com/bidabrain/treaderos/2197c067e89cde8e7772bdfce9d82dc78abc4f1d/docs/images/showcase/settings.webp" alt="TreaderOS 设置页，包含宿主地址与配对、显示大小和文字深浅" width="684" height="1216" loading="lazy" className="m-0 h-auto w-full rounded-lg border" />
+</figure>
 
-三个按键在全局分别是返回、主页和最近应用。系统提供拼音输入法、文字深浅调节、锁屏壁纸和显示大小设置；缓存集中写入存储卡上的大文件，减少零碎小文件拖慢读写。
+### 按键、输入与显示
+
+三个按键在全局分别是返回、主页和最近应用。系统提供拼音输入法、三档显示大小、文字深浅调节和锁屏壁纸；缓存集中写入存储卡上的大文件，减少零碎小文件拖慢读写。
+
+<figure className="mx-auto w-full max-w-xs">
+<img src="https://raw.githubusercontent.com/bidabrain/treaderos/2197c067e89cde8e7772bdfce9d82dc78abc4f1d/docs/images/showcase/pinyin.webp" alt="TreaderOS 拼音输入法，输入 yuedu 时显示阅读等候选词" width="684" height="1216" loading="lazy" className="m-0 h-auto w-full rounded-lg border" />
+</figure>
 
 ### 编写自己的应用
 
-系统直接运行在 ESP32-S3 上，向应用开放显示、阅读、网络和存储等能力。你可以用 JavaScript 编写应用，不用编译或重新刷写系统，打包后即可安装。项目开源，仓库附有开发指南和示例应用，也欢迎通过 PR 提交社区应用。[应用开发指南](https://github.com/bidabrain/treaderos/blob/main/docs/APP_GUIDE.md)
+系统直接运行在 ESP32-S3 上，向应用开放显示、阅读、网络和存储等能力。你可以用 JavaScript 编写应用，不用编译或重新刷写系统，打包后即可安装。项目开源，仓库附有开发指南和示例应用；把应用提交到仓库的 `community/`，合并后会自动出现在应用商店，附带简介和安装包下载。[应用开发指南](https://github.com/bidabrain/treaderos/blob/main/docs/APP_GUIDE.md)
+
+<figure className="mx-auto w-full max-w-xl">
+<img src="https://raw.githubusercontent.com/bidabrain/treaderos/2197c067e89cde8e7772bdfce9d82dc78abc4f1d/docs/images/showcase/store.webp" alt="TreaderOS 应用商店网页，按不用宿主筛选，列出书架、文件管理、图库和待办应用及下载按钮" width="1280" height="1500" loading="lazy" className="m-0 h-auto w-full rounded-lg border" />
+</figure>
 
 ## 系统与应用更新
 
-以后更新只需在同一页面拖入升级包（`-upgrade.bin`）并选择「升级」，设置会保留。应用在设备的「设置」中从宿主同步更新。
+以后更新只需在同一页面拖入升级包（`-upgrade.bin`）并选择「升级」，设置会保留。应用在设备的「设置」中从宿主同步更新，也可以从应用商店下载新版本安装。
 
 ## 已知限制
 
 - 联网应用需要你自己部署宿主，部署方法见项目说明。
 - 设备界面目前只有中文。
-- 这是非官方系统，与番茄小说、微信读书、小红书、微博、X 和 WEBTOON 没有隶属关系。
+- 这是非官方系统。联网应用访问的内容平台（包括番茄小说、微信读书、晋江文学、小红书、微博、X、WEBTOON、虎扑、百度贴吧）与本项目没有隶属关系。
 
 ## 其他安装方式
 
