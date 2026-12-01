@@ -110,39 +110,8 @@ import { canvasPlaygroundFields } from 'src/components/Docs/canvasPlaygroundFiel
 
 #### 更新固定列表中的内容
 
-先查询固定列表，从返回数组中找到 `CANVAS_API` 内容，并将它的 `key` 作为 `taskKey`：
-
-```bash
-curl 'https://dot.mindreset.tech/api/authV2/open/device/{{deviceId}}/fixed/list' \
-  -H 'Authorization: Bearer dot_app_{{apiKey}}'
-```
-
-再调用同一接口，在请求顶层传入 `taskType: "fixed"` 和该 `taskKey`。以下请求只保存内容，`refreshNow: true` 不会提前显示或刷新固定内容：
-
-```bash
-curl -X POST 'https://dot.mindreset.tech/api/authV2/open/device/{{deviceId}}/canvas' \
-  -H 'Authorization: Bearer dot_app_{{apiKey}}' \
-  -H 'Content-Type: application/json' \
-  -d '{
-  "taskType": "fixed",
-  "taskKey": "{{taskKey}}",
-  "refreshNow": true,
-  "data": {
-    "title": "今日进度"
-  },
-  "windowData": {
-    "default": [
-      {
-        "type": "div",
-        "props": {
-          "tw": "flex w-full h-full items-center justify-center bg-white text-black",
-          "children": "{{get inputData \"title\"}}"
-        }
-      }
-    ]
-  }
-}'
-```
+1. 打开[列出设备内容](/docs/service/open/personal/manage-device/content/list)的 Playground，选择同一台设备和固定列表，从画板 API 条目中复制 `taskKey`。
+2. 回到上方 Playground，将内容列表设为固定（`taskType: "fixed"`），填入 `taskKey` 和要更新的画板内容。发送请求后，固定内容在下一次计划刷新时显示。
 
 ### 响应示例
 

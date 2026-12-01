@@ -3,7 +3,6 @@ title: 控制文本内容
 ---
 
 import Link from 'fumadocs-core/link';
-import { Tab, Tabs } from 'fumadocs-ui/components/tabs';
 import { getOpenTextApiFontFamilyOptions } from 'dot_platform_share/constants/open';
 import { ApiPlayground } from 'src/shadcn/components/api-playground';
 import { TypeTable } from 'src/shadcn/components/type-table';
@@ -178,27 +177,9 @@ import { TypeTable } from 'src/shadcn/components/type-table';
 
 #### 更新固定列表中的内容
 
-先查询固定列表，从返回数组中找到 `TEXT_API` 内容，并将它的 `key` 作为 `taskKey`：
+在[列出设备内容](/docs/service/open/personal/manage-device/content/list)的 Playground 中选择设备和固定列表，找到 `contentId` 为 `mindreset.text_api` 的条目，复制它的 `taskKey`。
 
-```bash
-curl 'https://dot.mindreset.tech/api/authV2/open/device/{{deviceId}}/fixed/list' \
-  -H 'Authorization: Bearer dot_app_{{apiKey}}'
-```
-
-再调用同一接口，在请求顶层传入 `taskType: "fixed"` 和该 `taskKey`。以下请求只保存内容，`refreshNow: true` 不会提前显示或刷新固定内容：
-
-```bash
-curl -X POST 'https://dot.mindreset.tech/api/authV2/open/device/{{deviceId}}/text' \
-  -H 'Authorization: Bearer dot_app_{{apiKey}}' \
-  -H 'Content-Type: application/json' \
-  -d '{
-  "taskType": "fixed",
-  "taskKey": "{{taskKey}}",
-  "refreshNow": true,
-  "title": "今日提醒",
-  "message": "会议改到 10:30。"
-}'
-```
+回到本页 Playground，选择同一设备和固定列表（`taskType: "fixed"`），填入 `taskKey` 和要更新的内容。保存后，设备按原定排程显示。`refreshNow` 只对循环列表生效。
 
 ### 响应示例
 
@@ -348,72 +329,23 @@ curl -X POST 'https://dot.mindreset.tech/api/authV2/open/device/{{deviceId}}/tex
 
 <CustomCloudImage osSrc="dot/docs/1_1754308279592.png" alt="实际效果" />
 
-<Tabs items={['cURL']}>
-  <Tab value="cURL">
-    ```bash
-    curl -X POST \
-		  https://dot.mindreset.tech/api/authV2/open/device/{{deviceId}}/text \
-      -H 'Authorization: Bearer dot_app_UlSpzXNEXhYZIAFakHLCkMVVBLbsBIWxaRMVaJZGUOYKhDoDRZwLLvLujAIwQxbY' \
-      -H 'Content-Type: application/json' \
-      -d '{
-        "refreshNow": false,
-        "title": "evnydd0sf",
-        "message": "我能吞下玻璃而不伤身体"
-      }'
-    ```
-  </Tab>
-</Tabs>
+在 Playground 填写 `title` 和 `message`，将 `refreshNow` 设为 `false`。内容保存后会在正常轮播时显示。
 
 2. 复杂文本并**立即显示**
 
 <CustomCloudImage osSrc="dot/docs/2_1754308783977.png" alt="实际效果" />
 
-<Tabs items={['cURL']}>
-  <Tab value="cURL">
-    ```bash
-    curl -X POST \
-		  https://dot.mindreset.tech/api/authV2/open/device/{{deviceId}}/text \
-      -H 'Authorization: Bearer dot_app_UlSpzXNEXhYZIAFakHLCkMVVBLbsBIWxaRMVaJZGUOYKhDoDRZwLLvLujAIwQxbY' \
-      -H 'Content-Type: application/json' \
-      -d '{
-        "title": "验证码小助手",
-        "message": "一个来自「少数派」的验证码\n205112",
-        "signature": "2025年8月4日 19:58",
-        "styles": {
-          "title": { "fontFamily": "ChillDuanSans", "fontSize": 30, "fontWeight": 700 },
-          "message": { "fontFamily": "FusionPixel12", "fontSize": 22, "lineHeight": 1.25 },
-          "signature": { "fontFamily": "ChillDuanSans", "fontSize": 16 }
-        }
-      }'
-    ```
-  </Tab>
-</Tabs>
+在 Playground 填写标题、正文和签名，将 `refreshNow` 设为 `true`。标题使用 `ChillDuanSans`，字号设为 30，字重设为 700。正文使用 `FusionPixel12`，字号设为 22，行高设为 1.25。签名使用 `ChillDuanSans`，字号设为 16。
 
 3. 带有图标与链接的复杂文本并**立即显示**
 
 <CustomCloudImage osSrc="dot/docs/3_1754310143662.png" alt="实际效果" />
 
-<Tabs items={['cURL']}>
-  <Tab value="cURL">
-    ```bash
-    curl -X POST \
-		  https://dot.mindreset.tech/api/authV2/open/device/{{deviceId}}/text \
-      -H 'Authorization: Bearer dot_app_UlSpzXNEXhYZIAFakHLCkMVVBLbsBIWxaRMVaJZGUOYKhDoDRZwLLvLujAIwQxbY' \
-      -H 'Content-Type: application/json' \
-      -d '{
-        "title": "每日健康",
-        "message": "消耗卡路里：702千卡\n今日步数：4183步\n站立时间：62分钟",
-        "signature": "2025年8月4日 20:16",
-        "icon": "{{PNG Base64 图标数据（最大 1MB）或 http(s) 图片 URL}}",
-        "link": "x-apple-health://"
-      }'
-    ```
-  </Tab>
-</Tabs>
+在 Playground 将 `refreshNow` 设为 `true`，在 `icon` 填写图标的 PNG Base64 数据或可公开访问的图片地址，在 `link` 填写 `x-apple-health://`，即可在碰一碰后打开健康 App。
 
 4. 高度自定义的文本或图形
 
-<Link href="/docs/service/studio/api/image_api#%E5%8F%82%E8%80%83%E4%BD%BF%E7%94%A8">
+<Link href="/docs/service/open/personal/manage-device/content/settings/image_api">
 	请参考图像 API 中文本图像的使用方法
 </Link>
 

@@ -16,18 +16,36 @@ Paste the setup instructions into the AI chat you want to use. Ask the agent to 
 
 ## Install and connect
 
-1. On macOS or Linux, you need Python 3.10 or later, Git, and [pipx](https://github.com/pypa/pipx#install-pipx). Look up the latest stable release on GitHub and install its tagged version.
+### Install the plugin or Agent Skills
+
+The plugin and Agent Skills give your agent guidance for looking up docs, operating devices, and designing Canvas layouts. The installation files are in the GitHub repository.
+
+- **Install from a marketplace.** If your client can add a marketplace from GitHub, add the [Dot Assistant repository](https://github.com/MindReset/dot_assistant) and install the Dot Assistant plugin. See the Codex example below.
+
+  ```bash
+  codex plugin marketplace add https://github.com/MindReset/dot_assistant.git
+  codex plugin add dot-assistant@mindreset-dot-assistant
+  ```
+
+- **Load from a local checkout.** Use the `git clone` command below, then follow your client's manual install steps to load the Agent Skills you want from `skills/`. An agent with local file access can also read the corresponding `SKILL.md` files. [Client installation options](https://github.com/MindReset/dot_assistant/blob/main/docs/agent-support.md)
+
+### Connect a Dot account
+
+You can configure a remote MCP connection directly to control devices or manage your organization's software. Follow step 1 for local helper authentication or uploads from your computer. If your client handles OAuth itself, configure it in step 3.
+
+1. On macOS or Linux, you need Python 3.10 or later, Git, and [pipx](https://github.com/pypa/pipx#install-pipx). Clone the repository and install `dot-assistant` from that directory. If you already have a local checkout, open it and start at `pipx install`.
 
    ```bash
-   DOT_ASSISTANT_TAG=$(python3 -c 'import json, urllib.request; print(json.load(urllib.request.urlopen("https://api.github.com/repos/MindReset/dot_assistant/releases/latest", timeout=15))["tag_name"])') &&
-     pipx install --python python3 "git+https://github.com/MindReset/dot_assistant.git@${DOT_ASSISTANT_TAG}" &&
-     command -v dot-assistant &&
-     dot-assistant --help
+   git clone https://github.com/MindReset/dot_assistant.git &&
+     cd dot_assistant &&
+     pipx install --python python3 . &&
+     dot-assistant --help &&
+     command -v dot-assistant
    ```
 
-   To replace an older installation, add `--force` to `pipx install`. If the command is missing, run `pipx ensurepath` and open a new terminal window.
+   To update the helper, update your local checkout, then run `pipx install --force --python python3 .` from that directory. If the command is missing after installation, run `pipx ensurepath` and open a new terminal window.
 
-2. Run the command for your account in your own interactive terminal. Enter your Client ID and Secret when prompted. Reuse a working profile if you have one. Choose a different profile name for each account. Keep credentials out of chat and MCP configuration.
+2. To authenticate with the local helper, run the command for your account in your own interactive terminal. Enter your Client ID and Secret when prompted. Reuse a working profile if you have one. Choose a different profile name for each account. Keep credentials out of chat and MCP configuration.
 
    ```bash
    dot-assistant configure --profile personal --account personal

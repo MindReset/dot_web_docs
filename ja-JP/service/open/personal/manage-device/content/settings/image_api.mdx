@@ -3,7 +3,6 @@ title: 画像内容を制御
 ---
 
 import Link from 'fumadocs-core/link';
-import { Tab, Tabs } from 'fumadocs-ui/components/tabs';
 import { ApiPlayground } from 'src/shadcn/components/api-playground';
 import { TypeTable } from 'src/shadcn/components/type-table';
 
@@ -145,26 +144,9 @@ import { TypeTable } from 'src/shadcn/components/type-table';
 
 #### 固定リストのコンテンツを更新する
 
-固定リストを取得し、レスポンスから `IMAGE_API` コンテンツを探して、その `key` を `taskKey` として使います。
+[デバイスのコンテンツ一覧](/docs/service/open/personal/manage-device/content/list)の Playground で対象のデバイスと固定リストを選びます。`contentId` が `mindreset.image_api` の項目を探し、`taskKey` をコピーします。
 
-```bash
-curl 'https://dot.mindreset.tech/api/authV2/open/device/{{deviceId}}/fixed/list' \
-  -H 'Authorization: Bearer dot_app_{{apiKey}}'
-```
-
-同じ書き込み API に、`taskType: "fixed"` と取得した `taskKey` をリクエストのトップレベルで送ります。次のリクエストは保存のみを行い、`refreshNow: true` でも固定コンテンツを早めに表示・更新しません。
-
-```bash
-curl -X POST 'https://dot.mindreset.tech/api/authV2/open/device/{{deviceId}}/image' \
-  -H 'Authorization: Bearer dot_app_{{apiKey}}' \
-  -H 'Content-Type: application/json' \
-  -d '{
-  "taskType": "fixed",
-  "taskKey": "{{taskKey}}",
-  "refreshNow": true,
-  "image": "https://placehold.co/600x400/png"
-}'
-```
+このページの Playground で同じデバイスと固定リスト（`taskType: "fixed"`）を選び、`taskKey` と新しい内容を入力します。保存した内容は、次回の予定された更新時に表示されます。`refreshNow` はループリストにのみ適用されます。
 
 ### レスポンス例
 
@@ -287,42 +269,13 @@ curl -X POST 'https://dot.mindreset.tech/api/authV2/open/device/{{deviceId}}/ima
 
 <CustomCloudImage osSrc="dot/docs/陰影_1754129505817.png" alt="実際の効果" />
 
-<Tabs items={['cURL']}>
-  <Tab value="cURL">
-    ```bash
-    curl -X POST \
-		  https://dot.mindreset.tech/api/authV2/open/device/{{deviceId}}/image \
-      -H 'Authorization: Bearer dot_app_UlSpzXNEXhYZIAFakHLCkMVVBLbsBIWxaRMVaJZGUOYKhDoDRZwLLvLujAIwQxbY' \
-      -H 'Content-Type: application/json' \
-      -d '{
-        "refreshNow": false,
-        "image": "{{PNG Base64 画像データ（最大 3MB）または http(s) 画像 URL}}",
-        "link": "https://dot.mindreset.tech",
-        "border": 0
-      }'
-    ```
-  </Tab>
-</Tabs>
+Playground の `image` に画像 URL または PNG Base64 データを入力し、`refreshNow` に `false`、`border` に `0`（白）を指定します。タップ時に開くリンクは `link` に入力します。
 
 2. 複雑な画像
 
 <CustomCloudImage osSrc="dot/docs/陰影4_1754130316522.png" alt="実際の効果" />
 
-<Tabs items={['cURL']}>
-  <Tab value="cURL">
-    ```bash
-    curl -X POST \
-		  https://dot.mindreset.tech/api/authV2/open/device/{{deviceId}}/image \
-      -H 'Authorization: Bearer dot_app_UlSpzXNEXhYZIAFakHLCkMVVBLbsBIWxaRMVaJZGUOYKhDoDRZwLLvLujAIwQxbY' \
-      -H 'Content-Type: application/json' \
-      -d '{
-        "image": "{{PNG Base64 画像データ（最大 3MB）または http(s) 画像 URL}}",
-        "link": "https://dot.mindreset.tech",
-        "border": 1
-      }'
-    ```
-  </Tab>
-</Tabs>
+Playground の `image` に画像 URL または PNG Base64 データを入力し、`border` に `1`（黒）を指定します。
 
 3. テキスト画像
 
@@ -330,22 +283,7 @@ Figma、Sketch、Adobe Photoshop などでテキストを PNG に変換し、さ
 
 <CustomCloudImage osSrc="dot/docs/陰影3_1754130631116.png" alt="実際の効果" />
 
-<Tabs items={['cURL']}>
-  <Tab value="cURL">
-    ```bash
-    curl -X POST \
-		  https://dot.mindreset.tech/api/authV2/open/device/{{deviceId}}/image \
-      -H 'Authorization: Bearer dot_app_UlSpzXNEXhYZIAFakHLCkMVVBLbsBIWxaRMVaJZGUOYKhDoDRZwLLvLujAIwQxbY' \
-      -H 'Content-Type: application/json' \
-      -d '{
-        "image": "{{PNG Base64 画像データ（最大 3MB）または http(s) 画像 URL}}",
-        "link": "https://dot.mindreset.tech",
-        "border": 0,
-        "ditherType": "NONE"
-      }'
-    ```
-  </Tab>
-</Tabs>
+Playground の `image` に作成した PNG の URL または Base64 データを入力します。`ditherType` に `NONE` を指定すると、文字がくっきりします。
 
 ### 画像ディザリング
 
@@ -361,22 +299,7 @@ Figma、Sketch、Adobe Photoshop などでテキストを PNG に変換し、さ
 
 <CustomCloudImage osSrc="dot/docs/陰影-1_1755604439407.png" alt="実際の効果" />
 
-<Tabs items={['cURL']}>
-  <Tab value="cURL">
-    ```bash
-    curl -X POST \
-		  https://dot.mindreset.tech/api/authV2/open/device/{{deviceId}}/image \
-      -H 'Authorization: Bearer dot_app_UlSpzXNEXhYZIAFakHLCkMVVBLbsBIWxaRMVaJZGUOYKhDoDRZwLLvLujAIwQxbY' \
-      -H 'Content-Type: application/json' \
-      -d '{
-        "image": "{{PNG Base64 画像データ（最大 3MB）または http(s) 画像 URL}}",
-        "link": "https://dot.mindreset.tech",
-        "border": 0,
-        "ditherType": "DIFFUSION"
-      }'
-    ```
-  </Tab>
-</Tabs>
+Playground で `ditherType` に `DIFFUSION` を指定し、`ditherKernel` には既定の `FLOYD_STEINBERG` を使います。
 
 ###### 誤差拡散アルゴリズムの種類
 
@@ -435,22 +358,7 @@ Figma、Sketch、Adobe Photoshop などでテキストを PNG に変換し、さ
 
 <CustomCloudImage osSrc="dot/docs/陰影-2_1755604633182.png" alt="実際の効果" />
 
-<Tabs items={['cURL']}>
-  <Tab value="cURL">
-    ```bash
-    curl -X POST \
-		  https://dot.mindreset.tech/api/authV2/open/device/{{deviceId}}/image \
-      -H 'Authorization: Bearer dot_app_UlSpzXNEXhYZIAFakHLCkMVVBLbsBIWxaRMVaJZGUOYKhDoDRZwLLvLujAIwQxbY' \
-      -H 'Content-Type: application/json' \
-      -d '{
-        "image": "{{PNG Base64 画像データ（最大 3MB）または http(s) 画像 URL}}",
-        "link": "https://dot.mindreset.tech",
-        "border": 0,
-        "ditherType": "ORDERED"
-      }'
-    ```
-  </Tab>
-</Tabs>
+Playground で `ditherType` に `ORDERED` を指定します。
 
 #### ディザリングを無効化
 
@@ -458,19 +366,4 @@ Figma、Sketch、Adobe Photoshop などでテキストを PNG に変換し、さ
 
 <CustomCloudImage osSrc="dot/docs/陰影_1755604287570.png" alt="実際の効果" />
 
-<Tabs items={['cURL']}>
-  <Tab value="cURL">
-    ```bash
-    curl -X POST \
-		  https://dot.mindreset.tech/api/authV2/open/device/{{deviceId}}/image \
-      -H 'Authorization: Bearer dot_app_UlSpzXNEXhYZIAFakHLCkMVVBLbsBIWxaRMVaJZGUOYKhDoDRZwLLvLujAIwQxbY' \
-      -H 'Content-Type: application/json' \
-      -d '{
-        "image": "{{PNG Base64 画像データ（最大 3MB）または http(s) 画像 URL}}",
-        "link": "https://dot.mindreset.tech",
-        "border": 0,
-        "ditherType": "NONE"
-      }'
-    ```
-  </Tab>
-</Tabs>
+Playground で `ditherType` に `NONE` を指定します。

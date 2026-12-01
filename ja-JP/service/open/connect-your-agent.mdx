@@ -69,25 +69,9 @@ Dot Assistant で創造所のおすすめやコンテンツを検索し、デバ
 
 ## Agent Skill のインストール
 
-お使いの AI エージェントが Agent Skill に対応している場合は、以下のコマンドで追加できます。クライアントごとの手順は[連携ガイド](https://github.com/MindReset/dot_assistant/blob/main/docs/agent-support.md)をご覧ください。
+GitHub から Marketplace を追加できるクライアントでは、[Dot Assistant のリポジトリ](https://github.com/MindReset/dot_assistant)を追加してプラグインをインストールできます。手動で導入する場合は、リポジトリをクローンし、クライアントの手順に沿って `skills/` から Agent Skills を読み込みます。
 
-Dot Assistant の Agent Skills をまとめてインストールできます。
-
-```bash
-npx skills add https://github.com/MindReset/dot_assistant.git
-```
-
-デバイス操作のみ：
-
-```bash
-npx skills add https://github.com/MindReset/dot_assistant.git --skill dot-device-openapi
-```
-
-Canvas 設計のみ：
-
-```bash
-npx skills add https://github.com/MindReset/dot_assistant.git --skill dot-canvas-designer
-```
+[インストールと接続の手順を確認する](/docs/service/open/assistant-setup)
 
 ## OpenAPI 連携
 

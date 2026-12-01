@@ -19,29 +19,7 @@ On the Dot. website, open **My organizations → Field Lab → Software**. You n
 
 #### 1. Prepare the upload
 
-Send JSON to `POST /api/authV2/organization/software/upload`. The project binding determines the device. The form computes the filename, size, and SHA-256 for each selected file.
-
-This public beta request includes one OTA file and release notes in all three languages. Use your own software ID and file metadata.
-
-```json
-{
-  "firmwareId": "000000000000000000000101",
-  "version": "1.2.0-beta.1",
-  "status": "TESTING",
-  "artifacts": {
-    "ota": {
-      "name": "desk-clock-1.2.0-beta.1.bin",
-      "size": 1176976,
-      "sha256": "a4b13eb3a234a0446faeed2e1d07a22f52bf06b40b00e22f219e15211eed6b07"
-    }
-  },
-  "releaseNotes": {
-    "zh-Hans-CN": "提高时钟画面的刷新稳定性。",
-    "en-US": "Improves the reliability of clock display refreshes.",
-    "ja-JP": "時計表示の更新を安定させました。"
-  }
-}
-```
+In the Playground, enter your device software ID, select the public testing channel, enter the version, and choose an OTA file. The project determines the target device. The form reads the filename and byte count and computes the SHA-256. You can add release notes for each language.
 
 <ApiPlayground
   endpoint="/api/authV2/organization/software/upload"

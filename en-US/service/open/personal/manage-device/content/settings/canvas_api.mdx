@@ -113,39 +113,8 @@ Each device accepts one immediate refresh request every 2 seconds. If you receiv
 
 #### Update content in the fixed list
 
-Query the fixed list, find the `CANVAS_API` item in the response, and use its `key` as `taskKey`:
-
-```bash
-curl 'https://dot.mindreset.tech/api/authV2/open/device/{{deviceId}}/fixed/list' \
-  -H 'Authorization: Bearer dot_app_{{apiKey}}'
-```
-
-Call the same write endpoint with `taskType: "fixed"` and that `taskKey` at the top level. This request only saves the content; `refreshNow: true` does not display or refresh fixed content early:
-
-```bash
-curl -X POST 'https://dot.mindreset.tech/api/authV2/open/device/{{deviceId}}/canvas' \
-  -H 'Authorization: Bearer dot_app_{{apiKey}}' \
-  -H 'Content-Type: application/json' \
-  -d '{
-  "taskType": "fixed",
-  "taskKey": "{{taskKey}}",
-  "refreshNow": true,
-  "data": {
-    "title": "Daily progress"
-  },
-  "windowData": {
-    "default": [
-      {
-        "type": "div",
-        "props": {
-          "tw": "flex w-full h-full items-center justify-center bg-white text-black",
-          "children": "{{get inputData \"title\"}}"
-        }
-      }
-    ]
-  }
-}'
-```
+1. In the [List device content](/docs/service/open/personal/manage-device/content/list) Playground, select the same device and its fixed list. Copy the `taskKey` from the Canvas API item.
+2. In the Playground above, select the fixed list (`taskType: "fixed"`) and enter that `taskKey` and the Canvas content. The fixed item shows the new content at its next scheduled refresh.
 
 ### Response Example
 

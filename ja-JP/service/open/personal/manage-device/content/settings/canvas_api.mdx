@@ -112,39 +112,8 @@ import { canvasPlaygroundFields } from 'src/components/Docs/canvasPlaygroundFiel
 
 #### 固定リストのコンテンツを更新する
 
-固定リストを取得し、レスポンスから `CANVAS_API` コンテンツを探して、その `key` を `taskKey` として使います。
-
-```bash
-curl 'https://dot.mindreset.tech/api/authV2/open/device/{{deviceId}}/fixed/list' \
-  -H 'Authorization: Bearer dot_app_{{apiKey}}'
-```
-
-同じ書き込み API に、`taskType: "fixed"` と取得した `taskKey` をリクエストのトップレベルで送ります。次のリクエストは保存のみを行い、`refreshNow: true` でも固定コンテンツを早めに表示・更新しません。
-
-```bash
-curl -X POST 'https://dot.mindreset.tech/api/authV2/open/device/{{deviceId}}/canvas' \
-  -H 'Authorization: Bearer dot_app_{{apiKey}}' \
-  -H 'Content-Type: application/json' \
-  -d '{
-  "taskType": "fixed",
-  "taskKey": "{{taskKey}}",
-  "refreshNow": true,
-  "data": {
-    "title": "今日の進捗"
-  },
-  "windowData": {
-    "default": [
-      {
-        "type": "div",
-        "props": {
-          "tw": "flex w-full h-full items-center justify-center bg-white text-black",
-          "children": "{{get inputData \"title\"}}"
-        }
-      }
-    ]
-  }
-}'
-```
+1. [デバイスのコンテンツ一覧を取得](/docs/service/open/personal/manage-device/content/list)の Playground で、同じデバイスと固定リストを選びます。Canvas API の項目から `taskKey` をコピーします。
+2. 上の Playground で固定リスト（`taskType: "fixed"`）を選び、`taskKey` と更新する Canvas の内容を入力します。変更した内容は次回の予定された更新時に表示されます。
 
 ### レスポンス例
 

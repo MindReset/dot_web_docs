@@ -65,25 +65,9 @@ If a network error occurs after a write, check the device status or task list be
 
 ## Agent Skill installation
 
-Use these commands if your AI agent supports Agent Skills. See the [integration guide](https://github.com/MindReset/dot_assistant/blob/main/docs/agent-support.md) for client-specific installation instructions.
+If your client accepts GitHub marketplace sources, add the [Dot Assistant repository](https://github.com/MindReset/dot_assistant) and install the plugin. For a manual install, clone the repository and use your client’s steps to load Agent Skills from `skills/`.
 
-You can install the Dot Assistant Agent Skills together.
-
-```bash
-npx skills add https://github.com/MindReset/dot_assistant.git
-```
-
-Install only device operations:
-
-```bash
-npx skills add https://github.com/MindReset/dot_assistant.git --skill dot-device-openapi
-```
-
-Install only Canvas design guidance:
-
-```bash
-npx skills add https://github.com/MindReset/dot_assistant.git --skill dot-canvas-designer
-```
+[See installation and connection steps](/docs/service/open/assistant-setup)
 
 ## OpenAPI integration
 

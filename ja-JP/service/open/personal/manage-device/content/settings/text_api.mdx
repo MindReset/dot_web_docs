@@ -3,7 +3,6 @@ title: テキスト内容を制御
 ---
 
 import Link from 'fumadocs-core/link';
-import { Tab, Tabs } from 'fumadocs-ui/components/tabs';
 import { getOpenTextApiFontFamilyOptions } from 'dot_platform_share/constants/open';
 import { ApiPlayground } from 'src/shadcn/components/api-playground';
 import { TypeTable } from 'src/shadcn/components/type-table';
@@ -178,27 +177,9 @@ import { TypeTable } from 'src/shadcn/components/type-table';
 
 #### 固定リストのコンテンツを更新する
 
-固定リストを取得し、レスポンスから `TEXT_API` コンテンツを探して、その `key` を `taskKey` として使います。
+[デバイスのコンテンツ一覧](/docs/service/open/personal/manage-device/content/list)の Playground で対象のデバイスと固定リストを選びます。`contentId` が `mindreset.text_api` の項目を探し、`taskKey` をコピーします。
 
-```bash
-curl 'https://dot.mindreset.tech/api/authV2/open/device/{{deviceId}}/fixed/list' \
-  -H 'Authorization: Bearer dot_app_{{apiKey}}'
-```
-
-同じ書き込み API に、`taskType: "fixed"` と取得した `taskKey` をリクエストのトップレベルで送ります。次のリクエストは保存のみを行い、`refreshNow: true` でも固定コンテンツを早めに表示・更新しません。
-
-```bash
-curl -X POST 'https://dot.mindreset.tech/api/authV2/open/device/{{deviceId}}/text' \
-  -H 'Authorization: Bearer dot_app_{{apiKey}}' \
-  -H 'Content-Type: application/json' \
-  -d '{
-  "taskType": "fixed",
-  "taskKey": "{{taskKey}}",
-  "refreshNow": true,
-  "title": "今日のお知らせ",
-  "message": "会議は 10:30 に変更されました。"
-}'
-```
+このページの Playground で同じデバイスと固定リスト（`taskType: "fixed"`）を選び、`taskKey` と新しい内容を入力します。保存した内容は、次回の予定された更新時に表示されます。`refreshNow` はループリストにのみ適用されます。
 
 ### レスポンス例
 
@@ -348,72 +329,23 @@ curl -X POST 'https://dot.mindreset.tech/api/authV2/open/device/{{deviceId}}/tex
 
 <CustomCloudImage osSrc="dot/docs/1_1754308279592.png" alt="実際の効果" />
 
-<Tabs items={['cURL']}>
-  <Tab value="cURL">
-    ```bash
-    curl -X POST \
-		  https://dot.mindreset.tech/api/authV2/open/device/{{deviceId}}/text \
-      -H 'Authorization: Bearer dot_app_UlSpzXNEXhYZIAFakHLCkMVVBLbsBIWxaRMVaJZGUOYKhDoDRZwLLvLujAIwQxbY' \
-      -H 'Content-Type: application/json' \
-      -d '{
-        "refreshNow": false,
-        "title": "evnydd0sf",
-        "message": "我能吞下玻璃而不伤身体"
-      }'
-    ```
-  </Tab>
-</Tabs>
+Playground で `title` と `message` を入力し、`refreshNow` に `false` を指定します。保存した内容は、ループの表示順が来たときに表示されます。
 
 2. 複雑なテキスト（**即時表示**）
 
 <CustomCloudImage osSrc="dot/docs/2_1754308783977.png" alt="実際の効果" />
 
-<Tabs items={['cURL']}>
-  <Tab value="cURL">
-    ```bash
-    curl -X POST \
-		  https://dot.mindreset.tech/api/authV2/open/device/{{deviceId}}/text \
-      -H 'Authorization: Bearer dot_app_UlSpzXNEXhYZIAFakHLCkMVVBLbsBIWxaRMVaJZGUOYKhDoDRZwLLvLujAIwQxbY' \
-      -H 'Content-Type: application/json' \
-      -d '{
-        "title": "验证码小助手",
-        "message": "一个来自「少数派」的验证码\n205112",
-		"signature": "2025 年 8 月 4 日 19:58",
-        "styles": {
-          "title": { "fontFamily": "ChillDuanSans", "fontSize": 30, "fontWeight": 700 },
-          "message": { "fontFamily": "FusionPixel12", "fontSize": 22, "lineHeight": 1.25 },
-          "signature": { "fontFamily": "ChillDuanSans", "fontSize": 16 }
-        }
-      }'
-    ```
-  </Tab>
-</Tabs>
+Playground でタイトル、本文、署名を入力し、`refreshNow` に `true` を指定します。タイトルは `ChillDuanSans`、サイズ 30、ウェイト 700 に設定します。本文は `FusionPixel12`、サイズ 22、行の高さ 1.25 に設定します。署名は `ChillDuanSans`、サイズ 16 に設定します。
 
 3. アイコンとリンク付きの複雑テキスト（**即時表示**）
 
 <CustomCloudImage osSrc="dot/docs/3_1754310143662.png" alt="実際の効果" />
 
-<Tabs items={['cURL']}>
-  <Tab value="cURL">
-    ```bash
-    curl -X POST \
-		  https://dot.mindreset.tech/api/authV2/open/device/{{deviceId}}/text \
-      -H 'Authorization: Bearer dot_app_UlSpzXNEXhYZIAFakHLCkMVVBLbsBIWxaRMVaJZGUOYKhDoDRZwLLvLujAIwQxbY' \
-      -H 'Content-Type: application/json' \
-      -d '{
-        "title": "每日健康",
-        "message": "消耗カロリー：702kcal\n本日の歩数：4183 歩\nスタンド時間：62 分",
-		"signature": "2025 年 8 月 4 日 20:16",
-        "icon": "{{PNG Base64 アイコンデータ（最大 1MB）または http(s) 画像 URL}}",
-        "link": "x-apple-health://"
-      }'
-    ```
-  </Tab>
-</Tabs>
+Playground で `refreshNow` に `true` を指定します。`icon` にアイコンの PNG Base64 データまたは公開画像 URL を入力します。`link` に `x-apple-health://` を入力すると、タップ時にヘルスケアアプリが開きます。
 
 4. 高度にカスタマイズしたテキストやグラフィック
 
-<Link href="/docs/service/studio/api/image_api#%E5%8F%82%E8%80%83%E4%BD%BF%E7%94%A8">
+<Link href="/docs/service/open/personal/manage-device/content/settings/image_api">
 	テキスト画像の利用方法は画像 API の該当セクションをご参照ください
 </Link>
 

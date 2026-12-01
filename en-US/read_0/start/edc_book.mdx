@@ -1,0 +1,76 @@
+---
+title: EDC Book
+new: true
+description: Read multiple ebook formats on Read Pico, adjust fonts and layout, personalize the lock screen with reading cards, and use Wi-Fi, USB, or Bluetooth accessories while reading.
+---
+
+Thank you to 梦西游啊游 for providing a system for Read Pico.
+
+EDC Book provides an HD system edition for Read Pico. Read DRM-free TXT, EPUB, MOBI, AZW3, and FB2 books, adjust fonts, reading direction, and margins, and use a book cover or reading card as the lock screen.
+
+<Callout type="info" title="Install directly on this website">
+
+You can open the EDC Book installer [here](/product/read#system-edc_book) to choose a version and install it over USB.
+
+</Callout>
+
+## Before you start
+
+Prepare a sufficiently charged Read Pico, a computer running desktop Chrome or Edge, and a USB-C data cable. Close other webpages, flashing tools, or terminals using the device's serial port.
+
+Prepare a microSD card up to 512 GB, formatted as FAT32. Installation replaces the current system and may clear settings and data on the device. Save anything you want to keep first. If you already use EDC Book, you can also copy `/config/ebook.ini` from the card to your computer to back up the configuration.
+
+## Install through this website
+
+<Steps>
+<Step>
+
+### Open the installer and choose a version
+
+Select **EDC Book** on the [Read Pico product page](/product/read#system-edc_book) and choose a release channel. If you select **Public testing**, read the notice and click **Continue to beta versions**. Choose a version and read its release notes.
+
+</Step>
+<Step>
+
+### Connect and install
+
+Connect Read Pico with a USB data cable and turn it on. Click **Connect Device**, then select Read Pico in the browser’s serial-port dialog.
+
+Click the **Install** button for your chosen version, read the confirmation, and click **Install system** to start. Keep USB connected, the page open, and the computer awake until writing finishes. Wait for the device to restart, or restart it manually if prompted.
+
+</Step>
+<Step>
+
+### Add books and start reading
+
+Copy books to the `book/` folder at the card root. You can add subfolders as needed. The welcome screen appears on the first normal startup. Select 打开书库 (Open Library), choose a book under 目录 (Directory), and tap 打开 (Open).
+
+Two fonts are built in, so you can start reading immediately. To use your own fonts, place TTF, TTC, OTF, or OTC files in the card's `font/` folder and select a font on the device. A built-in quick-start guide is available even without a card inserted.
+
+</Step>
+</Steps>
+
+## Main features
+
+### Reading formats and layout
+
+Read DRM-free TXT, EPUB, MOBI, AZW3, and FB2. Adjust the font, text size, first-line indent, chapter and footnote styles, reading direction, margins, character spacing, and line spacing.
+
+### Reading cards and personalized display
+
+Choose reading cards or book covers for the lock screen, customize reading backgrounds and shutdown images, and use a dynamic calendar.
+
+### Transfers and page turns
+
+Transfer books over Wi-Fi or USB disk mode, and turn pages with Bluetooth accessories or shake gestures. In upright portrait orientation, the three bottom keys are Previous Page, HOME, and Next Page from left to right. By default, briefly pressing the power key locks the screen; pressing it again returns to the same page.
+
+## Usage guides and feedback
+
+See the [EDC Book website's tutorials](https://edcbook.cn/#tutorial) for more controls and settings. For system features or compatibility issues, contact the developer through the website's contact links.
+
+## Installation and usage help
+
+<Cards>
+  <Card href="/docs/read_0/faq/firmware_install" title="Installation and Usage FAQ">Find help with memory cards, serial connections, and unresponsive devices after installation.</Card>
+  <Card href="/docs/read_0/firmware" title="Restore the Official Demo System">Follow the build and flash instructions to restore the official demo system.</Card>
+</Cards>

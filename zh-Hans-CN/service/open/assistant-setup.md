@@ -3,7 +3,7 @@ title: 设置 Dot 助手
 description: 连接你的 AI Agent，管理个人设备和组织的设备软件。
 ---
 
-连接 Dot 助手 后，你可以让 AI Agent 操作个人设备或管理组织的设备软件。你可以在对话中请 Agent 阅读这份指南。本机辅助程序的设置和文件上传在你自己的电脑上进行。
+连接 Dot 助手后，你可以让 AI Agent 操作个人设备或管理组织的设备软件。你可以在对话中请 Agent 阅读这份指南。本机辅助程序的设置和文件上传在你自己的电脑上进行。
 
 有关于 Dot 的问题时，可以请 Agent 先在 [Dot 官方文档](https://dot.mindreset.tech/docs)中搜索并阅读相关页面，再附上来源链接回答。查阅公开文档无需连接账户。
 
@@ -16,25 +16,43 @@ description: 连接你的 AI Agent，管理个人设备和组织的设备软件�
 
 ## 安装并连接
 
-1. 在 macOS 或 Linux 上准备 Python 3.10 或更高版本、Git 和 [pipx](https://github.com/pypa/pipx#install-pipx)。以下命令从 GitHub 获取最新正式发布的标签，再安装对应版本。
+### 安装插件或 Agent Skills
+
+插件和 Agent Skills 为你的 AI 提供查文档、操作设备和设计画板的指引。仓库直接提供安装所需的文件。
+
+- **通过 Marketplace 安装。** 如果客户端支持从 GitHub 添加 Marketplace，添加 [Dot 助手 GitHub 仓库](https://github.com/MindReset/dot_assistant)，然后安装 Dot Assistant 插件。下方是 Codex 示例。
+
+  ```bash
+  codex plugin marketplace add https://github.com/MindReset/dot_assistant.git
+  codex plugin add dot-assistant@mindreset-dot-assistant
+  ```
+
+- **从本机导入。** 用下方的 `git clone` 命令克隆仓库，再按客户端的本地安装方式，从 `skills/` 导入想用的 Agent Skills。能读取本地文件的 AI 也可以直接查看对应的 `SKILL.md`。[各客户端安装说明](https://github.com/MindReset/dot_assistant/blob/main/docs/agent-support.md)
+
+### 连接 Dot 账户
+
+你可以直接配置 MCP 连接来操作设备或管理组织的软件。使用本机辅助程序认证或从电脑上传设备软件时，按第 1 步安装它。客户端自行处理 OAuth 时，可以在第 3 步配置认证。
+
+1. 在 macOS 或 Linux 上准备 Python 3.10 或更高版本、Git 和 [pipx](https://github.com/pypa/pipx#install-pipx)。克隆仓库并从仓库目录安装 `dot-assistant`。已有本机副本时，进入该目录后从 `pipx install` 开始。
 
    ```bash
-   DOT_ASSISTANT_TAG=$(python3 -c 'import json, urllib.request; print(json.load(urllib.request.urlopen("https://api.github.com/repos/MindReset/dot_assistant/releases/latest", timeout=15))["tag_name"])') &&
-     pipx install --python python3 "git+https://github.com/MindReset/dot_assistant.git@${DOT_ASSISTANT_TAG}" &&
-     command -v dot-assistant &&
-     dot-assistant --help
+   git clone https://github.com/MindReset/dot_assistant.git &&
+     cd dot_assistant &&
+     pipx install --python python3 . &&
+     dot-assistant --help &&
+     command -v dot-assistant
    ```
 
-   已安装较旧版本时，可以给 `pipx install` 加上 `--force` 来更新辅助程序。如果找不到命令，运行 `pipx ensurepath`，再打开一个新的终端窗口。
+   要更新辅助程序，先更新本机仓库，再在仓库目录运行 `pipx install --force --python python3 .`。如果安装后找不到命令，运行 `pipx ensurepath`，再打开一个新的终端窗口。
 
-2. 在你自己的交互式终端只运行对应账户的那条命令，按提示输入 Client ID 和 Secret。已有可用配置时，直接使用它的名称。连接多个账户时，为每个账户取不同的配置名。请勿将凭据发到对话中或写进 MCP 配置。
+2. 使用本机辅助程序认证时，在自己的交互式终端运行对应账户的那条命令，按提示输入 Client ID 和 Secret。已有可用配置时，直接使用它的名称。连接多个账户时，为每个账户取不同的配置名。请勿将凭据发到对话中或写进 MCP 配置。
 
    ```bash
    dot-assistant configure --profile personal --account personal
    dot-assistant configure --profile organization --account organization
    ```
 
-   需要在 Dot 助手 中添加、删除、排序或排程设备内容时，用新建的个人 OAuth 客户端和新配置名运行 `dot-assistant configure --profile personal-content --account personal --manage-tasks`。将连接中的 `--profile` 改为该名称。
+   需要在 Dot 助手中添加、删除、排序或排程设备内容时，用新建的个人 OAuth 客户端和新配置名运行 `dot-assistant configure --profile personal-content --account personal --manage-tasks`。将连接中的 `--profile` 改为该名称。
 
 3. 在 Agent 客户端添加指向 `https://dot.mindreset.tech/api/assistant/mcp` 的 Streamable HTTP MCP 连接。让客户端在同一台电脑上运行 `dot-assistant headers --profile <配置名称>`，读取辅助程序生成的 `Authorization` 请求头。令牌由客户端和辅助程序处理，无需在对话中粘贴。
 

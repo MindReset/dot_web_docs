@@ -3,7 +3,6 @@ title: Control Text Content
 ---
 
 import Link from 'fumadocs-core/link';
-import { Tab, Tabs } from 'fumadocs-ui/components/tabs';
 import { getOpenTextApiFontFamilyOptions } from 'dot_platform_share/constants/open';
 import { ApiPlayground } from 'src/shadcn/components/api-playground';
 import { TypeTable } from 'src/shadcn/components/type-table';
@@ -178,27 +177,9 @@ Each device accepts one immediate refresh request every 2 seconds. If you receiv
 
 #### Update content in the fixed list
 
-Query the fixed list, find the `TEXT_API` item in the response, and use its `key` as `taskKey`:
+In the [List device content](/docs/service/open/personal/manage-device/content/list) Playground, select the device and its fixed list. Find the item with `contentId` set to `mindreset.text_api` and copy its `taskKey`.
 
-```bash
-curl 'https://dot.mindreset.tech/api/authV2/open/device/{{deviceId}}/fixed/list' \
-  -H 'Authorization: Bearer dot_app_{{apiKey}}'
-```
-
-Call the same write endpoint with `taskType: "fixed"` and that `taskKey` at the top level. This request only saves the content; `refreshNow: true` does not display or refresh fixed content early:
-
-```bash
-curl -X POST 'https://dot.mindreset.tech/api/authV2/open/device/{{deviceId}}/text' \
-  -H 'Authorization: Bearer dot_app_{{apiKey}}' \
-  -H 'Content-Type: application/json' \
-  -d '{
-  "taskType": "fixed",
-  "taskKey": "{{taskKey}}",
-  "refreshNow": true,
-  "title": "Today",
-  "message": "The meeting moved to 10:30."
-}'
-```
+In the Playground on this page, select the same device and the fixed list (`taskType: "fixed"`). Enter the `taskKey` and the new content. The device shows the saved content at the next scheduled refresh. `refreshNow` applies only to the loop list.
 
 ### Response Example
 
@@ -348,72 +329,23 @@ The endpoint uses the HTTP status code to indicate the request result. The JSON 
 
 <CustomCloudImage osSrc="dot/docs/1_1754308279592.png" alt="Actual effect" />
 
-<Tabs items={['cURL']}>
-  <Tab value="cURL">
-    ```bash
-    curl -X POST \
-		  https://dot.mindreset.tech/api/authV2/open/device/{{deviceId}}/text \
-      -H 'Authorization: Bearer dot_app_UlSpzXNEXhYZIAFakHLCkMVVBLbsBIWxaRMVaJZGUOYKhDoDRZwLLvLujAIwQxbY' \
-      -H 'Content-Type: application/json' \
-      -d '{
-        "refreshNow": false,
-        "title": "evnydd0sf",
-        "message": "我能吞下玻璃而不伤身体"
-      }'
-    ```
-  </Tab>
-</Tabs>
+Enter a `title` and `message` in the Playground and set `refreshNow` to `false`. The saved text appears when the device reaches it in the loop.
 
 2. Complex text and **display immediately**
 
 <CustomCloudImage osSrc="dot/docs/2_1754308783977.png" alt="Actual effect" />
 
-<Tabs items={['cURL']}>
-  <Tab value="cURL">
-    ```bash
-    curl -X POST \
-		  https://dot.mindreset.tech/api/authV2/open/device/{{deviceId}}/text \
-      -H 'Authorization: Bearer dot_app_UlSpzXNEXhYZIAFakHLCkMVVBLbsBIWxaRMVaJZGUOYKhDoDRZwLLvLujAIwQxbY' \
-      -H 'Content-Type: application/json' \
-      -d '{
-        "title": "验证码小助手",
-		"message": "一个来自「少数派」的验证码\n205112",
-        "signature": "2025年8月4日 19:58",
-        "styles": {
-          "title": { "fontFamily": "ChillDuanSans", "fontSize": 30, "fontWeight": 700 },
-          "message": { "fontFamily": "FusionPixel12", "fontSize": 22, "lineHeight": 1.25 },
-          "signature": { "fontFamily": "ChillDuanSans", "fontSize": 16 }
-        }
-      }'
-    ```
-  </Tab>
-</Tabs>
+Enter a title, message, and signature in the Playground, and set `refreshNow` to `true`. For the title, use `ChillDuanSans` at size 30 and weight 700. For the message, use `FusionPixel12` at size 22 and line height 1.25. For the signature, use `ChillDuanSans` at size 16.
 
 3. Complex text with icon and link, **display immediately**
 
 <CustomCloudImage osSrc="dot/docs/3_1754310143662.png" alt="Actual effect" />
 
-<Tabs items={['cURL']}>
-  <Tab value="cURL">
-    ```bash
-    curl -X POST \
-		  https://dot.mindreset.tech/api/authV2/open/device/{{deviceId}}/text \
-      -H 'Authorization: Bearer dot_app_UlSpzXNEXhYZIAFakHLCkMVVBLbsBIWxaRMVaJZGUOYKhDoDRZwLLvLujAIwQxbY' \
-      -H 'Content-Type: application/json' \
-      -d '{
-        "title": "每日健康",
-        "message": "消耗卡路里：702千卡\n今日步数：4183步\n站立时间：62分钟",
-        "signature": "2025年8月4日 20:16",
-        "icon": "{{PNG Base64 icon data (max 1MB) or http(s) image URL}}",
-        "link": "x-apple-health://"
-      }'
-    ```
-  </Tab>
-</Tabs>
+Set `refreshNow` to `true` in the Playground. Enter PNG Base64 data or a public image URL in `icon`. Enter `x-apple-health://` in `link` to open the Health app on tap.
 
 4. Highly customized text or graphics
 
-<Link href="/docs/service/studio/api/image_api#%E5%8F%82%E8%80%83%E4%BD%BF%E7%94%A8">
+<Link href="/docs/service/open/personal/manage-device/content/settings/image_api">
 	Refer to the Image API section on text-as-image usage
 </Link>
 

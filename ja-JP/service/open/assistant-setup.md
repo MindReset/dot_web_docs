@@ -16,18 +16,36 @@ Dot について知りたいことがあれば、[Dot 公式ドキュメント](
 
 ## インストールして接続する
 
-1. macOS または Linux に Python 3.10 以降、Git、[pipx](https://github.com/pypa/pipx#install-pipx) を用意します。次のコマンドで GitHub から最新の正式リリースのタグを取得し、そのバージョンをインストールします。
+### プラグインまたは Agent Skills をインストールする
+
+プラグインや Agent Skills を追加すると、エージェントはドキュメントの検索、デバイスの操作、Canvas のレイアウト作成に関するガイドを参照できます。インストールに必要なファイルは GitHub リポジトリにあります。
+
+- **Marketplace からインストールする。** GitHub から Marketplace を追加できるクライアントでは、[Dot Assistant のリポジトリ](https://github.com/MindReset/dot_assistant)を追加し、Dot Assistant プラグインをインストールします。以下は Codex の例です。
+
+  ```bash
+  codex plugin marketplace add https://github.com/MindReset/dot_assistant.git
+  codex plugin add dot-assistant@mindreset-dot-assistant
+  ```
+
+- **ローカルから読み込む。** 下の `git clone` コマンドでリポジトリをクローンし、クライアントの手順に沿って `skills/` から必要な Agent Skills を読み込みます。ローカルファイルにアクセスできるエージェントは、対応する `SKILL.md` を直接読むこともできます。[クライアント別の導入方法](https://github.com/MindReset/dot_assistant/blob/main/docs/agent-support.md)
+
+### Dot アカウントを接続する
+
+デバイスの操作や組織のソフトウェアの管理には、リモート MCP 接続を直接設定できます。認証にローカルヘルパーを使う場合や、手元のコンピューターからアップロードする場合は、手順 1 でヘルパーをインストールします。クライアント自身が OAuth を処理する場合は、手順 3 で認証を設定できます。
+
+1. macOS または Linux に Python 3.10 以降、Git、[pipx](https://github.com/pypa/pipx#install-pipx) を用意します。リポジトリをクローンし、そのディレクトリで `dot-assistant` をインストールします。クローン済みの場合は、そのディレクトリで `pipx install` から実行します。
 
    ```bash
-   DOT_ASSISTANT_TAG=$(python3 -c 'import json, urllib.request; print(json.load(urllib.request.urlopen("https://api.github.com/repos/MindReset/dot_assistant/releases/latest", timeout=15))["tag_name"])') &&
-     pipx install --python python3 "git+https://github.com/MindReset/dot_assistant.git@${DOT_ASSISTANT_TAG}" &&
-     command -v dot-assistant &&
-     dot-assistant --help
+   git clone https://github.com/MindReset/dot_assistant.git &&
+     cd dot_assistant &&
+     pipx install --python python3 . &&
+     dot-assistant --help &&
+     command -v dot-assistant
    ```
 
-   古いバージョンを更新するには、`pipx install` に `--force` を追加します。コマンドが見つからない場合は、`pipx ensurepath` を実行し、新しいターミナルを開いてください。
+   ヘルパーを更新するには、クローンしたリポジトリを更新し、そのディレクトリで `pipx install --force --python python3 .` を実行します。インストール後にコマンドが見つからない場合は、`pipx ensurepath` を実行し、新しいターミナルを開いてください。
 
-2. 手元の対話型ターミナルで、選んだアカウントに対応するコマンドを実行します。画面の指示に従って Client ID と Secret を入力します。利用できるプロファイルがあれば再利用し、アカウントごとに異なる名前を使ってください。認証情報はチャットや MCP の設定ファイルに貼り付けないでください。
+2. ローカルヘルパーで認証する場合は、手元の対話型ターミナルで選んだアカウントに対応するコマンドを実行します。画面の指示に従って Client ID と Secret を入力します。利用できるプロファイルがあれば再利用し、アカウントごとに異なる名前を使ってください。認証情報はチャットや MCP の設定ファイルに貼り付けないでください。
 
    ```bash
    dot-assistant configure --profile personal --account personal

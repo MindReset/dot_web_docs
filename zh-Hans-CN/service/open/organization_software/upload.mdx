@@ -19,29 +19,7 @@ import { TypeTable } from 'src/shadcn/components/type-table';
 
 #### 1. 准备上传
 
-向 `POST /api/authV2/organization/software/upload` 发送 JSON。设备由软件项目的绑定决定。表单会从所选文件取得文件名、字节数和 SHA-256。
-
-下面的公测版请求包含一个 OTA 文件和三语发布说明。请使用实际的设备软件 ID 和文件数据。
-
-```json
-{
-  "firmwareId": "000000000000000000000101",
-  "version": "1.2.0-beta.1",
-  "status": "TESTING",
-  "artifacts": {
-    "ota": {
-      "name": "desk-clock-1.2.0-beta.1.bin",
-      "size": 1176976,
-      "sha256": "a4b13eb3a234a0446faeed2e1d07a22f52bf06b40b00e22f219e15211eed6b07"
-    }
-  },
-  "releaseNotes": {
-    "zh-Hans-CN": "提高时钟画面的刷新稳定性。",
-    "en-US": "Improves the reliability of clock display refreshes.",
-    "ja-JP": "時計表示の更新を安定させました。"
-  }
-}
-```
+在下方 Playground 填写实际的设备软件 ID，选择公测渠道，输入版本号并选取 OTA 文件。软件项目决定适用的设备。表单会读取文件名和字节数，并计算 SHA-256。发布说明可按语言填写。
 
 <ApiPlayground
   endpoint="/api/authV2/organization/software/upload"

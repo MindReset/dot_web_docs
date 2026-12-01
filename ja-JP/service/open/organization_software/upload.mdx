@@ -19,29 +19,7 @@ Dot. のウェブサイトで `Field Lab` の「ソフトウェア」を開き�
 
 #### 1. アップロードを準備する
 
-`POST /api/authV2/organization/software/upload` に JSON を送信します。対象のデバイスはプロジェクトの紐付けで決まります。フォームは選んだファイルの名前、バイト数、SHA-256 を取得します。
-
-以下の公開テスト版のリクエストには、OTA ファイル一つと 3 言語のリリースノートが含まれます。実際のデバイスソフトウェア ID とファイル情報を使用してください。
-
-```json
-{
-  "firmwareId": "000000000000000000000101",
-  "version": "1.2.0-beta.1",
-  "status": "TESTING",
-  "artifacts": {
-    "ota": {
-      "name": "desk-clock-1.2.0-beta.1.bin",
-      "size": 1176976,
-      "sha256": "a4b13eb3a234a0446faeed2e1d07a22f52bf06b40b00e22f219e15211eed6b07"
-    }
-  },
-  "releaseNotes": {
-    "zh-Hans-CN": "提高时钟画面的刷新稳定性。",
-    "en-US": "Improves the reliability of clock display refreshes.",
-    "ja-JP": "時計表示の更新を安定させました。"
-  }
-}
-```
+下の Playground にデバイスソフトウェア ID を入力し、公開テストのチャネルを選びます。バージョンを入力して OTA ファイルを選んでください。対象デバイスはプロジェクトで決まります。フォームはファイル名とバイト数を読み取り、SHA-256 を計算します。リリースノートは言語ごとに入力できます。
 
 <ApiPlayground
   endpoint="/api/authV2/organization/software/upload"

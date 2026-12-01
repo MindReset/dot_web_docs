@@ -65,25 +65,9 @@ AI 可以把设备列表和状态带回对话。选定设备后，你可以接�
 
 ## Agent Skill 安装
 
-如果你的 AI 助手支持 Agent Skill，可以用以下命令安装。各客户端的安装方式见[接入说明](https://github.com/MindReset/dot_assistant/blob/main/docs/agent-support.md)。
+支持从 GitHub 添加 Marketplace 的客户端，可以直接添加 [Dot 助手仓库](https://github.com/MindReset/dot_assistant)并安装插件。手动安装时，先克隆仓库，再按客户端的方式从 `skills/` 导入需要的 Agent Skills。
 
-可以一次安装 Dot 助手的 Agent Skills。
-
-```bash
-npx skills add https://github.com/MindReset/dot_assistant.git
-```
-
-仅安装设备交互能力：
-
-```bash
-npx skills add https://github.com/MindReset/dot_assistant.git --skill dot-device-openapi
-```
-
-仅安装 Canvas 设计能力：
-
-```bash
-npx skills add https://github.com/MindReset/dot_assistant.git --skill dot-canvas-designer
-```
+[查看安装与连接步骤](/docs/service/open/assistant-setup)
 
 ## OpenAPI 集成
 

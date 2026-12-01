@@ -5,31 +5,35 @@ description: Read TXT and EPUB on Read Pico, adjust fonts and spacing, and trans
 
 Thank you to Malus / 百变逗比i for providing a system for Read Pico.
 
+<Callout type="info" title="Install directly on this website">
+
+You can open the AuraReader installer [here](/product/read#system-aurareader) to choose a version and install it over USB.
+
+</Callout>
+
 ## Before you start
 
 Prepare a sufficiently charged Read Pico, a computer running desktop Chrome or Edge, and a USB-C data cable. Close other webpages, flashing tools, or terminals using the device's serial port.
 
-Prepare a microSD card, up to 512 GB, formatted as FAT32.
+Prepare a microSD card, up to 512 GB, formatted as FAT32. Installation replaces the current system and may clear device settings and data. Save anything you want to keep first.
+
+## Install through this website
 
 <Steps>
 <Step>
 
-### Open the website and connect
+### Open the installer and choose a version
 
-Visit the [AuraReader website](https://aurareader.cn/) and go to the [flashing section](https://aurareader.cn/#flasher). Click **选择 AuraReader 设备** (Select AuraReader device) and select Read Pico's serial port in the browser picker.
-
-Choose the **AuraReader** reading system. Check the page for its current version; **小纸 Pico 官方演示 Demo** (Read Pico official demo) is a separate option.
+Select **AuraReader** on the [Read Pico product page](/product/read#system-aurareader) and choose a release channel. If you select **Public testing**, read the notice and click **Continue to beta versions**. Choose a version and read its release notes.
 
 </Step>
 <Step>
 
-### Confirm data handling and flash
+### Connect and install
 
-In **数据处理** (Data handling), keep the default **完整覆盖** (Full overwrite), or choose **先擦除再写入** (Erase before writing) if needed. Both write a full image and overwrite internal device data. Standard flashing does not access the microSD card.
+Connect Read Pico with a USB data cable and turn it on. Click **Connect Device**, then select Read Pico in the browser’s serial-port dialog.
 
-Continue to **确认执行** (Confirm execution). Check the system, device, and data handling choice, select the confirmation checkbox, and start writing. The page shows connection, environment checks, writing, data verification, and completion.
-
-Keep USB connected and the page open. Do not unplug the cable, close the tab, or let your computer sleep. Wait for completion and follow the page's restart instructions.
+Click the **Install** button for your chosen version, read the confirmation, and click **Install system** to start. Keep USB connected, the page open, and the computer awake until writing finishes. Wait for the device to restart, or restart it manually if prompted.
 
 </Step>
 <Step>
@@ -38,10 +42,14 @@ Keep USB connected and the page open. Do not unplug the cable, close the tab, or
 
 Copy TXT or EPUB files into the card's library directory, rescan on the device, and open a book.
 
-Alternatively, open Wi-Fi book transfer in Settings. Connect your phone or computer to the same network as the device, then visit the address shown on its screen to upload books. Exit transfer mode when finished to update the library. See the [website guide](https://aurareader.cn/#guide) for more details.
+Alternatively, open Wi-Fi book transfer in Settings. Connect your phone or computer to the same network as the device, then visit the address shown on its screen to upload books. Exit transfer mode when finished to update the library.
 
 </Step>
 </Steps>
+
+## Usage guide
+
+See the [AuraReader website](https://aurareader.cn/#guide) for the usage guide.
 
 ## Installation and usage help
 

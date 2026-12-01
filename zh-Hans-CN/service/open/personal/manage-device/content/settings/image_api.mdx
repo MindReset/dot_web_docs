@@ -3,7 +3,6 @@ title: 控制图像内容
 ---
 
 import Link from 'fumadocs-core/link';
-import { Tab, Tabs } from 'fumadocs-ui/components/tabs';
 import { ApiPlayground } from 'src/shadcn/components/api-playground';
 import { TypeTable } from 'src/shadcn/components/type-table';
 
@@ -145,26 +144,9 @@ import { TypeTable } from 'src/shadcn/components/type-table';
 
 #### 更新固定列表中的内容
 
-先查询固定列表，从返回数组中找到 `IMAGE_API` 内容，并将它的 `key` 作为 `taskKey`：
+在[列出设备内容](/docs/service/open/personal/manage-device/content/list)的 Playground 中选择设备和固定列表，找到 `contentId` 为 `mindreset.image_api` 的条目，复制它的 `taskKey`。
 
-```bash
-curl 'https://dot.mindreset.tech/api/authV2/open/device/{{deviceId}}/fixed/list' \
-  -H 'Authorization: Bearer dot_app_{{apiKey}}'
-```
-
-再调用同一接口，在请求顶层传入 `taskType: "fixed"` 和该 `taskKey`。以下请求只保存内容，`refreshNow: true` 不会提前显示或刷新固定内容：
-
-```bash
-curl -X POST 'https://dot.mindreset.tech/api/authV2/open/device/{{deviceId}}/image' \
-  -H 'Authorization: Bearer dot_app_{{apiKey}}' \
-  -H 'Content-Type: application/json' \
-  -d '{
-  "taskType": "fixed",
-  "taskKey": "{{taskKey}}",
-  "refreshNow": true,
-  "image": "https://placehold.co/600x400/png"
-}'
-```
+回到本页 Playground，选择同一设备和固定列表（`taskType: "fixed"`），填入 `taskKey` 和要更新的内容。保存后，设备按原定排程显示。`refreshNow` 只对循环列表生效。
 
 ### 响应示例
 
@@ -287,42 +269,13 @@ curl -X POST 'https://dot.mindreset.tech/api/authV2/open/device/{{deviceId}}/ima
 
 <CustomCloudImage osSrc="dot/docs/%E9%98%B4%E5%BD%B1_1754129505817.png" alt="实际效果" />
 
-<Tabs items={['cURL']}>
-  <Tab value="cURL">
-    ```bash
-    curl -X POST \
-		  https://dot.mindreset.tech/api/authV2/open/device/{{deviceId}}/image \
-      -H 'Authorization: Bearer dot_app_UlSpzXNEXhYZIAFakHLCkMVVBLbsBIWxaRMVaJZGUOYKhDoDRZwLLvLujAIwQxbY' \
-      -H 'Content-Type: application/json' \
-      -d '{
-        "refreshNow": false,
-        "image": "{{PNG Base64 图像数据（最大 3MB）或 http(s) 图片 URL}}",
-        "link": "https://dot.mindreset.tech",
-        "border": 0
-      }'
-    ```
-  </Tab>
-</Tabs>
+在 Playground 的 `image` 中填写图片地址或 PNG Base64 数据，将 `refreshNow` 设为 `false`，`border` 设为 `0`（白色）。如需添加碰一碰跳转，填写 `link`。
 
 2. 复杂图像
 
 <CustomCloudImage osSrc="dot/docs/%E9%98%B4%E5%BD%B14_1754130316522.png" alt="实际效果" />
 
-<Tabs items={['cURL']}>
-  <Tab value="cURL">
-    ```bash
-    curl -X POST \
-		  https://dot.mindreset.tech/api/authV2/open/device/{{deviceId}}/image \
-      -H 'Authorization: Bearer dot_app_UlSpzXNEXhYZIAFakHLCkMVVBLbsBIWxaRMVaJZGUOYKhDoDRZwLLvLujAIwQxbY' \
-      -H 'Content-Type: application/json' \
-      -d '{
-        "image": "{{PNG Base64 图像数据（最大 3MB）或 http(s) 图片 URL}}",
-        "link": "https://dot.mindreset.tech",
-        "border": 1
-      }'
-    ```
-  </Tab>
-</Tabs>
+在 Playground 的 `image` 中填写图片地址或 PNG Base64 数据，将 `border` 设为 `1`（黑色）。
 
 3. 文本图像
 
@@ -330,22 +283,7 @@ curl -X POST 'https://dot.mindreset.tech/api/authV2/open/device/{{deviceId}}/ima
 
 <CustomCloudImage osSrc="dot/docs/%E9%98%B4%E5%BD%B13_1754130631116.png" alt="实际效果" />
 
-<Tabs items={['cURL']}>
-  <Tab value="cURL">
-    ```bash
-    curl -X POST \
-		  https://dot.mindreset.tech/api/authV2/open/device/{{deviceId}}/image \
-      -H 'Authorization: Bearer dot_app_UlSpzXNEXhYZIAFakHLCkMVVBLbsBIWxaRMVaJZGUOYKhDoDRZwLLvLujAIwQxbY' \
-      -H 'Content-Type: application/json' \
-      -d '{
-        "image": "{{PNG Base64 图像数据（最大 3MB）或 http(s) 图片 URL}}",
-        "link": "https://dot.mindreset.tech",
-        "border": 0,
-        "ditherType": "NONE"
-      }'
-    ```
-  </Tab>
-</Tabs>
+在 Playground 的 `image` 中填写生成的 PNG 地址或 Base64 数据，将 `ditherType` 设为 `NONE`，让文字边缘更清晰。
 
 ### 图像抖动
 
@@ -361,22 +299,7 @@ curl -X POST 'https://dot.mindreset.tech/api/authV2/open/device/{{deviceId}}/ima
 
 <CustomCloudImage osSrc="dot/docs/%E9%98%B4%E5%BD%B1-1_1755604439407.png" alt="实际效果" />
 
-<Tabs items={['cURL']}>
-  <Tab value="cURL">
-    ```bash
-    curl -X POST \
-		  https://dot.mindreset.tech/api/authV2/open/device/{{deviceId}}/image \
-      -H 'Authorization: Bearer dot_app_UlSpzXNEXhYZIAFakHLCkMVVBLbsBIWxaRMVaJZGUOYKhDoDRZwLLvLujAIwQxbY' \
-      -H 'Content-Type: application/json' \
-      -d '{
-        "image": "{{PNG Base64 图像数据（最大 3MB）或 http(s) 图片 URL}}",
-        "link": "https://dot.mindreset.tech",
-        "border": 0,
-        "ditherType": "DIFFUSION"
-      }'
-    ```
-  </Tab>
-</Tabs>
+在 Playground 将 `ditherType` 设为 `DIFFUSION`，`ditherKernel` 设为默认的 `FLOYD_STEINBERG`。
 
 ###### 不同的误差扩散算法
 
@@ -435,22 +358,7 @@ curl -X POST 'https://dot.mindreset.tech/api/authV2/open/device/{{deviceId}}/ima
 
 <CustomCloudImage osSrc="dot/docs/%E9%98%B4%E5%BD%B1-2_1755604633182.png" alt="实际效果" />
 
-<Tabs items={['cURL']}>
-  <Tab value="cURL">
-    ```bash
-    curl -X POST \
-		  https://dot.mindreset.tech/api/authV2/open/device/{{deviceId}}/image \
-      -H 'Authorization: Bearer dot_app_UlSpzXNEXhYZIAFakHLCkMVVBLbsBIWxaRMVaJZGUOYKhDoDRZwLLvLujAIwQxbY' \
-      -H 'Content-Type: application/json' \
-      -d '{
-        "image": "{{PNG Base64 图像数据（最大 3MB）或 http(s) 图片 URL}}",
-        "link": "https://dot.mindreset.tech",
-        "border": 0,
-        "ditherType": "ORDERED"
-      }'
-    ```
-  </Tab>
-</Tabs>
+在 Playground 将 `ditherType` 设为 `ORDERED`。
 
 #### 关闭图像抖动
 
@@ -458,19 +366,4 @@ curl -X POST 'https://dot.mindreset.tech/api/authV2/open/device/{{deviceId}}/ima
 
 <CustomCloudImage osSrc="dot/docs/%E9%98%B4%E5%BD%B1_1755604287570.png" alt="实际效果" />
 
-<Tabs items={['cURL']}>
-  <Tab value="cURL">
-    ```bash
-    curl -X POST \
-		  https://dot.mindreset.tech/api/authV2/open/device/{{deviceId}}/image \
-      -H 'Authorization: Bearer dot_app_UlSpzXNEXhYZIAFakHLCkMVVBLbsBIWxaRMVaJZGUOYKhDoDRZwLLvLujAIwQxbY' \
-      -H 'Content-Type: application/json' \
-      -d '{
-        "image": "{{PNG Base64 图像数据（最大 3MB）或 http(s) 图片 URL}}",
-        "link": "https://dot.mindreset.tech",
-        "border": 0,
-        "ditherType": "NONE"
-      }'
-    ```
-  </Tab>
-</Tabs>
+在 Playground 将 `ditherType` 设为 `NONE`。

@@ -3,7 +3,6 @@ title: Control Image Content
 ---
 
 import Link from 'fumadocs-core/link';
-import { Tab, Tabs } from 'fumadocs-ui/components/tabs';
 import { ApiPlayground } from 'src/shadcn/components/api-playground';
 import { TypeTable } from 'src/shadcn/components/type-table';
 
@@ -145,26 +144,9 @@ Each device accepts one immediate refresh request every 2 seconds. If you receiv
 
 #### Update content in the fixed list
 
-Query the fixed list, find the `IMAGE_API` item in the response, and use its `key` as `taskKey`:
+In the [List device content](/docs/service/open/personal/manage-device/content/list) Playground, select the device and its fixed list. Find the item with `contentId` set to `mindreset.image_api` and copy its `taskKey`.
 
-```bash
-curl 'https://dot.mindreset.tech/api/authV2/open/device/{{deviceId}}/fixed/list' \
-  -H 'Authorization: Bearer dot_app_{{apiKey}}'
-```
-
-Call the same write endpoint with `taskType: "fixed"` and that `taskKey` at the top level. This request only saves the content; `refreshNow: true` does not display or refresh fixed content early:
-
-```bash
-curl -X POST 'https://dot.mindreset.tech/api/authV2/open/device/{{deviceId}}/image' \
-  -H 'Authorization: Bearer dot_app_{{apiKey}}' \
-  -H 'Content-Type: application/json' \
-  -d '{
-  "taskType": "fixed",
-  "taskKey": "{{taskKey}}",
-  "refreshNow": true,
-  "image": "https://placehold.co/600x400/png"
-}'
-```
+In the Playground on this page, select the same device and the fixed list (`taskType: "fixed"`). Enter the `taskKey` and the new content. The device shows the saved content at the next scheduled refresh. `refreshNow` applies only to the loop list.
 
 ### Response Example
 
@@ -287,42 +269,13 @@ The endpoint uses the HTTP status code to indicate the request result. The JSON 
 
 <CustomCloudImage osSrc="dot/docs/%E9%98%B4%E5%BD%B1_1754129505817.png" alt="Actual effect" />
 
-<Tabs items={['cURL']}>
-  <Tab value="cURL">
-    ```bash
-    curl -X POST \
-		  https://dot.mindreset.tech/api/authV2/open/device/{{deviceId}}/image \
-      -H 'Authorization: Bearer dot_app_UlSpzXNEXhYZIAFakHLCkMVVBLbsBIWxaRMVaJZGUOYKhDoDRZwLLvLujAIwQxbY' \
-      -H 'Content-Type: application/json' \
-      -d '{
-        "refreshNow": false,
-        "image": "{{PNG Base64 image data (max 3MB) or http(s) image URL}}",
-        "link": "https://dot.mindreset.tech",
-        "border": 0
-      }'
-    ```
-  </Tab>
-</Tabs>
+Enter an image URL or PNG Base64 data in `image` in the Playground. Set `refreshNow` to `false` and `border` to `0` (white). To add a tap link, fill in `link`.
 
 2. Complex image
 
 <CustomCloudImage osSrc="dot/docs/%E9%98%B4%E5%BD%B14_1754130316522.png" alt="Actual effect" />
 
-<Tabs items={['cURL']}>
-  <Tab value="cURL">
-    ```bash
-    curl -X POST \
-		  https://dot.mindreset.tech/api/authV2/open/device/{{deviceId}}/image \
-      -H 'Authorization: Bearer dot_app_UlSpzXNEXhYZIAFakHLCkMVVBLbsBIWxaRMVaJZGUOYKhDoDRZwLLvLujAIwQxbY' \
-      -H 'Content-Type: application/json' \
-      -d '{
-        "image": "{{PNG Base64 image data (max 3MB) or http(s) image URL}}",
-        "link": "https://dot.mindreset.tech",
-        "border": 1
-      }'
-    ```
-  </Tab>
-</Tabs>
+Enter an image URL or PNG Base64 data in `image` in the Playground and set `border` to `1` (black).
 
 3. Text image
 
@@ -330,22 +283,7 @@ Use common image tools (e.g., Figma, Sketch, Adobe Photoshop) to convert text to
 
 <CustomCloudImage osSrc="dot/docs/%E9%98%B4%E5%BD%B13_1754130631116.png" alt="Actual effect" />
 
-<Tabs items={['cURL']}>
-  <Tab value="cURL">
-    ```bash
-    curl -X POST \
-		  https://dot.mindreset.tech/api/authV2/open/device/{{deviceId}}/image \
-      -H 'Authorization: Bearer dot_app_UlSpzXNEXhYZIAFakHLCkMVVBLbsBIWxaRMVaJZGUOYKhDoDRZwLLvLujAIwQxbY' \
-      -H 'Content-Type: application/json' \
-      -d '{
-        "image": "{{PNG Base64 image data (max 3MB) or http(s) image URL}}",
-        "link": "https://dot.mindreset.tech",
-        "border": 0,
-        "ditherType": "NONE"
-      }'
-    ```
-  </Tab>
-</Tabs>
+Enter the generated PNG URL or Base64 data in `image` in the Playground and set `ditherType` to `NONE` for sharper text.
 
 ### Image Dithering
 
@@ -361,22 +299,7 @@ Error diffusion distributes each pixel’s quantization error to neighboring pix
 
 <CustomCloudImage osSrc="dot/docs/%E9%98%B4%E5%BD%B1-1_1755604439407.png" alt="Actual effect" />
 
-<Tabs items={['cURL']}>
-  <Tab value="cURL">
-    ```bash
-    curl -X POST \
-		  https://dot.mindreset.tech/api/authV2/open/device/{{deviceId}}/image \
-      -H 'Authorization: Bearer dot_app_UlSpzXNEXhYZIAFakHLCkMVVBLbsBIWxaRMVaJZGUOYKhDoDRZwLLvLujAIwQxbY' \
-      -H 'Content-Type: application/json' \
-      -d '{
-        "image": "{{PNG Base64 image data (max 3MB) or http(s) image URL}}",
-        "link": "https://dot.mindreset.tech",
-        "border": 0,
-        "ditherType": "DIFFUSION"
-      }'
-    ```
-  </Tab>
-</Tabs>
+In the Playground, set `ditherType` to `DIFFUSION` and use the default `ditherKernel`, `FLOYD_STEINBERG`.
 
 ###### Supported Error-Diffusion Kernels
 
@@ -435,22 +358,7 @@ Ordered dithering applies a fixed, periodic threshold matrix to image pixels, un
 
 <CustomCloudImage osSrc="dot/docs/%E9%98%B4%E5%BD%B1-2_1755604633182.png" alt="Actual effect" />
 
-<Tabs items={['cURL']}>
-  <Tab value="cURL">
-    ```bash
-    curl -X POST \
-		  https://dot.mindreset.tech/api/authV2/open/device/{{deviceId}}/image \
-      -H 'Authorization: Bearer dot_app_UlSpzXNEXhYZIAFakHLCkMVVBLbsBIWxaRMVaJZGUOYKhDoDRZwLLvLujAIwQxbY' \
-      -H 'Content-Type: application/json' \
-      -d '{
-        "image": "{{PNG Base64 image data (max 3MB) or http(s) image URL}}",
-        "link": "https://dot.mindreset.tech",
-        "border": 0,
-        "ditherType": "ORDERED"
-      }'
-    ```
-  </Tab>
-</Tabs>
+In the Playground, set `ditherType` to `ORDERED`.
 
 #### Disable Dithering
 
@@ -458,19 +366,4 @@ If you primarily display text images via the Image API, we recommend disabling d
 
 <CustomCloudImage osSrc="dot/docs/%E9%98%B4%E5%BD%B1_1755604287570.png" alt="Actual effect" />
 
-<Tabs items={['cURL']}>
-  <Tab value="cURL">
-    ```bash
-    curl -X POST \
-		  https://dot.mindreset.tech/api/authV2/open/device/{{deviceId}}/image \
-      -H 'Authorization: Bearer dot_app_UlSpzXNEXhYZIAFakHLCkMVVBLbsBIWxaRMVaJZGUOYKhDoDRZwLLvLujAIwQxbY' \
-      -H 'Content-Type: application/json' \
-      -d '{
-        "image": "{{PNG Base64 image data (max 3MB) or http(s) image URL}}",
-        "link": "https://dot.mindreset.tech",
-        "border": 0,
-        "ditherType": "NONE"
-      }'
-    ```
-  </Tab>
-</Tabs>
+In the Playground, set `ditherType` to `NONE`.
