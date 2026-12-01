@@ -8,10 +8,10 @@ Read Pico 向けにシステムを提供してくださった [bidabrain](https:
 
 TreaderOS は Read Pico 向けの組み込み型オープンアプリシステムです。本棚、漫画、番茄小説、WeRead、小紅書、Weibo などの機能を、個別のアプリとして追加、更新、削除できます。
 
-番茄小説、WeRead、小紅書、Weibo、X、WEBTOON などのオンラインアプリには、自分で構築するホストサービスが必要です。NAS やプライベートサーバーを持つ方に適しており、端末はそのホストから内容を同期します。
+番茄小説、WeRead、小紅書、Weibo、X、WEBTOON などのオンラインアプリには、自分で用意するホストサービスが必要です。NAS などの常時稼働するマシンに Docker で構築するか、それがない場合は Android スマートフォン（64 ビット ARM、Android 8 以降）に TreaderOS ホストアプリを入れ、スマートフォンのテザリングに Read Pico を接続します。端末はそのホストから内容を同期します。
 
 <figure className="mx-auto w-full max-w-xl">
-  <img src="https://raw.githubusercontent.com/bidabrain/treaderos/2197c067e89cde8e7772bdfce9d82dc78abc4f1d/docs/images/showcase/poster.webp" alt="TreaderOS のポスター：Read Pico のオープンなアプリシステム。3 台のデバイスにホーム画面、本棚、読書画面を表示" width="1200" height="1300" loading="lazy" className="m-0 h-auto w-full rounded-lg border" />
+  <img src="https://raw.githubusercontent.com/bidabrain/treaderos/049d99b32621db886cd1c8ba4450d589bd046bd1/site/img/poster-en.webp" alt="TreaderOS のポスター：電子ペーパー端末のためのオープンなアプリシステム。ホストは NAS または Android スマートフォンで動作し、NAS、本棚を表示した Read Pico、ホストアプリを動かすスマートフォンを表示" width="1200" height="1300" loading="lazy" className="m-0 h-auto w-full rounded-lg border" />
 </figure>
 
 ## はじめる前に
@@ -49,7 +49,7 @@ USB 接続とページを保ち、パソコンをスリープさせずに完了�
 
 準備したカードを挿入して電源を入れると、標準アプリが自動でインストールされます。本棚、漫画、ギャラリー、To-do、ファイル管理から使い始められます。
 
-オンラインアプリを使う場合は、プロジェクトの[ホスト構築ガイド](https://github.com/bidabrain/treaderos/blob/main/host/README.md)に従い、NAS または Docker を使えるマシンにホストを用意します。端末の「设置 → 宿主」（設定 → ホスト）にアドレスを入力してペアリングしてください。ホストの管理画面で承認し、アプリのパッケージをアップロードしてから、端末でアプリを同期します。
+オンラインアプリを使う場合は、先にホストを用意します。NAS または Docker を使えるマシンでは [NAS 向けガイド](https://bidabrain.github.io/treaderos/host.html)、ない場合は [Android ホストのガイド](https://bidabrain.github.io/treaderos/android.html)に従ってスマートフォンにホストアプリを入れます。端末の「设置 → 宿主」（設定 → ホスト）にアドレスを入力してペアリングしてください。ホストの管理画面で承認し、アプリのパッケージをアップロードしてから、端末でアプリを同期します。
 
 </Step>
 </Steps>
@@ -62,7 +62,7 @@ USB 接続とページを保ち、パソコンをスリープさせずに完了�
 
 ### 自分のホストで内容を同期する
 
-ホストは NAS や Docker を使えるマシン上で動作します。オンラインの内容の取得、電子ペーパーに合う画像のグレースケール化とサイズ調整を行い、アプリのパッケージやキャッシュ済みの内容を端末に渡します。「設定 → ホスト」でアドレスを入力してペアリングします。
+ホストは NAS や Docker を使えるマシン上で Docker により動作するほか、Android スマートフォン上の TreaderOS ホストアプリとしても動作します（小説ダウンローダーを内蔵し、ログインが必要なサイトにはスマートフォン上でログインします）。オンラインの内容の取得、電子ペーパーに合う画像のグレースケール化とサイズ調整を行い、アプリのパッケージやキャッシュ済みの内容を端末に渡します。「設定 → ホスト」でアドレスを入力してペアリングします。
 
 ### キーと表示設定
 
@@ -78,7 +78,7 @@ USB 接続とページを保ち、パソコンをスリープさせずに完了�
 
 ## 現在の制限
 
-- オンラインアプリには、自分で構築したホストが必要です。構築方法はプロジェクトのガイドをご覧ください。
+- オンラインアプリにはホストが必要です（NAS 上の Docker、または Android スマートフォン）。Android ホストにはリモート画面と外部アクセス用トンネルがなく、X へのログインは Cookie の取り込みのみです。
 - 端末の画面表示は現在、中国語のみです。
 - 番茄小説、WeRead、小紅書、Weibo、X、WEBTOON とは関係のないサードパーティ製システムです。
 

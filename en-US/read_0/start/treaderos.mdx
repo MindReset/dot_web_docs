@@ -8,10 +8,10 @@ Thank you to [bidabrain](https://github.com/bidabrain) for providing a system fo
 
 TreaderOS is an embedded open app system for Read Pico. The bookshelf, comics, Tomato, WeRead, Xiaohongshu, Weibo, and other features are separate apps that you can install, update, and remove individually.
 
-Online apps such as Tomato, WeRead, Xiaohongshu, Weibo, X, and WEBTOON require a host service that you deploy yourself. This makes TreaderOS suitable for users with a NAS or private server. The device syncs content from that host.
+Online apps such as Tomato, WeRead, Xiaohongshu, Weibo, X, and WEBTOON require a host service that you run yourself: deploy it with Docker on a NAS or another always-on machine, or, without one, install the TreaderOS host app on an Android phone (64-bit ARM, Android 8 or later) and let Read Pico join the phone's hotspot. The device syncs content from that host.
 
 <figure className="mx-auto w-full max-w-xl">
-  <img src="https://raw.githubusercontent.com/bidabrain/treaderos/2197c067e89cde8e7772bdfce9d82dc78abc4f1d/docs/images/showcase/poster.webp" alt="TreaderOS poster: an open app system for Read Pico, with three devices showing the launcher, the bookshelf and the reader" width="1200" height="1300" loading="lazy" className="m-0 h-auto w-full rounded-lg border" />
+  <img src="https://raw.githubusercontent.com/bidabrain/treaderos/049d99b32621db886cd1c8ba4450d589bd046bd1/site/img/poster-en.webp" alt="TreaderOS poster: an open app system for your e-ink reader, with the host on a NAS or an Android phone; it shows a NAS, Read Pico on the bookshelf and a phone running the host app" width="1200" height="1300" loading="lazy" className="m-0 h-auto w-full rounded-lg border" />
 </figure>
 
 ## Before you start
@@ -49,7 +49,7 @@ Keep USB connected, the page open, and the computer awake until the completion m
 
 Insert the prepared card and turn on the device. The bundled apps install automatically. You can start with Bookshelf, Comics, Gallery, To-do, or Files.
 
-To use online apps, follow the project's [host deployment guide](https://github.com/bidabrain/treaderos/blob/main/host/README.md) on a NAS or another machine that supports Docker. Enter the address under 设置 → 宿主 (Settings → Host) on the device and pair it. Approve the request in the host panel, upload app packages, and sync apps on the device.
+To use online apps, set up a host first: on a NAS or another machine that supports Docker, follow the [NAS guide](https://bidabrain.github.io/treaderos/host.html); without one, follow the [Android host guide](https://bidabrain.github.io/treaderos/android.html) to install the host app on an Android phone. Enter the address under 设置 → 宿主 (Settings → Host) on the device and pair it. Approve the request in the host panel, upload app packages, and sync apps on the device.
 
 </Step>
 </Steps>
@@ -62,7 +62,7 @@ Bundled apps include Bookshelf (TXT and EPUB), Comics (CBZ), Gallery, To-do, and
 
 ### Self-hosting and content sync
 
-The host runs on a NAS or any machine that supports Docker. It fetches online content, converts images to grayscale and sizes suitable for e-paper, and supplies app packages and cached content to the device. Enter its address and pair it under Settings → Host.
+The host runs with Docker on a NAS or any machine that supports Docker, or as the TreaderOS host app on an Android phone (with a built-in novel downloader; sites that need a sign-in are signed in to on the phone). It fetches online content, converts images to grayscale and sizes suitable for e-paper, and supplies app packages and cached content to the device. Enter its address and pair it under Settings → Host.
 
 ### Keys and display settings
 
@@ -78,7 +78,7 @@ For later updates, drag the upgrade image (`-upgrade.bin`) into the same page an
 
 ## Known limitations
 
-- Online apps require a host that you deploy yourself. See the project's deployment guide.
+- Online apps require a host: Docker on a NAS, or an Android phone. The Android host has no remote screen or outside-access tunnel, and X signs in there only by importing cookies.
 - The device interface is currently available only in Chinese.
 - This is a third-party system with no affiliation to Tomato, WeRead, Xiaohongshu, Weibo, X, or WEBTOON.
 
