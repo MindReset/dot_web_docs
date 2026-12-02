@@ -1,0 +1,28 @@
+---
+title: BrightWeb ePulse: a campus information terminal for Quote/0
+description: Turn Quote/0 into an electronic timetable, personal name card, clock, and daily countdown, with courses and settings synchronized from an iPhone over Bluetooth.
+---
+
+BrightWeb ePulse is a campus information terminal designed for Quote/0. It combines companion device software with an iOS app to place an electronic timetable, personal name card, clock, and daily countdown on the e-paper display for persistent use on a desk, in a dorm, or at an event.
+
+### Features
+
+- **Live class status**: Shows the current class, the next class, and a countdown to the beginning or end of a lesson based on the configured timetable
+- **Weekly timetable**: Stores and displays Monday-to-Friday courses on Quote/0 and keeps the most recently completed timetable available after the phone disconnects
+- **Personal name card**: Displays a class, name, or custom identity so the device can also serve as a desktop nameplate
+- **Clock and daily countdown**: Shows the date, time, and remaining time in the day, and calibrates the device clock from the iPhone during synchronization
+- **iPhone Bluetooth sync**: Uses a SwiftUI client to edit courses, lesson times, and display settings, then transfers them directly to a nearby Quote/0
+- **Local-first data flow**: Keeps timetable data and settings on the iPhone and Quote/0; Bluetooth synchronization does not pass through a project server
+- **E-paper interface**: Organizes information for Quote/0's 296 × 152 monochrome display and supports custom break screens and scheduled sleep-hour content
+
+### How it works
+
+Install the companion device software on Quote/0, enter the timetable and lesson times in the iPhone app, and connect to the device. Synchronization writes the timetable, current time, and display settings to Quote/0. After the transfer completes, Bluetooth can be disconnected and the device continues to show the saved data independently.
+
+<Callout type="warn" title="Third-party device software">
+  BrightWeb ePulse replaces the original Quote/0 device software. Back up the device Flash first and confirm that the target model and display revision match. Keep power stable while flashing and synchronizing. To restore the original system, use the saved backup or the official recovery method.
+</Callout>
+
+<Callout type="info" title="Release status">
+  This entry currently documents the project and its real-world workflow. Public source code, device software downloads, and an iOS app download are not currently provided.
+</Callout>
