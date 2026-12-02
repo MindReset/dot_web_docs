@@ -20,7 +20,9 @@ if-ink OS は [kiikoread](/docs/read_0/start/kiikoread) をベースに開発さ
 
 ### 公式サイトを開く
 
-パソコンの Chrome または Edge で [if-ink OS 公式サイト](https://yiifanrecyclable.github.io/if-ink-OS/)を開き、[Web 書き込みページ](https://yiifanrecyclable.github.io/if-ink-OS/#install)に進みます。
+パソコンの Chrome または Edge で [if-ink OS 公式サイト](https://ifink.revcloud.top/)を開き、[Web 書き込みページ](https://ifink.revcloud.top/install/)に進みます。
+
+[GitHub Pages のミラーサイト](https://yiifanrecyclable.github.io/if-ink-OS/)でも、プロジェクトの情報とインストール手順を確認できます。
 
 </Step>
 <Step>
@@ -47,10 +49,10 @@ microSD カードの `books` に EPUB と TXT、`markdown` に Markdown、`fonts
 
 ### ホームとカスタマイズ
 
-ホームのバナー背景、日付、文字を変更できます。読書記録のヒートマップ、日別・週別の読書時間、左右に分かれた最近読んだ本が表示されます。システムの文字サイズやフォントを調整し、ロック画面の壁紙を順番に切り替えることもできます。
+ホームのバナー背景、日付、文字を変更できます。読書記録のヒートマップ、日別・週別の読書時間、左右に分けて表示される最近読んだ書籍と文書が表示されます。システムの文字サイズやフォントを調整し、ロック画面の壁紙を順番に切り替えることもできます。
 
 <figure className="mx-auto w-full max-w-xs">
-  <img src="https://raw.githubusercontent.com/yiifanrecyclable/if-ink-OS/c7a07375929a8e0431ca377d3d13f8e0d55da026/docs/images/showcase/home.webp" alt="if-ink OS のホーム。カスタムバナー、読書記録のヒートマップ、左右に分かれた最近読んだ本を表示" width="1200" height="1200" loading="lazy" className="m-0 h-auto w-full rounded-lg border" />
+  <img src="https://raw.githubusercontent.com/yiifanrecyclable/if-ink-OS/0d398108f186f8311026967cd160d8612bc31266/docs/images/features/home.webp" alt="if-ink OS のホーム。カスタムバナー、読書記録のヒートマップ、左右に分けて表示される最近読んだ書籍と文書を表示" width="1200" height="1200" loading="lazy" className="m-0 h-auto w-full rounded-lg border" />
   <figcaption>ホーム：カスタムバナー、読書記録、最近読んだ本</figcaption>
 </figure>
 
@@ -58,10 +60,17 @@ microSD カードの `books` に EPUB と TXT、`markdown` に Markdown、`fonts
 
 EPUB、TXT、Markdown をオフラインで読めます。Markdown は、パイプ記号で区切る標準的な表、見出しの文字サイズ、太字、斜体、ハイライトに対応しています。
 
-読書パネルから目次、しおり、フォント、組版を開けます。必要に応じてショートカットジェスチャーを設定でき、書籍ごとの読書位置が保存されます。
+書籍は横画面での二段組みに対応しています。読書パネルから目次、しおり、フォント、組版を開けます。必要に応じてショートカットジェスチャーを設定でき、書籍ごとの読書位置が保存されます。
+
+[0.2.7 Beta 5](https://github.com/yiifanrecyclable/if-ink-OS/releases/tag/v0.2.7-beta.5) では、中国語と英語のオフライン辞書検索が追加されました。辞書をインストールすると、横書きで EPUB、TXT、Markdown を読んでいるときに単語を長押しして調べられます。
 
 <figure className="mx-auto w-full max-w-xs">
-  <img src="https://raw.githubusercontent.com/yiifanrecyclable/if-ink-OS/c7a07375929a8e0431ca377d3d13f8e0d55da026/docs/images/showcase/markdown.webp" alt="if-ink OS の Markdown 読書画面。見出し、折り返し、文字装飾を含む表を表示" width="1200" height="1200" loading="lazy" className="m-0 h-auto w-full rounded-lg border" />
+  <img src="https://raw.githubusercontent.com/yiifanrecyclable/if-ink-OS/0d398108f186f8311026967cd160d8612bc31266/docs/images/features/bookshelf-1.webp" alt="書籍の表紙と読書の進み具合を表示した if-ink OS の本棚。表紙が 4 冊並んでいる" width="1200" height="1200" loading="lazy" className="m-0 h-auto w-full rounded-lg border" />
+  <figcaption>本棚：4 冊分の表紙を並べた表示</figcaption>
+</figure>
+
+<figure className="mx-auto w-full max-w-xs">
+  <img src="https://raw.githubusercontent.com/yiifanrecyclable/if-ink-OS/0d398108f186f8311026967cd160d8612bc31266/docs/images/features/reading-2.webp" alt="if-ink OS の Markdown 読書画面。見出し、折り返し、文字装飾を含む表を表示" width="1200" height="1200" loading="lazy" className="m-0 h-auto w-full rounded-lg border" />
   <figcaption>文書：Markdown の表と文字装飾</figcaption>
 </figure>
 
@@ -72,7 +81,7 @@ EPUB、TXT、Markdown をオフラインで読めます。Markdown は、パイ�
 「设置 → 坚果云同步」（設定 → 坚果云同期）で、アカウント、アプリ用パスワード、坚果云のルートディレクトリ配下にある既存の同期フォルダーを入力します。その後、坚果云の同期画面からファイルを選んでダウンロードしてください。アプリ用パスワードは、坚果云のサードパーティーアプリ管理で生成します。
 
 <figure className="mx-auto w-full max-w-xs">
-  <img src="https://raw.githubusercontent.com/yiifanrecyclable/if-ink-OS/c7a07375929a8e0431ca377d3d13f8e0d55da026/docs/images/showcase/cloud.webp" alt="if-ink OS の坚果云同期画面。MD・TXT・EPUB を選択し、端末にダウンロード" width="1200" height="1200" loading="lazy" className="m-0 h-auto w-full rounded-lg border" />
+  <img src="https://raw.githubusercontent.com/yiifanrecyclable/if-ink-OS/0d398108f186f8311026967cd160d8612bc31266/docs/images/features/webdav-1.webp" alt="if-ink OS の坚果云同期画面。MD・TXT・EPUB を選択し、端末にダウンロード" width="1200" height="1200" loading="lazy" className="m-0 h-auto w-full rounded-lg border" />
   <figcaption>転送：坚果云からファイルを選んで microSD カードにダウンロード</figcaption>
 </figure>
 
@@ -82,13 +91,13 @@ EPUB、TXT、Markdown をオフラインで読めます。Markdown は、パイ�
 
 ### 転送とメンテナンス
 
-Wi-Fi や端末のアクセスポイントを使った書籍の転送、USB 接続、Wi-Fi パスワードの保存、設定のバックアップと復元に対応しています。
+Wi-Fi、端末のアクセスポイント、USB でファイルを転送できます。Wi-Fi パスワードの保存や、設定のバックアップと復元にも対応しています。
 
 ## その他のインストール方法
 
 公式サイトからのインストールのほか、システムのリポジトリの Releases から正式版システム、microSD カード用の更新パッケージ、オフライン書き込みパッケージ、対応するソースコードを入手できます。[リポジトリのインストール手順](https://github.com/yiifanrecyclable/if-ink-OS/blob/main/docs/%E5%AE%89%E8%A3%85%E8%AF%B4%E6%98%8E.md)と選択したバージョンの説明を確認してください。
 
-互換性のあるバージョンを導入済みの場合は、説明に従って microSD カードの更新パッケージを使うか、端末の設定からデバイスソフトウェアの情報を開き、オンライン更新を確認できます。
+互換性のあるバージョンを導入済みの場合は、説明に従って microSD カードの更新パッケージを使うか、端末の「設定 → ファームウェア情報 → オンライン更新」で更新を確認できます。
 
 <GithubInfo owner="yiifanrecyclable" repo="if-ink-OS" />
 
