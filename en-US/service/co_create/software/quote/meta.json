@@ -50,6 +50,7 @@
         "../quote_yearly_progress_calendar",
         "../screen_machine",
         "../server_status",
+        "../brightweb_epulse",
         "../toucan_echo",
         "../vibe_usage_quote0",
         "../cast_card",
