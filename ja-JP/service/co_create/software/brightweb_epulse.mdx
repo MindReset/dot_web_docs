@@ -1,0 +1,35 @@
+---
+title: "BrightWeb ePulse：Quote/0 向けのキャンパス情報ディスプレイ"
+new: true
+description: Quote/0 に時間割、個人の名札、時計、その日の残り時間を表示し、iPhone から Bluetooth で授業や表示設定を同期できます。
+---
+
+BrightWeb ePulse は、Quote/0 を時間割、個人の名札、時計、その日の残り時間を表示するキャンパス情報ディスプレイにします。専用の iPhone アプリから同期すると、端末だけで保存済みの内容を表示でき、教室の机、寮、イベントの展示などに使えます。
+
+<Callout type="info" title="プロジェクト紹介">
+  BrightWeb ePulse は作者が自分で使うためのプロジェクトです。専用の iOS アプリは現在、作者本人のみが使用しており、一般向けのダウンロードは公開されていません。
+</Callout>
+
+<div className="mx-auto my-6 grid w-full max-w-2xl grid-cols-2 items-start gap-4">
+  <figure className="min-w-0">
+    <CustomCloudImage osSrc="dot/docs/brightweb_epulse_devices_1796208021829.jpeg" alt="カスタム外装と Quote/0 のキャンパス情報画面を示す BrightWeb ePulse の実機" width={1080} height={1920} />
+    <figcaption>実機写真</figcaption>
+  </figure>
+  <figure className="min-w-0">
+    <CustomCloudImage osSrc="dot/docs/brightweb_epulse_app_1796208021829.jpeg" alt="BrightWeb ePulse 専用 iPhone アプリの時間割画面" width={1080} height={2341} />
+    <figcaption>iPhone の時間割画面</figcaption>
+  </figure>
+</div>
+
+### 主な機能
+
+- **授業の状況**：時間割に合わせて現在と次の授業を表示し、授業の開始や終了までの時間をカウントダウンします。
+- **週間時間割**：月曜から金曜までの授業を保存して表示します。スマートフォンとの接続を切った後も、最後に同期が完了した時間割を表示できます。
+- **個人の名札**：クラス名、氏名、任意の自己紹介を表示し、卓上の名札としても使えます。
+- **時計とその日のカウントダウン**：日付、時刻、その日の残り時間を表示します。時間割の同期時には、iPhone の現在時刻で端末の時計を合わせられます。
+- **iPhone から Bluetooth で同期**：専用アプリで授業、授業時間、表示設定を編集し、近くの Quote/0 に送信します。時間割と設定はスマートフォンと端末内に保存され、同期はプロジェクトのサーバーを経由しません。
+- **表示設定**：Quote/0 の 296 × 152 ピクセルのモノクロ画面に対応し、休み時間の画面や設定したスリープ時間帯の表示内容を変更できます。
+
+### 仕組み
+
+Quote/0 上で動くデバイスソフトウェアと専用の iPhone アプリを組み合わせたプロジェクトです。作者はスマートフォンで週間時間割、各授業の時間、表示内容を編集し、Bluetooth で時間割、現在時刻、設定を Quote/0 に同期します。同期がすべて完了すると、スマートフォンとの接続を切っても端末だけで保存済みの内容を表示できます。

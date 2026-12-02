@@ -1,28 +1,35 @@
 ---
-title: BrightWeb ePulse: a campus information terminal for Quote/0
+title: "BrightWeb ePulse: a campus information terminal for Quote/0"
+new: true
 description: Turn Quote/0 into an electronic timetable, personal name card, clock, and daily countdown, with courses and settings synchronized from an iPhone over Bluetooth.
 ---
 
-BrightWeb ePulse is a campus information terminal designed for Quote/0. It combines companion device software with an iOS app to place an electronic timetable, personal name card, clock, and daily countdown on the e-paper display for persistent use on a desk, in a dorm, or at an event.
+BrightWeb ePulse turns Quote/0 into a campus information display for timetables, personal name cards, a clock, and a daily countdown. After syncing from the companion iPhone app, the device can display saved content independently on a desk, in a dorm, or at an event.
+
+<Callout type="info" title="Project showcase">
+  BrightWeb ePulse is a personal project. Its companion iOS app is currently for the author's own use and is not available for public download.
+</Callout>
+
+<div className="mx-auto my-6 grid w-full max-w-2xl grid-cols-2 items-start gap-4">
+  <figure className="min-w-0">
+    <CustomCloudImage osSrc="dot/docs/brightweb_epulse_devices_1796208021829.jpeg" alt="BrightWeb ePulse devices showing a custom enclosure and campus information on Quote/0" width={1080} height={1920} />
+    <figcaption>Device photos</figcaption>
+  </figure>
+  <figure className="min-w-0">
+    <CustomCloudImage osSrc="dot/docs/brightweb_epulse_app_1796208021829.jpeg" alt="The timetable screen in the BrightWeb ePulse companion iPhone app" width={1080} height={2341} />
+    <figcaption>iPhone timetable</figcaption>
+  </figure>
+</div>
 
 ### Features
 
-- **Live class status**: Shows the current class, the next class, and a countdown to the beginning or end of a lesson based on the configured timetable
-- **Weekly timetable**: Stores and displays Monday-to-Friday courses on Quote/0 and keeps the most recently completed timetable available after the phone disconnects
-- **Personal name card**: Displays a class, name, or custom identity so the device can also serve as a desktop nameplate
-- **Clock and daily countdown**: Shows the date, time, and remaining time in the day, and calibrates the device clock from the iPhone during synchronization
-- **iPhone Bluetooth sync**: Uses a SwiftUI client to edit courses, lesson times, and display settings, then transfers them directly to a nearby Quote/0
-- **Local-first data flow**: Keeps timetable data and settings on the iPhone and Quote/0; Bluetooth synchronization does not pass through a project server
-- **E-paper interface**: Organizes information for Quote/0's 296 × 152 monochrome display and supports custom break screens and scheduled sleep-hour content
+- **Class status**: Shows the current and next classes, with a countdown to the start or end of a lesson based on the timetable.
+- **Weekly timetable**: Saves and displays Monday-to-Friday courses. The last fully synced timetable remains available after the phone disconnects.
+- **Personal name card**: Displays a class, name, or custom identity and can serve as a desktop nameplate.
+- **Clock and daily countdown**: Shows the date, time, and remaining time in the day. The iPhone can calibrate the device clock during synchronization.
+- **iPhone Bluetooth sync**: The companion app allows courses, lesson times, and display settings to be edited and sent to a nearby Quote/0 over Bluetooth. Timetables and settings stay on the phone and device; synchronization does not pass through a project server.
+- **Display settings**: Designed for Quote/0's 296 × 152 monochrome screen, with custom break screens and scheduled sleep-hour content.
 
 ### How it works
 
-Install the companion device software on Quote/0, enter the timetable and lesson times in the iPhone app, and connect to the device. Synchronization writes the timetable, current time, and display settings to Quote/0. After the transfer completes, Bluetooth can be disconnected and the device continues to show the saved data independently.
-
-<Callout type="warn" title="Third-party device software">
-  BrightWeb ePulse replaces the original Quote/0 device software. Back up the device Flash first and confirm that the target model and display revision match. Keep power stable while flashing and synchronizing. To restore the original system, use the saved backup or the official recovery method.
-</Callout>
-
-<Callout type="info" title="Release status">
-  This entry currently documents the project and its real-world workflow. Public source code, device software downloads, and an iOS app download are not currently provided.
-</Callout>
+The project combines device software running on Quote/0 with a companion iPhone app. The author edits the weekly timetable, lesson times, and display content on the phone, then syncs the timetable, current time, and settings to Quote/0 over Bluetooth. After a complete transfer, the device continues displaying its saved content independently, even when the phone disconnects.

@@ -1,28 +1,35 @@
 ---
-title: BrightWeb ePulse：Quote/0 校园信息终端
+title: "BrightWeb ePulse：Quote/0 校园信息终端"
+new: true
 description: 将 Quote/0 改造成集电子课表、个人名卡、时钟和倒计时于一体的校园信息终端，并通过 iPhone 蓝牙同步课程与设置。
 ---
 
-BrightWeb ePulse 是一套为 Quote/0 设计的校园信息终端方案，由配套设备固件和 iOS 应用组成。它将电子课表、个人名卡、时钟与每日倒计时整合到墨水屏中，适合放在课桌、宿舍或活动展示区域长期显示。
+BrightWeb ePulse 将摘录 Quote/0 变成校园信息屏，用于显示课表、个人名卡、时钟和每日倒计时。通过配套 iPhone 应用同步后，设备可以独立显示已保存的内容，适合放在课桌、宿舍或活动展示区域。
+
+<Callout type="info" title="项目展示">
+  BrightWeb ePulse 是作者自用的项目，配套 iOS 应用目前仅供作者使用，尚未公开下载。
+</Callout>
+
+<div className="mx-auto my-6 grid w-full max-w-2xl grid-cols-2 items-start gap-4">
+  <figure className="min-w-0">
+    <CustomCloudImage osSrc="dot/docs/brightweb_epulse_devices_1796208021829.jpeg" alt="BrightWeb ePulse 设备实物，展示定制外壳及 Quote/0 上的校园信息界面" width={1080} height={1920} />
+    <figcaption>设备实物</figcaption>
+  </figure>
+  <figure className="min-w-0">
+    <CustomCloudImage osSrc="dot/docs/brightweb_epulse_app_1796208021829.jpeg" alt="BrightWeb ePulse 配套 iPhone 应用的电子课表界面" width={1080} height={2341} />
+    <figcaption>iPhone 课表界面</figcaption>
+  </figure>
+</div>
 
 ### 功能特性
 
-- **课程状态**：根据每节课的时间显示当前课程、下一节课程以及上课或下课倒计时
-- **每周课表**：在 Quote/0 上保存并展示周一至周五的课程安排，手机断开后仍可继续使用最近一次完整课表
-- **个人名卡**：显示班级、姓名或自定义身份信息，让设备同时承担桌面名牌用途
-- **时钟与每日倒计时**：显示日期、时间和当天剩余时间，并可在同步课表时使用 iPhone 当前时间校准设备时钟
-- **iPhone 蓝牙同步**：使用 SwiftUI 客户端编辑课程、课程时间和显示设置，再通过蓝牙直接传输到附近的 Quote/0
-- **本地优先**：课表和设置保存在 iPhone 与 Quote/0 本地，蓝牙同步不经过项目服务器
-- **墨水屏界面**：针对 Quote/0 的 296 × 152 黑白屏幕设计信息层级，并支持自定义课间画面与睡眠时段显示
+- **课程状态**：按课表显示当前课程、下一节课程，以及上课或下课倒计时。
+- **每周课表**：保存并展示周一至周五的课程安排，手机断开后仍可显示最近一次完整同步的课表。
+- **个人名卡**：显示班级、姓名或自定义身份信息，也可作为桌面名牌。
+- **时钟与每日倒计时**：显示日期、时间和当天剩余时间，同步课表时可使用 iPhone 当前时间校准设备时钟。
+- **iPhone 蓝牙同步**：在配套应用中编辑课程、上课时间和显示设置，通过蓝牙传输到附近的 Quote/0。课表和设置保存在手机与设备本地，同步不经过项目服务器。
+- **显示设置**：适配 Quote/0 的 296 × 152 黑白屏幕，支持自定义课间画面与睡眠时段显示内容。
 
-### 使用方式
+### 工作方式
 
-先为 Quote/0 安装配套设备固件，再在 iPhone 应用中填写课表、设置每节课的时间并连接设备。点击同步后，应用会将课表、时间和显示设置写入 Quote/0；同步完成即可断开蓝牙，设备会继续独立显示已保存的数据。
-
-<Callout type="warn" title="第三方设备固件">
-  BrightWeb ePulse 会替换 Quote/0 原有设备软件。刷写前请备份设备 Flash，并确认目标设备型号与屏幕版本一致。刷写和同步过程中请保持供电稳定；需要恢复原系统时，请使用事先保存的备份或官方恢复方式。
-</Callout>
-
-<Callout type="info" title="发布状态">
-  当前条目用于展示项目能力与实际使用方式，暂未提供公开源码、设备固件下载或 iOS 应用下载。
-</Callout>
+项目由运行在 Quote/0 上的配套设备软件和 iPhone 应用组成。作者在手机上编辑周课表、每节课的时间和显示内容，通过蓝牙将课表、当前时间与设置同步到 Quote/0。完整同步后，即使断开手机连接，设备也会继续独立显示已保存的内容。
