@@ -1,5 +1,5 @@
 ---
-title: "List Collection Contents"
+title: "List collection contents"
 description: "View the content in a recommended collection. Optionally filter by device."
 new: true
 ---
@@ -9,13 +9,13 @@ import { TypeTable } from 'src/shadcn/components/type-table';
 
 View the content in a recommended collection. Optionally filter by device.
 
-## Quick Guide
+## Quick guide
 
 ### Prerequisites
 
 In the Playground, sign in to Dot and select **Authorize**. In a script, use a [personal API key](/docs/service/open/get_api) or an [OAuth access token](/docs/service/open/personal/create_oauth_client) as a Bearer token.
 
-### Request Examples
+### Request examples
 
 <ApiPlayground
   endpoint="/api/authV2/open/studio/collections/:collectionId"
@@ -56,7 +56,7 @@ In the Playground, sign in to Dot and select **Authorize**. In a script, use a [
   defaultOpen={false}
 />
 
-### Response Example
+### Response example
 
 `HTTP 200`
 
@@ -88,7 +88,7 @@ In the Playground, sign in to Dot and select **Authorize**. In a script, use a [
 
 `GET`
 
-### Path Parameters
+### Path parameters
 
 <TypeTable
   type={{
@@ -100,7 +100,7 @@ In the Playground, sign in to Dot and select **Authorize**. In a script, use a [
   }}
 />
 
-### Query Parameters
+### Query parameters
 
 <TypeTable
   type={{
@@ -119,13 +119,13 @@ In the Playground, sign in to Dot and select **Authorize**. In a script, use a [
   }}
 />
 
-### Request Schema
+### Request schema
 
 Leave the request body empty.
 
 Use the returned contentId with [Read content details](/docs/service/open/personal/manage-device/content/content-studio/detail) to inspect available inputs.
 
-### Response Schema
+### Response schema
 
 <TypeTable
   type={{
@@ -178,7 +178,7 @@ Use the returned contentId with [Read content details](/docs/service/open/person
   }}
 />
 
-### Status Codes
+### Status codes
 
 | HTTP status | What to do |
 | --- | --- |

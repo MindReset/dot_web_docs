@@ -1,5 +1,5 @@
 ---
-title: Control Text Content
+title: Control text content
 ---
 
 import Link from 'fumadocs-core/link';
@@ -7,7 +7,7 @@ import { getOpenTextApiFontFamilyOptions } from 'dot_platform_share/constants/op
 import { ApiPlayground } from 'src/shadcn/components/api-playground';
 import { TypeTable } from 'src/shadcn/components/type-table';
 
-## Quick Guide
+## Quick guide
 
 ### Prerequisites
 
@@ -51,7 +51,7 @@ import { TypeTable } from 'src/shadcn/components/type-table';
 
 Each device accepts one immediate refresh request every 2 seconds. If you receive a `429`, wait the number of seconds in `Retry-After`. See [API rate limits](/docs/service/open/rate_limits).
 
-### Request Examples
+### Request examples
 
 <ApiPlayground
 	baseUrl="https://dot.mindreset.tech"
@@ -181,7 +181,7 @@ In the [List device content](/docs/service/open/personal/manage-device/content/l
 
 In the Playground on this page, select the same device and the fixed list (`taskType: "fixed"`). Enter the `taskKey` and the new content. The device shows the saved content at the next scheduled refresh. `refreshNow` applies only to the loop list.
 
-### Response Example
+### Response example
 
 This is an example response for immediate display of loop content.
 
@@ -201,7 +201,7 @@ This is an example response for immediate display of loop content.
 
 `POST`
 
-### Path Parameters
+### Path parameters
 
 <TypeTable
   type={{
@@ -213,7 +213,7 @@ This is an example response for immediate display of loop content.
   }}
 />
 
-### Request Schema
+### Request schema
 
 <TypeTable
 	type={{
@@ -266,7 +266,7 @@ This is an example response for immediate display of loop content.
 	}}
 />
 
-### Supported Fonts
+### Supported fonts
 
 Use the exact `fontFamily` value in `styles.*.fontFamily`.
 
@@ -293,7 +293,7 @@ Use the exact `fontFamily` value in `styles.*.fontFamily`.
 | `Zihunzhoukesong` | CJK Song style |
 | `Zpix12` | 12px CJK pixel font |
 
-### Response Schema
+### Response schema
 
 The endpoint uses the HTTP status code to indicate the request result. The JSON response body only contains `message`.
 
@@ -307,7 +307,7 @@ The endpoint uses the HTTP status code to indicate the request result. The JSON 
 	}}
 />
 
-### Status Codes
+### Status codes
 
 | HTTP status | Meaning                 | Description                                                       |
 | :---------- | :---------------------- | :---------------------------------------------------------------- |
@@ -323,7 +323,7 @@ The endpoint uses the HTTP status code to indicate the request result. The JSON 
 - `404`: ensure the request uses the same `taskType` as the list query and a `taskKey` from a matching API item in that list. Omitting `taskType` selects the loop list.
 - Fixed content was saved but the screen did not change: check its time settings in Dot. App and wait for the next scheduled refresh. `refreshNow: true` does not immediately refresh fixed content.
 
-### Reference Usage
+### Reference usage
 
 1. Simple text **without immediate display**
 
@@ -351,7 +351,7 @@ Set `refreshNow` to `true` in the Playground. Enter PNG Base64 data or a public 
 
 <CustomCloudImage osSrc="dot/docs/%E9%98%B4%E5%BD%B13_1754130631116.png" alt="Actual effect" />
 
-#### Line Breaks and Tabs
+#### Line breaks and tabs
 
 Text API preserves line breaks and tabs in `message`.
 

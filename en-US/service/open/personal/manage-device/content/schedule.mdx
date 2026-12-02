@@ -9,14 +9,14 @@ import { TypeTable } from 'src/shadcn/components/type-table';
 
 Set the start, duration, and daily, weekly, or one-time recurrence of a fixed item.
 
-## Quick Guide
+## Quick guide
 
 ### Prerequisites
 
 1. In the Playground, sign in to Dot and select **Authorize**. In a script, use a [personal API key](/docs/service/open/get_api) or an [OAuth access token](/docs/service/open/personal/create_oauth_client) as a Bearer token.
 2. Get the [serial number](/docs/service/open/personal/manage-device/get_device_id) for a device you can control.
 
-### Request Examples
+### Request examples
 
 In Request Body, select the start and end times. For a repeating schedule, select weekdays. Selecting all or none means every day.
 
@@ -72,7 +72,7 @@ In Request Body, select the start and end times. For a repeating schedule, selec
   defaultOpen={false}
 />
 
-### Response Example
+### Response example
 
 `HTTP 200`
 
@@ -93,7 +93,7 @@ In Request Body, select the start and end times. For a repeating schedule, selec
 
 `POST`
 
-### Path Parameters
+### Path parameters
 
 <TypeTable
   type={{
@@ -115,7 +115,7 @@ In Request Body, select the start and end times. For a repeating schedule, selec
   }}
 />
 
-### Request Schema
+### Request schema
 
 <TypeTable
   type={{
@@ -156,7 +156,7 @@ Get the revision from [List device content](/docs/service/open/personal/manage-d
 
 This saves the list change. To show an existing item now, use [Display a specific item](/docs/service/open/personal/manage-device/content/display).
 
-### Response Schema
+### Response schema
 
 <TypeTable
   type={{
@@ -173,7 +173,7 @@ This saves the list change. To show an existing item now, use [Display a specifi
   }}
 />
 
-### Status Codes
+### Status codes
 
 | HTTP status | What to do |
 | --- | --- |

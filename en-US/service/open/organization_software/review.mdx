@@ -9,13 +9,13 @@ import { TypeTable } from 'src/shadcn/components/type-table';
 
 After [submitting a stable version](/docs/service/open/organization_software/publish), open the version under **Software** in your organization to follow its review. You can also [get the version details](/docs/service/open/organization_software/organization_versions) with an organization credential. An approved stable version goes live automatically.
 
-## Quick Guide
+## Quick guide
 
 ### Prerequisites
 
 Sign in to Dot and grant access in the form. From code, send an [organization API key or OAuth access token](/docs/service/open/organization/credentials) as `Bearer` in the `Authorization` header.
 
-### Request Examples
+### Request examples
 
 If a stable version enters the `rejected` state, [get its details](/docs/service/open/organization_software/organization_versions) to read `reviewReason`, `id`, and the current `reviewId`. Prepare another upload with the original `firmwareId` and `version`. Set `revision.versionId` to the version’s `id` and `revision.reviewId` to its current review ID.
 
@@ -56,7 +56,7 @@ The request’s `releaseNotes` replaces the entire set of notes. Send the existi
   }}
 />
 
-### Response Example
+### Response example
 
 If you retain existing files without replacing them, preparing the upload returns the following response. Confirmation then returns the same version with a new review ID.
 
@@ -94,7 +94,7 @@ Completing the resubmission returns the same version with a pending review.
 
 `POST`
 
-### Request Schema
+### Request schema
 
 <TypeTable
   type={{
@@ -169,11 +169,11 @@ Completing the resubmission returns the same version with a pending review.
   }}
 />
 
-### Response Schema
+### Response schema
 
 When you receive the new `uploadId`, follow the [upload steps](/docs/service/open/organization_software/upload) for any files in `uploads`, then complete the upload. If you receive `409 ORGANIZATION_SOFTWARE_STATE_CHANGED`, get the version details again and use the current `reviewId`.
 
-### Status Codes
+### Status codes
 
 | HTTP status code | What to do |
 | --- | --- |

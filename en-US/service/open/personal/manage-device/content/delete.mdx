@@ -9,14 +9,14 @@ import { TypeTable } from 'src/shadcn/components/type-table';
 
 Remove one item from the device’s loop or fixed list.
 
-## Quick Guide
+## Quick guide
 
 ### Prerequisites
 
 1. In the Playground, sign in to Dot and select **Authorize**. In a script, use a [personal API key](/docs/service/open/get_api) or an [OAuth access token](/docs/service/open/personal/create_oauth_client) as a Bearer token.
 2. Get the [serial number](/docs/service/open/personal/manage-device/get_device_id) for a device you can control.
 
-### Request Examples
+### Request examples
 
 <ApiPlayground
   endpoint="/api/authV2/open/device/:deviceId/tasks/:taskType/:taskKey/delete"
@@ -60,7 +60,7 @@ Remove one item from the device’s loop or fixed list.
   defaultOpen={false}
 />
 
-### Response Example
+### Response example
 
 `HTTP 200`
 
@@ -81,7 +81,7 @@ Remove one item from the device’s loop or fixed list.
 
 `POST`
 
-### Path Parameters
+### Path parameters
 
 <TypeTable
   type={{
@@ -103,7 +103,7 @@ Remove one item from the device’s loop or fixed list.
   }}
 />
 
-### Request Schema
+### Request schema
 
 <TypeTable
   type={{
@@ -119,7 +119,7 @@ Get the revision from [List device content](/docs/service/open/personal/manage-d
 
 Confirm the device, list, and taskKey before submitting. The response returns the removed item’s taskKey.
 
-### Response Schema
+### Response schema
 
 <TypeTable
   type={{
@@ -136,7 +136,7 @@ Confirm the device, list, and taskKey before submitting. The response returns th
   }}
 />
 
-### Status Codes
+### Status codes
 
 | HTTP status | What to do |
 | --- | --- |

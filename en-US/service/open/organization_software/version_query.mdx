@@ -18,13 +18,13 @@ export const releaseNotesParam = {
   options: Object.entries(releaseNoteLocales).map(([value, label]) => ({ value, label })),
 };
 
-## Quick Guide
+## Quick guide
 
 ### Prerequisites
 
 Use `POST /api/authV2/device/firmware/query` to query live device software. This endpoint requires no login or API key. To query organization software, send its [device software ID](/docs/service/open/organization_software/software_ids) and the device identity bound to that software.
 
-### Request Examples
+### Request examples
 
 #### Query by device ID
 
@@ -115,7 +115,7 @@ You can also query by model. Send the device software ID along with the device s
   }}
 />
 
-### Response Example
+### Response example
 
 HTTP `200 OK`. The example requests `releaseNotes: ["en-US"]` and selects `1.2.0-beta.1`. The selected version is newer than the installed version, so `needUpdate` is `true`.
 
@@ -150,7 +150,7 @@ HTTP `200 OK`. The example requests `releaseNotes: ["en-US"]` and selects `1.2.0
 
 `POST`
 
-### Request Schema
+### Request schema
 
 Both query methods use a JSON request body. Identify the device by its ID or by model.
 
@@ -196,7 +196,7 @@ Both query methods use a JSON request body. Identify the device by its ID or by 
   }}
 />
 
-### Response Schema
+### Response schema
 
 - `version` and `updateVersion` identify the selected version.
 - `needUpdate` is `true` only when the selected version is newer than `currentVersion`. Omitting the installed version still returns the version metadata with `needUpdate` set to `false`.
@@ -227,7 +227,7 @@ When you omit `firmwareId` to query official software, `ota` includes both the l
 
 `GET /api/authV2/device/ota` is deprecated and remains available to deployed devices. For new integrations, use the POST query on this page and download through `ota.downloadUrl`.
 
-### Status Codes
+### Status codes
 
 For an invalid request body, the HTTP `400` response includes this message.
 

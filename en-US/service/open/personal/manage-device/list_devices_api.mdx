@@ -1,11 +1,11 @@
 ---
-title: Get Device List
+title: Get device list
 ---
 
 import { ApiPlayground } from 'src/shadcn/components/api-playground';
 import { TypeTable } from 'src/shadcn/components/type-table';
 
-## Quick Guide
+## Quick guide
 
 ### Prerequisites
 
@@ -13,7 +13,7 @@ In the Playground, sign in to Dot and select **Authorize**. In a script, use a [
 
 Each client IP can send up to 10 requests per second to this path. See [API rate limits](/docs/service/open/rate_limits).
 
-### Request Examples
+### Request examples
 
 <ApiPlayground
 	baseUrl="https://dot.mindreset.tech"
@@ -23,7 +23,7 @@ Each client IP can send up to 10 requests per second to this path. See [API rate
 	defaultOpen={false}
 />
 
-### Response Example
+### Response example
 
 ```json
 [
@@ -56,11 +56,11 @@ Each client IP can send up to 10 requests per second to this path. See [API rate
 
 `GET`
 
-### Request Schema
+### Request schema
 
 This interface does not require a request body, only an API key in the request header.
 
-### Response Schema
+### Response schema
 
 <TypeTable
 	type={{
@@ -102,7 +102,7 @@ This interface does not require a request body, only an API key in the request h
 	}}
 />
 
-### Status Codes
+### Status codes
 
 | code  | Meaning      | Description                        |
 | :---- | :----------- | :--------------------------------- |

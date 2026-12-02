@@ -1,12 +1,12 @@
 ---
-title: Control Image Content
+title: Control image content
 ---
 
 import Link from 'fumadocs-core/link';
 import { ApiPlayground } from 'src/shadcn/components/api-playground';
 import { TypeTable } from 'src/shadcn/components/type-table';
 
-## Quick Guide
+## Quick guide
 
 ### Prerequisites
 
@@ -50,7 +50,7 @@ import { TypeTable } from 'src/shadcn/components/type-table';
 
 Each device accepts one immediate refresh request every 2 seconds. If you receive a `429`, wait the number of seconds in `Retry-After`. See [API rate limits](/docs/service/open/rate_limits).
 
-### Request Examples
+### Request examples
 
 <ApiPlayground
 	baseUrl="https://dot.mindreset.tech"
@@ -148,7 +148,7 @@ In the [List device content](/docs/service/open/personal/manage-device/content/l
 
 In the Playground on this page, select the same device and the fixed list (`taskType: "fixed"`). Enter the `taskKey` and the new content. The device shows the saved content at the next scheduled refresh. `refreshNow` applies only to the loop list.
 
-### Response Example
+### Response example
 
 This is an example response for immediate display of loop content.
 
@@ -168,7 +168,7 @@ This is an example response for immediate display of loop content.
 
 `POST`
 
-### Path Parameters
+### Path parameters
 
 <TypeTable
   type={{
@@ -180,7 +180,7 @@ This is an example response for immediate display of loop content.
   }}
 />
 
-### Request Schema
+### Request schema
 
 <TypeTable
 	type={{
@@ -233,7 +233,7 @@ This is an example response for immediate display of loop content.
 	}}
 />
 
-### Response Schema
+### Response schema
 
 The endpoint uses the HTTP status code to indicate the request result. The JSON response body only contains `message`.
 
@@ -247,7 +247,7 @@ The endpoint uses the HTTP status code to indicate the request result. The JSON 
 	}}
 />
 
-### Status Codes
+### Status codes
 
 | HTTP status | Meaning                 | Description                                                                                                                                    |
 | :---------- | :---------------------- | :--------------------------------------------------------------------------------------------------------------------------------------------- |
@@ -263,7 +263,7 @@ The endpoint uses the HTTP status code to indicate the request result. The JSON 
 - `404`: ensure the request uses the same `taskType` as the list query and a `taskKey` from a matching API item in that list. Omitting `taskType` selects the loop list.
 - Fixed content was saved but the screen did not change: check its time settings in Dot. App and wait for the next scheduled refresh. `refreshNow: true` does not immediately refresh fixed content.
 
-### Reference Usage
+### Reference usage
 
 1. Simple image **without immediate display**
 
@@ -285,15 +285,15 @@ Use common image tools (e.g., Figma, Sketch, Adobe Photoshop) to convert text to
 
 Enter the generated PNG URL or Base64 data in `image` in the Playground and set `ditherType` to `NONE` for sharper text.
 
-### Image Dithering
+### Image dithering
 
 Image dithering uses specific algorithms to reduce visual noise caused by color quantization, making images appear smoother. Common algorithms include Floyd–Steinberg, Atkinson, and Sierra. On e‑ink displays, dithering can further optimize black-and-white rendering so gray-level transitions look more natural.
 
 When using the Image API, if you do not pass the `ditherType` parameter, the default is the error-diffusion Floyd–Steinberg algorithm. You can also disable it or adjust the dithering type and algorithm via parameters.
 
-#### Enable Dithering
+#### Enable dithering
 
-##### Error Diffusion (default)
+##### Error diffusion (default)
 
 Error diffusion distributes each pixel’s quantization error to neighboring pixels to reduce visual noise. It handles high-contrast areas effectively, yielding rich details and smooth gray transitions. Visually, it tends to look natural with no obvious grid and smooth gradients.
 
@@ -301,7 +301,7 @@ Error diffusion distributes each pixel’s quantization error to neighboring pix
 
 In the Playground, set `ditherType` to `DIFFUSION` and use the default `ditherKernel`, `FLOYD_STEINBERG`.
 
-###### Supported Error-Diffusion Kernels
+###### Supported error-diffusion kernels
 
 Different error-diffusion kernels produce different visual results. Pass the algorithm via `"ditherKernel": "{{dither algorithm}}"`.
 
@@ -352,7 +352,7 @@ Different error-diffusion kernels produce different visual results. Pass the alg
 
 </div>
 
-##### Ordered Dithering
+##### Ordered dithering
 
 Ordered dithering applies a fixed, periodic threshold matrix to image pixels, unlike error diffusion which propagates the error dynamically. It helps reduce large color patches and banding, creating a visually uniform dot pattern. Due to periodicity, ordered dithered images often show a noticeable regular grid.
 
@@ -360,7 +360,7 @@ Ordered dithering applies a fixed, periodic threshold matrix to image pixels, un
 
 In the Playground, set `ditherType` to `ORDERED`.
 
-#### Disable Dithering
+#### Disable dithering
 
 If you primarily display text images via the Image API, we recommend disabling dithering to achieve sharper text.
 

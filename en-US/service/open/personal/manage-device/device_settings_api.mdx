@@ -1,5 +1,5 @@
 ---
-title: Device Settings
+title: Device settings
 ---
 
 import { ApiPlayground } from 'src/shadcn/components/api-playground';
@@ -7,16 +7,16 @@ import { TypeTable } from 'src/shadcn/components/type-table';
 
 Use the Device Settings API to read or update settings for a device owned by the authenticated API key user. Writes use `POST`; omitted fields stay unchanged.
 
-## Quick Guide
+## Quick guide
 
 ### Prerequisites
 
 1. In the Playground, sign in to Dot and select **Authorize**. In a script, use a [personal API key](/docs/service/open/get_api) or an [OAuth access token](/docs/service/open/personal/create_oauth_client) as a Bearer token.
 2. Have the [serial number](/docs/service/open/personal/manage-device/get_device_id) of a device linked to your account.
 
-### Request Examples
+### Request examples
 
-#### Read Settings
+#### Read settings
 
 <ApiPlayground
 	baseUrl="https://dot.mindreset.tech"
@@ -33,7 +33,7 @@ Use the Device Settings API to read or update settings for a device owned by the
 	defaultOpen={false}
 />
 
-#### Update Settings
+#### Update settings
 
 To update the sleep window, choose whether to enable it and set both times. Choose different start and end times in the device's time zone. Leave all three fields unset to keep the current sleep window.
 
@@ -63,9 +63,9 @@ To update the sleep window, choose whether to enable it and set both times. Choo
 	defaultOpen={false}
 />
 
-### Response Example
+### Response example
 
-#### Read Settings
+#### Read settings
 
 ```json
 {
@@ -85,7 +85,7 @@ To update the sleep window, choose whether to enable it and set both times. Choo
 }
 ```
 
-#### Update Settings
+#### Update settings
 
 ```json
 {
@@ -103,7 +103,7 @@ To update the sleep window, choose whether to enable it and set both times. Choo
 
 `GET` / `POST`
 
-### Path Parameters
+### Path parameters
 
 <TypeTable
   type={{
@@ -115,7 +115,7 @@ To update the sleep window, choose whether to enable it and set both times. Choo
   }}
 />
 
-### Request Schema
+### Request schema
 
 `GET` has no request body. With `POST`, send the fields you want to change.
 
@@ -183,7 +183,7 @@ These ranges apply to automatic switching. Manual refresh is not limited by this
 
 The `timezone` field only accepts keys returned by the Get Timezones API. See the Get Timezones page for the current server-supported timezone list.
 
-### Response Schema
+### Response schema
 
 The read response contains the device serial number, name, location, timezone, automatic switching intervals, and `sleep` schedule. If no `sleep` schedule is set, `sleep` is `null`. The update response returns `message` to report whether the settings were saved and sent to the device or will take effect when it next wakes.
 
@@ -260,7 +260,7 @@ The read response contains the device serial number, name, location, timezone, a
   }}
 />
 
-### Status Codes
+### Status codes
 
 | HTTP status code | Description |
 | --- | --- |

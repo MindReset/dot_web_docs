@@ -9,14 +9,14 @@ import { TypeTable } from 'src/shadcn/components/type-table';
 
 Request that the device show an item on its next refresh. The device follows its existing schedule on subsequent refreshes.
 
-## Quick Guide
+## Quick guide
 
 ### Prerequisites
 
 1. In the Playground, sign in to Dot and select **Authorize**. In a script, use a [personal API key](/docs/service/open/get_api) or an [OAuth access token](/docs/service/open/personal/create_oauth_client) as a Bearer token.
 2. Get the [serial number](/docs/service/open/personal/manage-device/get_device_id) for a device you can control.
 
-### Request Examples
+### Request examples
 
 <ApiPlayground
   endpoint="/api/authV2/open/device/:deviceId/tasks/:taskType/:taskKey/display"
@@ -60,7 +60,7 @@ Request that the device show an item on its next refresh. The device follows its
   defaultOpen={false}
 />
 
-### Response Example
+### Response example
 
 `HTTP 200`
 
@@ -83,7 +83,7 @@ Request that the device show an item on its next refresh. The device follows its
 
 `POST`
 
-### Path Parameters
+### Path parameters
 
 <TypeTable
   type={{
@@ -105,7 +105,7 @@ Request that the device show an item on its next refresh. The device follows its
   }}
 />
 
-### Request Schema
+### Request schema
 
 <TypeTable
   type={{
@@ -121,7 +121,7 @@ Get the revision from [List device content](/docs/service/open/personal/manage-d
 
 Manual mode accepts loop items. If refreshRequested is false, the device can still pick up the request if it refreshes within two minutes. Use [Get device status](/docs/service/open/personal/manage-device/device_status_api) to check the displayed frame. This request and switching to the next item share the one-refresh-per-two-seconds limit for each device.
 
-### Response Schema
+### Response schema
 
 <TypeTable
   type={{
@@ -148,7 +148,7 @@ Manual mode accepts loop items. If refreshRequested is false, the device can sti
   }}
 />
 
-### Status Codes
+### Status codes
 
 | HTTP status | What to do |
 | --- | --- |

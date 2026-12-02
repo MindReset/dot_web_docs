@@ -9,13 +9,13 @@ import { TypeTable } from 'src/shadcn/components/type-table';
 
 Upload a local image for a Content Studio template and get a file object you can use in its image field.
 
-## Quick Guide
+## Quick guide
 
 ### Prerequisites
 
 In the Playground, sign in to Dot and select **Authorize**. In a script, use a [personal API key](/docs/service/open/get_api) or an [OAuth access token](/docs/service/open/personal/create_oauth_client) as a Bearer token.
 
-### Request Examples
+### Request examples
 
 <ApiPlayground
   endpoint="/api/authV2/open/studio/images/upload"
@@ -33,7 +33,7 @@ In the Playground, sign in to Dot and select **Authorize**. In a script, use a [
   auth={true}
 />
 
-### Response Example
+### Response example
 
 `HTTP 201`
 
@@ -57,7 +57,7 @@ In the Playground, sign in to Dot and select **Authorize**. In a script, use a [
 
 `POST`
 
-### Request Schema
+### Request schema
 
 <TypeTable
   type={{
@@ -69,7 +69,7 @@ In the Playground, sign in to Dot and select **Authorize**. In a script, use a [
   }}
 />
 
-### Response Schema
+### Response schema
 
 <TypeTable
   type={{
@@ -103,7 +103,7 @@ In the Playground, sign in to Dot and select **Authorize**. In a script, use a [
 
 Pass the entire object as the image field value, for example in `settings.image`, when you [add device content](/docs/service/open/personal/manage-device/content/add) or [update content](/docs/service/open/personal/manage-device/content/settings). Get the field name from `inputFields` in [Read content details](/docs/service/open/personal/manage-device/content/content-studio/detail).
 
-### Status Codes
+### Status codes
 
 | Status | What to do |
 | --- | --- |

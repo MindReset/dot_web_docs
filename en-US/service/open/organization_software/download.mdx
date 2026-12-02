@@ -6,13 +6,13 @@ new: true
 
 Devices can query published versions, download and verify an OTA file, and install the update through their device software. Your website can also offer files for first-time wired flashing or recovery.
 
-## Quick Guide
+## Quick guide
 
 ### Prerequisites
 
 First [query the version from the device](/docs/service/open/organization_software/version_query) to get the OTA download URL.
 
-### Request Examples
+### Request examples
 
 Send GET to `ota.downloadUrl` from the version query and follow the redirect.
 
@@ -51,7 +51,7 @@ Once verification passes, install the file through the device software's OTA upd
 </Step>
 </Steps>
 
-### Response Example
+### Response example
 
 This example downloads the `Desk Clock` beta. After the redirect, the HTTP `200 OK` response contains the OTA file as binary data.
 
@@ -78,7 +78,7 @@ This example expects `1176976` bytes and SHA-256 `a4b13eb3a234a0446faeed2e1d07a2
 
 `GET`
 
-### Response Schema
+### Response schema
 
 #### Signature lifetime and retries
 
@@ -88,7 +88,7 @@ The CDN checks the signature when it receives the request. A single download tha
 
 To resume a download, send a `Range` request to the CDN. Append to the partial file only if the response is `206 Partial Content` and the starting offset in `Content-Range` equals the number of bytes already saved. If the CDN returns `200 OK`, replace the partial file with the full response.
 
-### Status Codes
+### Status codes
 
 - If the CDN returns HTTP `403` because the signature expired, request `ota.downloadUrl` again.
 - If the download endpoint returns HTTP `404`, check whether the release and organization are still available. Disabled or revoked releases and unavailable organizations stop receiving new signed links. Query the same software ID and channel again, then evaluate whether to update.

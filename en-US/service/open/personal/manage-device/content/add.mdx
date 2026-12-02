@@ -9,14 +9,14 @@ import { TypeTable } from 'src/shadcn/components/type-table';
 
 Add a Content Studio item to the device’s loop or fixed list.
 
-## Quick Guide
+## Quick guide
 
 ### Prerequisites
 
 1. In the Playground, sign in to Dot and select **Authorize**. In a script, use a [personal API key](/docs/service/open/get_api) or an [OAuth access token](/docs/service/open/personal/create_oauth_client) as a Bearer token.
 2. Get the [serial number](/docs/service/open/personal/manage-device/get_device_id) for a device you can control.
 
-### Request Examples
+### Request examples
 
 At the top of the form, choose Loop list or Fixed list. Leave the loop position blank to add the item at the end. For the fixed list, use Request Body to select the start time, end time, and weekdays.
 
@@ -104,7 +104,7 @@ At the top of the form, choose Loop list or Fixed list. Leave the loop position 
   defaultOpen={false}
 />
 
-### Response Example
+### Response example
 
 `HTTP 201`
 
@@ -125,7 +125,7 @@ At the top of the form, choose Loop list or Fixed list. Leave the loop position 
 
 `POST`
 
-### Path Parameters
+### Path parameters
 
 <TypeTable
   type={{
@@ -142,7 +142,7 @@ At the top of the form, choose Loop list or Fixed list. Leave the loop position 
   }}
 />
 
-### Request Schema
+### Request schema
 
 <TypeTable
   type={{
@@ -220,7 +220,7 @@ For an image field, use the object returned by [Upload a content image](/docs/se
 
 When details return supportsSavedConnection: true, use connection to choose a saved profile, or send `{"mode":"custom","value":"YOUR_PROVIDER_VALUE"}` from your own script to supply the provider value. Dot encrypts the value for that item. The account holder still needs to grant access for third-party OAuth services.
 
-### Response Schema
+### Response schema
 
 <TypeTable
   type={{
@@ -237,7 +237,7 @@ When details return supportsSavedConnection: true, use connection to choose a sa
   }}
 />
 
-### Status Codes
+### Status codes
 
 | HTTP status | What to do |
 | --- | --- |

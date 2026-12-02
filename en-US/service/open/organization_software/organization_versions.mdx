@@ -9,7 +9,7 @@ import { TypeTable } from 'src/shadcn/components/type-table';
 
 [Get an organization credential](/docs/service/open/organization/credentials) and your [device software ID](/docs/service/open/organization_software/software_ids). Use these forms to query the organization’s Read Pico software. Include `firmwareId` in each request.
 
-## Quick Guide
+## Quick guide
 
 ### Prerequisites
 
@@ -17,7 +17,7 @@ Sign in to Dot and grant access in the form. From code, send an [organization AP
 
 Use the [device software ID](/docs/service/open/organization_software/software_ids) from your organization.
 
-### Request Examples
+### Request examples
 
 #### List versions
 
@@ -83,7 +83,7 @@ Use the project’s `firmwareId` and the version `id` from the list or upload co
   }}
 />
 
-### Response Example
+### Response example
 
 #### List response
 
@@ -178,7 +178,7 @@ The examples show selected response fields.
 
 `GET`
 
-### Query Parameters
+### Query parameters
 
 #### List versions query parameters
 
@@ -262,11 +262,11 @@ The examples show selected response fields.
   }}
 />
 
-### Request Schema
+### Request schema
 
 Send query parameters in the URL and leave the request body empty.
 
-### Response Schema
+### Response schema
 
 `items` contains the current page in reverse creation order. `totalCount` counts all matches. `status` is the release channel. `state` describes review and distribution.
 
@@ -287,7 +287,7 @@ Before uploading, use `GET /versions` to check available version numbers. Each i
 
 Once you have an available version number, [upload a new version](/docs/service/open/organization_software/upload). To see which version is currently distributed, [query published versions from your server](/docs/service/open/organization_software/organization_version_query).
 
-### Status Codes
+### Status codes
 
 | HTTP status code | What to do |
 | --- | --- |

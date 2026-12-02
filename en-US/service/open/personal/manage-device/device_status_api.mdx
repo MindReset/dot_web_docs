@@ -1,11 +1,11 @@
 ---
-title: Get Device Status
+title: Get device status
 ---
 
 import { ApiPlayground } from 'src/shadcn/components/api-playground';
 import { TypeTable } from 'src/shadcn/components/type-table';
 
-## Quick Guide
+## Quick guide
 
 ### Prerequisites
 
@@ -14,7 +14,7 @@ import { TypeTable } from 'src/shadcn/components/type-table';
 
 Each client IP can send up to 10 requests per second to this path. See [API rate limits](/docs/service/open/rate_limits).
 
-### Request Examples
+### Request examples
 
 <ApiPlayground
 	baseUrl="https://dot.mindreset.tech"
@@ -31,7 +31,7 @@ Each client IP can send up to 10 requests per second to this path. See [API rate
 	defaultOpen={false}
 />
 
-### Response Example
+### Response example
 
 ```json
 {
@@ -70,7 +70,7 @@ Each client IP can send up to 10 requests per second to this path. See [API rate
 
 `GET`
 
-### Path Parameters
+### Path parameters
 
 <TypeTable
 	type={{
@@ -82,11 +82,11 @@ Each client IP can send up to 10 requests per second to this path. See [API rate
 	}}
 />
 
-### Request Schema
+### Request schema
 
 Leave the request body empty.
 
-### Response Schema
+### Response schema
 
 The screen border color is returned as `0` for white or `1` for black.
 
@@ -191,7 +191,7 @@ The screen border color is returned as `0` for white or `1` for black.
 	}}
 />
 
-### Status Codes
+### Status codes
 
 | code  | Meaning        | Description                          |
 | :---- | :------------- | :----------------------------------- |

@@ -9,13 +9,13 @@ import { TypeTable } from 'src/shadcn/components/type-table';
 
 [Upload and save a draft](/docs/service/open/organization_software/upload) first. Alpha and beta versions go live immediately when you publish them. Stable versions go live after Dot. approves them.
 
-## Quick Guide
+## Quick guide
 
 ### Prerequisites
 
 Sign in to Dot and grant access in the form. From code, send an [organization API key or OAuth access token](/docs/service/open/organization/credentials) as `Bearer` in the `Authorization` header.
 
-### Request Examples
+### Request examples
 
 Send the device software ID and the draft version `id` from the upload completion response. Alpha and beta versions return `state: "published"`. Stable versions return `state: "pending"`. You can then [check the review status](/docs/service/open/organization_software/review).
 
@@ -29,7 +29,7 @@ Send the device software ID and the draft version `id` from the upload completio
   }}
 />
 
-### Response Example
+### Response example
 
 The examples show selected response fields.
 
@@ -68,7 +68,7 @@ The examples show selected response fields.
 
 `POST`
 
-### Request Schema
+### Request schema
 
 <TypeTable
   type={{
@@ -85,11 +85,11 @@ The examples show selected response fields.
   }}
 />
 
-### Response Schema
+### Response schema
 
 Once the beta is live, [query the `TESTING` channel for its OTA download URL](/docs/service/open/organization_software/version_query).
 
-### Status Codes
+### Status codes
 
 | HTTP status code | What to do |
 | --- | --- |

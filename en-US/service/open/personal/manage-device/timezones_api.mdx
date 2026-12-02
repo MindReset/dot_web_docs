@@ -1,5 +1,5 @@
 ---
-title: Get Timezones
+title: Get timezones
 ---
 
 import { ApiPlayground } from 'src/shadcn/components/api-playground';
@@ -7,13 +7,13 @@ import { TypeTable } from 'src/shadcn/components/type-table';
 
 Use the Timezones API to query the timezone list currently supported by the server. The Device Settings API only accepts `timezone` values from the returned `key` field.
 
-## Quick Guide
+## Quick guide
 
 ### Prerequisites
 
 In the Playground, sign in to Dot and select **Authorize**. In a script, use a [personal API key](/docs/service/open/get_api) or an [OAuth access token](/docs/service/open/personal/create_oauth_client) as a Bearer token.
 
-### Request Examples
+### Request examples
 
 <ApiPlayground
 	baseUrl="https://dot.mindreset.tech"
@@ -23,7 +23,7 @@ In the Playground, sign in to Dot and select **Authorize**. In a script, use a [
 	defaultOpen={false}
 />
 
-### Response Example
+### Response example
 
 ```json
 [
@@ -46,11 +46,11 @@ In the Playground, sign in to Dot and select **Authorize**. In a script, use a [
 
 `GET`
 
-### Request Schema
+### Request schema
 
 Leave the request body empty.
 
-### Response Schema
+### Response schema
 
 <TypeTable
 	type={{
@@ -77,7 +77,7 @@ Leave the request body empty.
 	}}
 />
 
-### Status Codes
+### Status codes
 
 | HTTP status code | Description |
 | --- | --- |

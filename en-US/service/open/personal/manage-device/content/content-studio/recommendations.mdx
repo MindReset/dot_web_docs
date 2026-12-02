@@ -9,13 +9,13 @@ import { TypeTable } from 'src/shadcn/components/type-table';
 
 Read recommended collections from Content Studio. With a device filter, each count includes only compatible content.
 
-## Quick Guide
+## Quick guide
 
 ### Prerequisites
 
 In the Playground, sign in to Dot and select **Authorize**. In a script, use a [personal API key](/docs/service/open/get_api) or an [OAuth access token](/docs/service/open/personal/create_oauth_client) as a Bearer token.
 
-### Request Examples
+### Request examples
 
 <ApiPlayground
   endpoint="/api/authV2/open/studio/recommendations"
@@ -47,7 +47,7 @@ In the Playground, sign in to Dot and select **Authorize**. In a script, use a [
   defaultOpen={false}
 />
 
-### Response Example
+### Response example
 
 `HTTP 200`
 
@@ -76,7 +76,7 @@ In the Playground, sign in to Dot and select **Authorize**. In a script, use a [
 
 `GET`
 
-### Query Parameters
+### Query parameters
 
 <TypeTable
   type={{
@@ -95,13 +95,13 @@ In the Playground, sign in to Dot and select **Authorize**. In a script, use a [
   }}
 />
 
-### Request Schema
+### Request schema
 
 Leave the request body empty.
 
-Use the returned collectionId in [List Collection Contents](/docs/service/open/personal/manage-device/content/content-studio/collection) to view the collection’s items.
+Use the returned collectionId in [List collection contents](/docs/service/open/personal/manage-device/content/content-studio/collection) to view the collection’s items.
 
-### Response Schema
+### Response schema
 
 <TypeTable
   type={{
@@ -149,7 +149,7 @@ Use the returned collectionId in [List Collection Contents](/docs/service/open/p
   }}
 />
 
-### Status Codes
+### Status codes
 
 | HTTP status | What to do |
 | --- | --- |

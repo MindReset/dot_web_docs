@@ -9,14 +9,14 @@ import { TypeTable } from 'src/shadcn/components/type-table';
 
 Read the loop or fixed list to get item keys, settings, and schedules. Call this endpoint before changing the list.
 
-## Quick Guide
+## Quick guide
 
 ### Prerequisites
 
 1. In the Playground, sign in to Dot and select **Authorize**. In a script, use a [personal API key](/docs/service/open/get_api) or an [OAuth access token](/docs/service/open/personal/create_oauth_client) as a Bearer token.
 2. Get the [serial number](/docs/service/open/personal/manage-device/get_device_id) for a device you can control.
 
-### Request Examples
+### Request examples
 
 <ApiPlayground
   endpoint="/api/authV2/open/device/:deviceId/tasks/:taskType"
@@ -48,7 +48,7 @@ Read the loop or fixed list to get item keys, settings, and schedules. Call this
   defaultOpen={false}
 />
 
-### Response Example
+### Response example
 
 `HTTP 200`
 
@@ -79,7 +79,7 @@ Read the loop or fixed list to get item keys, settings, and schedules. Call this
 
 `GET`
 
-### Path Parameters
+### Path parameters
 
 <TypeTable
   type={{
@@ -96,13 +96,13 @@ Read the loop or fixed list to get item keys, settings, and schedules. Call this
   }}
 />
 
-### Request Schema
+### Request schema
 
 Leave the request body empty.
 
 To update Text, Image, or Canvas content, use the `taskKey` from this list and keep the same list type.
 
-### Response Schema
+### Response schema
 
 <TypeTable
   type={{
@@ -181,7 +181,7 @@ To update Text, Image, or Canvas content, use the `taskKey` from this list and k
   }}
 />
 
-### Status Codes
+### Status codes
 
 | HTTP status | What to do |
 | --- | --- |

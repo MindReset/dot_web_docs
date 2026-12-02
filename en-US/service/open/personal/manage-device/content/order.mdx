@@ -9,14 +9,14 @@ import { TypeTable } from 'src/shadcn/components/type-table';
 
 Move an item to a new position within the loop list.
 
-## Quick Guide
+## Quick guide
 
 ### Prerequisites
 
 1. In the Playground, sign in to Dot and select **Authorize**. In a script, use a [personal API key](/docs/service/open/get_api) or an [OAuth access token](/docs/service/open/personal/create_oauth_client) as a Bearer token.
 2. Get the [serial number](/docs/service/open/personal/manage-device/get_device_id) for a device you can control.
 
-### Request Examples
+### Request examples
 
 <ApiPlayground
   endpoint="/api/authV2/open/device/:deviceId/tasks/:taskType/:taskKey/order"
@@ -63,7 +63,7 @@ Move an item to a new position within the loop list.
   defaultOpen={false}
 />
 
-### Response Example
+### Response example
 
 `HTTP 200`
 
@@ -84,7 +84,7 @@ Move an item to a new position within the loop list.
 
 `POST`
 
-### Path Parameters
+### Path parameters
 
 <TypeTable
   type={{
@@ -106,7 +106,7 @@ Move an item to a new position within the loop list.
   }}
 />
 
-### Request Schema
+### Request schema
 
 <TypeTable
   type={{
@@ -125,7 +125,7 @@ Move an item to a new position within the loop list.
 
 Get the revision from [List device content](/docs/service/open/personal/manage-device/content/list) first. It applies to that device and list only.
 
-### Response Schema
+### Response schema
 
 <TypeTable
   type={{
@@ -142,7 +142,7 @@ Get the revision from [List device content](/docs/service/open/personal/manage-d
   }}
 />
 
-### Status Codes
+### Status codes
 
 | HTTP status | What to do |
 | --- | --- |

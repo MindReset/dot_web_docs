@@ -13,14 +13,14 @@ Text, Image, and Canvas items each have a dedicated update endpoint. Find the ma
 
 <HrefInlineTOC prefix="/docs/service/open/personal/manage-device/content/settings" />
 
-## Quick Guide
+## Quick guide
 
 ### Prerequisites
 
 1. In the Playground, sign in to Dot and select **Authorize**. In a script, use a [personal API key](/docs/service/open/get_api) or an [OAuth access token](/docs/service/open/personal/create_oauth_client) as a Bearer token.
 2. Get the [serial number](/docs/service/open/personal/manage-device/get_device_id) for a device you can control.
 
-### Request Examples
+### Request examples
 
 <ApiPlayground
   endpoint="/api/authV2/open/device/:deviceId/tasks/:taskType/:taskKey/settings"
@@ -81,7 +81,7 @@ Text, Image, and Canvas items each have a dedicated update endpoint. Find the ma
   defaultOpen={false}
 />
 
-### Response Example
+### Response example
 
 `HTTP 200`
 
@@ -102,7 +102,7 @@ Text, Image, and Canvas items each have a dedicated update endpoint. Find the ma
 
 `POST`
 
-### Path Parameters
+### Path parameters
 
 <TypeTable
   type={{
@@ -124,7 +124,7 @@ Text, Image, and Canvas items each have a dedicated update endpoint. Find the ma
   }}
 />
 
-### Request Schema
+### Request schema
 
 <TypeTable
   type={{
@@ -170,7 +170,7 @@ For an image field, use the object returned by [Upload a content image](/docs/se
 
 When details return supportsSavedConnection: true, use connection to choose a saved profile, or send `{"mode":"custom","value":"YOUR_PROVIDER_VALUE"}` from your own script to supply the provider value. Dot encrypts the value for that item. The account holder still needs to grant access for third-party OAuth services.
 
-### Response Schema
+### Response schema
 
 <TypeTable
   type={{
@@ -187,7 +187,7 @@ When details return supportsSavedConnection: true, use connection to choose a sa
   }}
 />
 
-### Status Codes
+### Status codes
 
 | HTTP status | What to do |
 | --- | --- |

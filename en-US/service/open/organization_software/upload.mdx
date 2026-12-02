@@ -9,13 +9,13 @@ import { TypeTable } from 'src/shadcn/components/type-table';
 
 On the Dot. website, open **My organizations → Field Lab → Software**. You need organization membership and a [device software ID](/docs/service/open/organization_software/software_ids). Prepare an OTA `.bin` file built for the device bound to your project.
 
-## Quick Guide
+## Quick guide
 
 ### Prerequisites
 
 [Get an organization credential](/docs/service/open/organization/credentials) and a [device software ID](/docs/service/open/organization_software/software_ids). These steps save a Read Pico beta as a draft.
 
-### Request Examples
+### Request examples
 
 #### 1. Prepare the upload
 
@@ -56,7 +56,7 @@ Once the files are uploaded, submit the `uploadId` before `expiresAt`. Use the A
   }}
 />
 
-### Response Example
+### Response example
 
 #### Prepare the upload
 
@@ -105,11 +105,11 @@ A draft version after a regular upload is confirmed.
 
 `POST` / `PUT`
 
-### Request Schema
+### Request schema
 
 #### 1. Prepare the upload
 
-##### Request Schema
+##### Request schema
 
 <TypeTable
   type={{
@@ -216,7 +216,7 @@ A draft version after a regular upload is confirmed.
 
 #### 3. Complete the upload
 
-##### Request Schema
+##### Request schema
 
 <TypeTable
   type={{
@@ -228,13 +228,13 @@ A draft version after a regular upload is confirmed.
   }}
 />
 
-### Response Schema
+### Response schema
 
 Preparing the upload returns `uploadId`, `expiresAt`, and `uploads`. After sending the files, confirm with `uploadId` before `expiresAt`.
 
 Confirmation returns the version `id` and `state`. A regular upload returns `draft` and can be published using `id`. A resubmitted stable release returns `pending` and a new `reviewId`.
 
-### Status Codes
+### Status codes
 
 | Error | What to do |
 | --- | --- |
