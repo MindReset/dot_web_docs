@@ -7,18 +7,26 @@ Thank you to [eMUQI](https://github.com/eMUQI) for providing a system for Read P
 
 Pico Page is open-source reading device software for Read Pico. It reads EPUB and TXT files from the microSD card offline. You preview layout changes before saving them, look up words in offline dictionaries by long-pressing the text, and continue EPUB reading positions with KOReader. Books, progress, and settings are stored as ordinary files on the card. The interface is available in Simplified Chinese, Traditional Chinese, and English.
 
+<Callout type="info" title="Install now">
+
+Open the Pico Page installer [here](/product/read#system-pico_page) to choose a version and install it over USB.
+
+</Callout>
+
 ## Before you start
 
 Prepare a sufficiently charged Read Pico, a computer running desktop Chrome or Edge, and a USB-C cable that supports data transfer. Close other webpages, flashing tools, or terminals using the device's serial port.
 
 Prepare a microSD card up to 2 TB in exFAT or FAT32 format. Support may vary with the installed system.
 
+## Install through this website
+
 <Steps>
 <Step>
 
-### Open the installer
+### Open the installer and choose a version
 
-Visit the [Pico Page website](https://picopage.wulu.zone/en/) and open the [installer](https://picopage.wulu.zone/en/install/). Read the notes before installing. The installer shows the current version.
+Select **Pico Page** on the [Read Pico product page](/product/read#system-pico_page) and choose a release channel. If you select **Public testing**, read the notice and click **Continue to beta versions**. Choose a version and read its release notes.
 
 </Step>
 <Step>
@@ -27,17 +35,17 @@ Visit the [Pico Page website](https://picopage.wulu.zone/en/) and open the [inst
 
 <Callout type="warn" title="Device data">
 
-Installation overwrites the device's entire internal flash, including the existing system and any settings stored there. Books, reading progress, and Pico Page settings on the microSD card, including saved Wi-Fi networks, are unaffected. The installer refuses devices with flash encryption or secure boot enabled.
+Installation replaces the current system and may clear settings and data in internal storage. The microSD card is not formatted, and its books, reading progress, and Pico Page settings are not deleted.
 
 </Callout>
 
-Connect Read Pico over USB, click **Connect device**, and select the device's serial port in the browser dialog.
+Connect Read Pico with a USB data cable and turn it on. Click **Connect device**, then select Read Pico in the browser's serial-port dialog.
 
-Confirm that the connected device is a Read Pico, then click **Install Pico Page**.
+Click the **Install** button for your chosen version, read the confirmation, and click **Install system** to start. Keep USB connected, the page open, and the computer awake until writing finishes. Wait for the device to restart, or restart it manually if prompted.
 
-Keep USB connected, the page open, and the computer awake during installation. When installation finishes, the device restarts. On first start, choose **English** and tap **Continue**. A short introduction then lets you practice turning pages and shows the reading tools. Tap **Skip** to go straight to the library. You can change the language later under **Settings → Language**.
+On first start, choose **English** and tap **Continue**. A short introduction then lets you practice turning pages and shows the reading tools. Tap **Skip** to go straight to the library. You can change the language later under **Settings → Language**.
 
-If the serial port is missing or the device does not connect, follow the installer's instructions to enter flash mode, then connect again.
+If the serial port is missing or the device does not connect, follow the installer's operating guide, then connect again.
 
 </Step>
 <Step>
@@ -96,7 +104,7 @@ When you move a book, also move its matching `.picopage/` folder next to it, suc
 
 ## Source code and feedback
 
-Pico Page source code, releases, and issue reports are on GitHub. Use the website to install and update the device software.
+Pico Page source code, releases, and issue reports are on GitHub. You can also install and update through the [Pico Page website's installer](https://picopage.wulu.zone/en/install/).
 
 <GithubInfo owner="eMUQI" repo="pico-page" />
 

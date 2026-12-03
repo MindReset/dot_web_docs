@@ -7,6 +7,12 @@ description: 在小纸 Pico 上离线阅读 EPUB 与 TXT，调整字体与排版
 
 Pico Page 是为小纸 Pico 设计的开源阅读系统，离线阅读存储卡上的 EPUB 和 TXT。排版调整先预览再保存，长按正文可用离线词典查词，EPUB 可与 KOReader 接续阅读位置。书籍、进度和设置都以普通文件保存在存储卡上。界面支持简体中文、繁体中文和英文。
 
+<Callout type="info" title="即刻安装">
+
+在[这里](/product/read#system-pico_page)打开 Pico Page 安装器，选择版本并通过 USB 完成刷写。
+
+</Callout>
+
 <figure className="mx-auto w-full max-w-[900px]">
   <img src="https://raw.githubusercontent.com/eMUQI/pico-page/v0.8.0/docs/images/readme-device-gallery.webp" alt="四台小纸 Pico 依次显示 Pico Page 的休眠画面、全屏正文、排版面板和 KOReader 位置比较" width="3240" height="1410" loading="lazy" style={{ width: "100%", height: "auto" }} />
   <figcaption>设备软件界面预览，演示数据</figcaption>
@@ -18,31 +24,33 @@ Pico Page 是为小纸 Pico 设计的开源阅读系统，离线阅读存储卡�
 
 准备一张最大 2 TB 的 microSD 存储卡，格式为 exFAT 或 FAT32，具体支持可能因安装的系统而异。
 
+## 通过本站安装
+
 <Steps>
 <Step>
 
-### 打开安装页面
+### 打开本站安装器
 
-前往 [Pico Page 官网](https://picopage.wulu.zone/)，打开[安装页面](https://picopage.wulu.zone/install/)。阅读安装前的说明，版本以安装页面显示为准。
+前往[小纸 Pico 产品页](/product/read#system-pico_page)，点击 **Pico Page** 卡片，再选择版本频道。选择「公测」时，阅读提示后点击「继续查看公测版本」。接着选择要安装的版本并查看更新日志。
 
 </Step>
 <Step>
 
-### 连接设备并安装
+### 连接设备并刷写
 
 <Callout type="warn" title="设备数据">
 
-安装会覆盖设备的整个内部闪存，清除原有系统和保存在内部闪存中的设置。存储卡上的书籍、阅读进度和 Pico Page 设置（包括已保存的 Wi-Fi）不受影响。启用了闪存加密或安全启动的设备，安装页面会拒绝写入。
+安装会替换设备当前的系统，可能清除内部存储中的设置和数据。microSD 存储卡不会被格式化，其中的书籍、阅读进度和 Pico Page 设置不会被删除。
 
 </Callout>
 
-用 USB 数据线连接小纸 Pico，点击「连接设备」，在浏览器弹窗中选择设备串口。
+用 USB 数据线连接小纸 Pico 并开机。点击「连接设备」，在浏览器弹出的串口列表中选择设备。
 
-勾选「我确认连接的是 Read Pico」，点击「安装 Pico Page」。
+核对系统名称、设备和版本，点击带版本号的「安装」按钮，再按确认窗口的提示开始安装。保持 USB 连接、网页打开和电脑唤醒，直到提示写入完成。等待设备重启，或按安装器提示手动重启。
 
-安装期间，保持 USB 连接和网页打开，避免电脑进入睡眠。安装完成后，设备自动重启。首次使用时，先选择界面语言，点「继续」，再按开机引导练习翻页、了解阅读工具，也可点「跳过」直接进入书库。之后可在「设置 → 语言」中切换界面语言。
+首次使用时，先选择界面语言，点「继续」，再按开机引导练习翻页、了解阅读工具，也可点「跳过」直接进入书库。之后可在「设置 → 语言」中切换界面语言。
 
-找不到串口或无法连接时，按安装页面中的说明进入烧录模式，再重新连接。
+找不到串口或无法连接时，按安装器中的「操作指引」进入 Boot 模式，再重新连接。
 
 </Step>
 <Step>
@@ -93,7 +101,7 @@ Pico Page 是为小纸 Pico 设计的开源阅读系统，离线阅读存储卡�
 
 ## 源码与反馈
 
-Pico Page 的源码、发布版本和问题反馈都在 GitHub 仓库。安装和更新请使用官网。
+Pico Page 的源码、发布版本和问题反馈都在 GitHub 仓库。你也可以通过[官网安装页面](https://picopage.wulu.zone/install/)安装，使用说明和更新方法见 [Pico Page 官网](https://picopage.wulu.zone/)。
 
 <GithubInfo owner="eMUQI" repo="pico-page" />
 
