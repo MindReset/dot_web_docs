@@ -1,0 +1,119 @@
+---
+title: MatteDay
+new: true
+description: Read Pico 向けの電子ペーパーデスク効率化システム。カレンダー・天気、14日間予定、Todoist／TickTick タスク、米国株、オフライン RSS、タイマー、ステータスボードを 1 台に集約。
+---
+
+Read Pico 向けシステムを提供してくださった個人開発者 [wuweiping](https://github.com/wuweiping) 氏に感謝します。
+
+[MatteDay](https://matteday.com/ja) は、Read Pico の 684×1216・16 階調電子ペーパーと下部 3 つのタッチキーにネイティブ対応した無料のデスク効率化システムです。アカウント登録不要で、スマートフォンから QR コードを読み取るだけでカレンダー・タスク・株価・RSS を設定でき、待機中も低消費電力で画面を表示し続けます。
+
+<Callout type="info" title="Web 書き込み入口">
+
+パソコンの Chrome または Edge で [MatteDay Web 書き込み（Read Pico）](https://matteday.com/ja/flash?board=readpico)を開き、**MindReset Read Pico** を選択すると USB-C 経由でそのままインストールできます。
+
+</Callout>
+
+## はじめる前に
+
+十分に充電した Read Pico、デスクトップ版 Chrome または Edge が使えるパソコン、データ通信対応の USB-C ケーブルを用意してください。シリアルポートを使用する他のページ、書き込みツール、ターミナルは事前に閉じてください。
+
+microSD カードは**任意**です。MatteDay は日本語・英語・中国語フォントと本体キャッシュを内蔵しているため、カードなしでも全機能を利用できます。FAT32 形式の microSD カードを挿入すると、オフライン RSS 記事の保存容量を拡張でき、`matteday/background.jpg` または `.png`（推奨 `684×1216` 縦長）を待機壁紙として表示できます。
+
+公式デモシステムや他システムから MatteDay へ切り替えると、パーティションと本体の設定が置き換わります。残しておきたいデータは事前にバックアップしてください。
+
+## 公式サイトからインストールする
+
+<Steps>
+<Step>
+
+### 書き込みページを開き機種を確認する
+
+パソコンの Chrome または Edge で [MatteDay Web 書き込みページ](https://matteday.com/ja/flash?board=readpico)を開き、上部で **MindReset Read Pico** が選択されていることを確認します。
+
+ブラウザーはチップを ESP32-S3 として認識するため、同じチップを使う別機種と自動判別できません。接続前に Read Pico が選択されているか確認してください。
+
+</Step>
+<Step>
+
+### 端末を接続して状態を確認する
+
+USB-C データケーブルで Read Pico を接続し、「端末を接続」を押してブラウザーのポート選択から `USB JTAG/serial debug unit`（Windows は `COMx`、macOS は `usbmodem`）を選びます。
+
+端末が表示されない場合は、[はじめに](/docs/read_0/start)の手順で手動の Boot モードに入ってください（電源を入れた状態で USB を抜き、電源キーを素早く 2 回押して 3 回目を長押し、背面ランプが赤白交互に点滅して消灯したら離し、USB を再接続）。
+
+</Step>
+<Step>
+
+### インストール方式を選んで完了を待つ
+
+端末の確認が完了したら、初回は推奨の「完全インストール」を選択します。MatteDay 導入後のアップデート時は、Wi-Fi や端末 ID を保持したまま更新できる「標準アップグレード」または「高速アップグレード」を選べます。
+
+書き込み開始後は USB 接続とページを保ち、パソコンをスリープさせずに完了まで待ちます（約 30 秒〜3 分）。完了後も前の画面が残る場合は、USB ケーブルを抜いて電源キーを 1 回短押しすると MatteDay が起動します。
+
+</Step>
+<Step>
+
+### Wi-Fi 設定とデータ連携
+
+初回起動時は画面の案内に従い `MatteDay-Setup` または QR コードから 2.4 GHz Wi-Fi に接続します。続いて本体の「設定 → スマホ設定」を開き、スマートフォンで QR コードを読み取るか、パソコンで [matteday.com/ja/pair](https://matteday.com/ja/pair) に 8 桁のコードを入力して、地域・カレンダー・タスク・ウォッチリスト・RSS を設定します。
+
+</Step>
+</Steps>
+
+## 主な機能
+
+以下の画像は公式サイトの機能紹介用イメージ（デモデータ使用）です。実際の 16 階調表現や更新挙動は Read Pico 実機をご確認ください。
+
+### カレンダー・天気と 14 日間の予定
+
+ホーム画面に日めくりカレンダー、天気、9 つの機能タイルを配置。予定ページでは今後 14 日間のスケジュールを日付ごとに表示し、開始前の点滅通知にも対応します。iCloud、Google、WeCom、DingTalk、Feishu、および標準 CalDAV / ICS カレンダーを複数連携できます。
+
+<figure className="mx-auto w-full max-w-xs">
+  <img src="https://matteday.com/img/screens/sched-ja.webp" alt="MatteDay の 14 日間予定画面" width="1080" height="1920" loading="lazy" className="m-0 h-auto w-full rounded-lg border" />
+  <figcaption>予定：複数カレンダーの 14 日間スケジュール</figcaption>
+</figure>
+
+### タスク双方向同期
+
+Todoist、TickTick、Dida365 との連携および手動タスク管理に対応。Read Pico の画面上で完了チェックや取り消しを行うと、元のアプリにも同期されます。
+
+<figure className="mx-auto w-full max-w-xs">
+  <img src="https://matteday.com/img/screens/tasks-ja.webp" alt="MatteDay のタスク一覧画面" width="1080" height="1920" loading="lazy" className="m-0 h-auto w-full rounded-lg border" />
+  <figcaption>タスク：電子ペーパー上で完了チェックして元アプリへ反映</figcaption>
+</figure>
+
+### オフライン RSS・米国株・集中ツール
+
+- **オフライン RSS リーダー**：最大 10 件の RSS / Atom フィードを登録でき、日本語・英語・中国語混在の記事をオフラインで閲覧可能。
+- **米国株マーケット**：SPY・QQQ・DIA の主要 ETF と最大 8 銘柄のウォッチリストを表示。休場中は更新を止めて節電します。
+- **タイマー＆ステータスボード**：15 / 25 / 45 / 60 分のポモドーロタイマーと、集中・会議中・離席中・対応可能などのデスク表示ボードを備えます。
+
+<figure className="mx-auto w-full max-w-xs">
+  <img src="https://matteday.com/img/screens/reader-ja.webp" alt="MatteDay のオフライン RSS 読書画面" width="1080" height="1920" loading="lazy" className="m-0 h-auto w-full rounded-lg border" />
+  <figcaption>リーダー：部分更新による快適なオフライン RSS 閲覧</figcaption>
+</figure>
+
+### Read Pico 下部 3 キーと待機壁紙
+
+- **下部 3 つのタッチキー**：左（`—`）でホームへ戻る、中央（`○`）で 1 つ前の画面へ戻る、右（`—`）で手動全体リフレッシュ（残像クリア）。
+- **待機画面**：スリープ中に日めくりカレンダーと天気を表示するほか、microSD カード内の `matteday/background.jpg` / `.png`（推奨 `684×1216`）を 16 階調で待機壁紙として表示できます。
+
+## アップデート・その他の導入方法・制限事項
+
+- **Wi-Fi OTA アップデート**：本体の「設定 → ソフトウェア更新」から SHA-256 検証および自動ロールバック付きで更新できます。
+- **オフライン完全イメージ**：[MatteDay Web 書き込みページ](https://matteday.com/ja/flash?board=readpico)のサイドバーから 16 MB 完全イメージをダウンロードし、`esptool` でオフセット `0x0` へ書き込むことも可能です。
+- **既知の制限**：クラウド同期は 2.4 GHz Wi-Fi のみ対応（同期済みの予定・タスク・RSS はオフライン閲覧可能）。デスク効率化ツールとして設計されており、ローカルの EPUB / TXT 電子書籍リーダー機能は搭載していません。
+
+## ガイドとお問い合わせ
+
+- **FAQ・端末ガイド**：[MatteDay ガイド（Read Pico）](https://matteday.com/ja/help?board=readpico)
+- **更新履歴**：[MatteDay 更新履歴](https://matteday.com/ja/changelog)
+- **お問い合わせ・フィードバック**：`privacy@matteday.com`
+
+## インストールとサポート
+
+<Cards>
+  <Card href="/docs/read_0/faq/firmware_install" title="インストールと使用に関する FAQ">microSD カード、シリアル接続、導入後のトラブル対処を確認できます。</Card>
+  <Card href="/docs/read_0/firmware" title="公式デモシステムに戻す">ビルドと書き込み手順に従って公式デモファームウェアへ戻せます。</Card>
+</Cards>

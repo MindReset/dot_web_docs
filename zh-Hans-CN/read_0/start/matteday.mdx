@@ -1,0 +1,119 @@
+---
+title: MatteDay
+new: true
+description: 面向小纸 Pico 的墨水屏桌面效率系统：集台历天气、14 天多源日程、Todoist 与滴答清单任务、美股行情、离线 RSS 阅读、番茄钟与桌面状态牌于一屏。
+---
+
+感谢独立开发者 [wuweiping](https://github.com/wuweiping) 为小纸 Pico 提供系统。
+
+[MatteDay](https://matteday.com/zh) 是一款免费的墨水屏桌面效率系统，针对小纸 Pico 的 684×1216、16 级灰阶墨水屏与底部三颗触控键做了原生适配。无需注册账号，通过手机扫码即可配置日历、待办、自选股与 RSS 订阅，休眠时画面常驻不耗电。
+
+<Callout type="info" title="在线安装入口">
+
+在电脑的 Chrome 或 Edge 中打开 [MatteDay 在线烧录（Read Pico）](https://matteday.com/zh/flash?board=readpico)，选择 **MindReset Read Pico** 即可通过 USB-C 一键刷写。
+
+</Callout>
+
+## 开始之前
+
+准备电量充足的小纸 Pico、使用桌面版 Chrome 或 Edge 的电脑，以及支持数据传输的 USB-C 数据线。刷写前请关闭其他占用设备串口的网页、刷写工具或终端。
+
+microSD 存储卡为**可选**配置。MatteDay 内置中、英、日三语字库与本机离线缓存，不插卡即可完整使用；插入 FAT32 格式的 microSD 卡后，可扩展离线 RSS 文章缓存空间，并支持将 `684×1216` 竖图放到 `matteday/background.jpg` 或 `.png` 作为待机壁纸。
+
+首次从官方演示系统或其他系统切换到 MatteDay 会替换整机分区与数据，请先备份需要保留的内容。
+
+## 通过官网安装
+
+<Steps>
+<Step>
+
+### 打开烧录页并确认机型
+
+在电脑的 Chrome 或 Edge 中打开 [MatteDay 在线烧录页面](https://matteday.com/zh/flash?board=readpico)，在页面顶部确认已选中 **MindReset Read Pico**。
+
+浏览器会将设备识别为 ESP32-S3，无法自动区分其他使用同一芯片的机型，请确认当前选中的设备型号与实际硬件一致。
+
+</Step>
+<Step>
+
+### 连接设备并检查分区
+
+用 USB-C 数据线连接小纸 Pico，点击「连接设备」，在浏览器弹出的串口列表中选择 `USB JTAG/serial debug unit`（Windows 显示 `COMx`，macOS 显示 `usbmodem`）。
+
+如果设备未出现在列表中，可先参考[操作指引](/docs/read_0/start)手动进入刷机（Boot）模式：保持开机并拔下 USB 线，快速短按两次电源键后第三次按住，待背面指示灯红白交替闪烁并熄灭后松开，再接回 USB 线重新连接。
+
+</Step>
+<Step>
+
+### 选择安装方式并等待完成
+
+设备检测通过后，首次安装选择默认推荐的「完整安装」，后续通过网页升级 MatteDay 时可选择保留 Wi-Fi 与配置的「标准升级」或「快速升级」。
+
+点击开始写入，等待进度走完（约 30 秒至 3 分钟）。期间请保持 USB 连接、网页打开且电脑不进入睡眠。写入完成后，如果屏幕仍停留在旧画面，拔下 USB 线并短按一次电源键重启即可进入 MatteDay。
+
+</Step>
+<Step>
+
+### 配网并绑定桌面数据
+
+首次开机按屏幕提示用手机扫码或连接 `MatteDay-Setup` 热点完成 2.4 GHz Wi-Fi 配网。随后在设备中打开「设置 → 手机配置」，扫码或在电脑访问 [matteday.com/zh/pair](https://matteday.com/zh/pair) 输入 8 位配对码，即可免注册配置城市、日历、任务清单、自选股与 RSS 订阅源。
+
+</Step>
+</Steps>
+
+## 主要功能
+
+以下界面图片来自官网功能展示图（数据为演示数据），实际 16 级灰阶与刷新效果以小纸 Pico 实机为准。
+
+### 日历天气与 14 天多源日程
+
+主页整合今日台历、天气与九宫格应用入口，日程页按天展示未来 14 天安排并支持会前屏幕闪烁提醒。支持同时订阅 iCloud、Google、企业微信、钉钉、飞书或任意标准 CalDAV / ICS 日历。
+
+<figure className="mx-auto w-full max-w-xs">
+  <img src="https://matteday.com/img/screens/sched-zh.webp" alt="MatteDay 14 天日程界面展示，按天分组列出会议与全天事项" width="1080" height="1920" loading="lazy" className="m-0 h-auto w-full rounded-lg border" />
+  <figcaption>14 天日程：支持多日历聚合与全天事项</figcaption>
+</figure>
+
+### 待办任务双向同步
+
+支持连接 Todoist、滴答清单（Dida365）与 TickTick，也支持在配置页手动添加待办。在墨水屏上直接勾选完成或撤销，状态会同步回原 App，逾期与重点任务会突出标示。
+
+<figure className="mx-auto w-full max-w-xs">
+  <img src="https://matteday.com/img/screens/tasks-zh.webp" alt="MatteDay 任务列表界面展示，支持直接勾选完成并与 Todoist 和滴答清单同步" width="1080" height="1920" loading="lazy" className="m-0 h-auto w-full rounded-lg border" />
+  <figcaption>待办任务：直接在墨水屏勾选并回写原 App</figcaption>
+</figure>
+
+### 离线 RSS 阅读、美股行情与专注工具
+
+- **离线 RSS 阅读**：支持最多 10 个 RSS / Atom 订阅源，支持中、英、日混排与离线阅读。
+- **美股行情**：常驻 SPY、QQQ、DIA 三大指数 ETF，支持最多 8 只自选股，休市期间不刷屏省电。
+- **番茄钟与桌面状态牌**：提供 15 / 25 / 45 / 60 分钟专注计时，以及「专注中 / 开会中 / 暂离 / 欢迎交流」等桌面状态牌；计时与状态牌期间仅按需低频刷新。
+
+<figure className="mx-auto w-full max-w-xs">
+  <img src="https://matteday.com/img/screens/reader-zh.webp" alt="MatteDay 离线 RSS 阅读界面展示" width="1080" height="1920" loading="lazy" className="m-0 h-auto w-full rounded-lg border" />
+  <figcaption>离线阅读：支持中英日混排与局部翻页</figcaption>
+</figure>
+
+### 小纸 Pico 底部三键与待机壁纸
+
+- **底部三颗触控键**：左键（`—`）一键回桌面，中键（`○`）返回上一级，右键（`—`）触发手动全刷清残影。
+- **待机画面**：休眠时可显示今日台历天气，或自动加载 microSD 卡 `matteday/background.jpg` / `.png`（推荐 `684×1216` 竖图，支持 16 级灰阶渲染）。
+
+## 更新方式、其他安装与已知限制
+
+- **在线 OTA 更新**：联网后可在设备端「设置 → 软件更新」直接检查并升级固件，内置 SHA-256 校验与启动失败自动回滚保护。
+- **离线完整包安装**：如需本地命令行刷写，可在 [MatteDay 在线烧录页](https://matteday.com/zh/flash?board=readpico) 右侧下载 Read Pico 16 MB 完整镜像，通过 `esptool` 写入偏移 `0x0`。
+- **已知限制**：云端同步仅支持 2.4 GHz Wi-Fi（已同步的日程、待办与 RSS 文章可离线查看）；系统定位为桌面日程与效率工具，不提供本地 EPUB / TXT 电子书阅读器功能。
+
+## 使用帮助与问题反馈
+
+- **使用帮助与常见问题**：[MatteDay 帮助中心（Read Pico）](https://matteday.com/zh/help?board=readpico)
+- **版本更新说明**：[MatteDay 更新日志](https://matteday.com/zh/changelog)
+- **问题反馈与联系开发者**：发送邮件至 `privacy@matteday.com`
+
+## 安装与使用帮助
+
+<Cards>
+  <Card href="/docs/read_0/faq/firmware_install" title="安装与使用常见问题">查看存储卡、串口连接和安装后卡顿等问题的处理方法。</Card>
+  <Card href="/docs/read_0/firmware" title="恢复官方演示系统">按编译与刷写步骤恢复官方演示系统。</Card>
+</Cards>
