@@ -4,15 +4,9 @@ new: true
 description: 面向小纸 Pico 的墨水屏桌面效率系统：集台历天气、14 天多源日程、Todoist 与滴答清单任务、美股行情、离线 RSS 阅读、番茄钟与桌面状态牌于一屏。
 ---
 
-感谢独立开发者 [wuweiping](https://github.com/wuweiping) 为小纸 Pico 提供系统。
+感谢 [wuweiping](https://github.com/wuweiping) 为小纸 Pico 提供系统。
 
-[MatteDay](https://matteday.com/zh) 是一款免费的墨水屏桌面效率系统，针对小纸 Pico 的 684×1216、16 级灰阶墨水屏与底部三颗触控键做了原生适配。无需注册账号，通过手机扫码即可配置日历、待办、自选股与 RSS 订阅，休眠时画面常驻不耗电。
-
-<Callout type="info" title="在线安装入口">
-
-在电脑的 Chrome 或 Edge 中打开 [MatteDay 在线烧录（Read Pico）](https://matteday.com/zh/flash?board=readpico)，选择 **MindReset Read Pico** 即可通过 USB-C 一键刷写。
-
-</Callout>
+[MatteDay](https://matteday.com/zh) 是一款免费的墨水屏桌面效率系统。你可以在小纸 Pico 上查看日历、待办、自选股与 RSS 文章，无需注册账号，通过手机扫码即可配置。
 
 ## 开始之前
 
@@ -40,16 +34,16 @@ microSD 存储卡为**可选**配置。MatteDay 内置中、英、日三语字�
 
 用 USB-C 数据线连接小纸 Pico，点击「连接设备」，在浏览器弹出的串口列表中选择 `USB JTAG/serial debug unit`（Windows 显示 `COMx`，macOS 显示 `usbmodem`）。
 
-如果设备未出现在列表中，可先参考[操作指引](/docs/read_0/start)手动进入刷机（Boot）模式：保持开机并拔下 USB 线，快速短按两次电源键后第三次按住，待背面指示灯红白交替闪烁并熄灭后松开，再接回 USB 线重新连接。
+如果设备未出现在列表中，可按小纸 Pico 的[操作指引](/docs/read_0/start#操作指引)进入刷机（Boot）模式，再重新连接。
 
 </Step>
 <Step>
 
 ### 选择安装方式并等待完成
 
-设备检测通过后，首次安装选择默认推荐的「完整安装」，后续通过网页升级 MatteDay 时可选择保留 Wi-Fi 与配置的「标准升级」或「快速升级」。
+设备检测通过后，首次安装选择推荐的「安装 MatteDay（程序 + 字库）」。后续通过网页升级 MatteDay 时，可选择保留 Wi-Fi 与配置的「标准升级」；字库已是最新时，也可选择仅更新程序的「极速升级」。
 
-点击开始写入，等待进度走完（约 30 秒至 3 分钟）。期间请保持 USB 连接、网页打开且电脑不进入睡眠。写入完成后，如果屏幕仍停留在旧画面，拔下 USB 线并短按一次电源键重启即可进入 MatteDay。
+点击开始写入，等待进度走完（约 30 秒至 3 分钟）。期间请保持 USB 连接、网页打开且电脑不进入睡眠。写入完成后等待设备启动；如果没有响应，可按[操作指引](/docs/read_0/start#操作指引)强制关机后重新开机。
 
 </Step>
 <Step>
@@ -96,7 +90,7 @@ microSD 存储卡为**可选**配置。MatteDay 内置中、英、日三语字�
 
 ### 小纸 Pico 底部三键与待机壁纸
 
-- **底部三颗触控键**：左键（`—`）一键回桌面，中键（`○`）返回上一级，右键（`—`）触发手动全刷清残影。
+- **底部三颗触控键**：左键（`—`）返回，中键（`○`）回到主页，在主页按中键可全屏刷新清除残影；右键（`—`）在列表与正文页翻到下一页。
 - **待机画面**：休眠时可显示今日台历天气，或自动加载 microSD 卡 `matteday/background.jpg` / `.png`（推荐 `684×1216` 竖图，支持 16 级灰阶渲染）。
 
 ## 更新方式、其他安装与已知限制

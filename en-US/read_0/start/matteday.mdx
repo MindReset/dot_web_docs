@@ -4,15 +4,9 @@ new: true
 description: An E-Ink desk productivity companion for Read Pico featuring calendar and weather, 14-day multi-calendar schedules, Todoist & TickTick tasks, US market quotes, offline RSS reading, Pomodoro timer, and status signs.
 ---
 
-Thank you to independent developer [wuweiping](https://github.com/wuweiping) for providing a system for Read Pico.
+Thank you to [wuweiping](https://github.com/wuweiping) for providing a system for Read Pico.
 
-[MatteDay](https://matteday.com/en) is a free E-Ink desk productivity system natively adapted for Read Pico's 684×1216 16-level grayscale display and three bottom touch keys. No account registration is required—scan a QR code from your phone to configure calendars, tasks, stocks, and RSS feeds while the screen holds its standby view with minimal power draw.
-
-<Callout type="info" title="Web Flash Installer">
-
-Open [MatteDay Web Flash (Read Pico)](https://matteday.com/en/flash?board=readpico) in desktop Chrome or Edge, make sure **MindReset Read Pico** is selected, and flash directly over USB-C.
-
-</Callout>
+[MatteDay](https://matteday.com/en) is a free E-Ink desk productivity system. You can view calendars, tasks, stocks, and RSS articles on Read Pico. Scan a QR code from your phone to configure it without registering an account.
 
 ## Before you start
 
@@ -40,16 +34,16 @@ Because browsers identify the chip as ESP32-S3 and cannot automatically distingu
 
 Connect Read Pico with a USB-C data cable, click **Connect device**, and choose `USB JTAG/serial debug unit` (`COMx` on Windows, `usbmodem` on macOS) in the browser's port prompt.
 
-If the port does not appear, put the device into Boot mode following [Getting started](/docs/read_0/start): keep the device powered on and unplug USB, quickly press Power twice and hold on the third press until the rear LED alternates red/white and turns off, then reconnect USB.
+If the port does not appear, follow Read Pico's [power button guide](/docs/read_0/start#power-button-guide) to enter Boot mode, then connect again.
 
 </Step>
 <Step>
 
 ### Choose an install mode and wait for completion
 
-Once device inspection succeeds, choose the recommended **Full Install** for first-time setup. When upgrading an existing MatteDay installation over USB later, choose **Standard Upgrade** or **Fast Upgrade** to preserve Wi-Fi credentials and your device ID.
+Once device inspection succeeds, choose the recommended **Install MatteDay (app + fonts)** for first-time setup. For later USB updates, **Standard Upgrade** preserves Wi-Fi credentials and your configuration. If the fonts are already up to date, you can also choose **Fast Upgrade** to update only the app.
 
-Start writing and keep USB connected, the browser tab open, and your computer awake until finished (~30 seconds to 3 minutes). If the screen still shows the previous image after completion, unplug USB-C and short-press Power once to boot into MatteDay.
+Start writing and keep USB connected, the browser tab open, and your computer awake until finished (~30 seconds to 3 minutes). Wait for the device to start. If it is unresponsive, follow the [power button guide](/docs/read_0/start#power-button-guide) to force a shutdown and turn it back on.
 
 </Step>
 <Step>
@@ -96,7 +90,7 @@ Connect Todoist, TickTick, or Dida365, or manage manual tasks directly from setu
 
 ### Read Pico bottom keys and standby wallpaper
 
-- **Three bottom touch keys**: Left (`—`) returns to Home, Center (`○`) goes Back, and Right (`—`) triggers a manual full refresh to clear any ghosting.
+- **Three bottom touch keys**: Left (`—`) goes Back. Center (`○`) returns to Home; pressing it on Home triggers a full refresh to clear ghosting. Right (`—`) advances to the next page in lists and articles.
 - **Standby display**: Shows today's calendar and weather while sleeping, or renders a custom `684×1216` portrait wallpaper from `matteday/background.jpg` or `.png` on a microSD card in 16-level grayscale.
 
 ## Updates, offline flashing, and known limitations

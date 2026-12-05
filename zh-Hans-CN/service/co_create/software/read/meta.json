@@ -2,7 +2,6 @@
     "title": "小纸",
     "defaultOpen": false,
     "pages": [
-        "[BrightOS](/docs/read_0/start/brightos)",
         "[CrossMux](/docs/read_0/start/crossmux)",
         "[kiikoread](/docs/read_0/start/kiikoread)",
         "[RickyOS](/docs/read_0/start/rickyos)",
@@ -26,6 +25,7 @@
         "[Lumi](/docs/read_0/start/lumi)",
         "[阅读卡片 EDC Book](/docs/read_0/start/edc_book)",
         "[墨阅书匣](/docs/read_0/start/moyue_bookbox)",
+        "[BrightOS](/docs/read_0/start/brightos)",
         "[MatteDay](/docs/read_0/start/matteday)",
         "../quota_frame",
         "../pico_manager"
