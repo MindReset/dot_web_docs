@@ -1,78 +1,66 @@
 ---
 title: RickyOS
-description: Open a book. Leave a little time for yourself. A reading and lifestyle system by Ricky AI Studio.
+description: Resume reading and view reading stats on Read Pico, adjust fonts and layout, and customize the standby screen with a picture or book cover.
 ---
 
 Thank you to [Ricky Young](https://github.com/chinoryunqin) and the [RickyOS team](https://rickyaistudio.com/) for providing a system for Read Pico.
 
-## Before you start
+RickyOS is a third-party reading system by Ricky AI Studio, based on CrossMux. Pick up the last book from the home screen, set up the page the way you like it, and use the cover of your current book as the standby screen.
+
+<Callout type="info" title="Install now">
+
+Open the RickyOS installer [here](/product/read#system-rickyos) to choose a version and install it over USB.
+
+</Callout>
+
+## Reading with RickyOS
 
 <CustomCloudImage osSrc="dot/docs/rickyos_1_1791255643903.png" alt="RickyOS reading and lifestyle system" />
 
+### Pick up where you left off
+
+The home screen shows recent books and reading stats. You can personalize it with a nickname, avatar, and short greeting. Filter the library by books in progress or unread books to find what you want to read.
+
+### Adjust the reading layout
+
+Change the font and its weight, jump to chapters from the table of contents, and bookmark passages to revisit. Markdown documents show formatted headings, quotations, and tables, with a table of contents for jumping to a heading. RickyOS 1.2 also lets you read Chinese classics in vertical text or turn the pages with a little dog for company. [RickyOS release notes](https://github.com/chinoryunqin/RickyOS/releases) · [RickyOS product page](https://rickyaistudio.com/rickyos.html)
+
+### Choose what stays on screen
+
+Set the standby screen to your own picture, the cover of your current book, or a calendar and clock. You can also leave the current reading page on screen and choose a separate display for when the device is turned off.
+
+## Before you start
+
 Prepare a Read Pico with sufficient charge, a computer running desktop Chrome or Edge, and a USB-C data cable. Close other webpages, flashing tools, or terminals using the device's serial port.
 
-You do not need to install another system first. The website checks the current system and selects the installation method.
+Installing through this website replaces your current system and may clear device settings and data. Back up anything you want to keep first.
+
+## Install through this website
 
 <Steps>
 <Step>
 
-### Open the installation page
+### Open the installer and choose a version
 
-Open the [RickyOS website](https://rickyaistudio.com/) in Chrome or Edge on your computer, then click **安装 RickyOS** (Install RickyOS) to open the installer. Check the page for the system version.
-
-</Step>
-<Step>
-
-### Connect your device
-
-Connect Read Pico to your computer with the USB data cable. Select the device confirmation checkbox and click **连接并检查设备** (Connect and check device). In the browser picker, select Read Pico's serial port and click **Connect**.
-
-If you are unsure which entry to use, cancel the picker, unplug and reconnect the device, and look for the newly added port. Once connected, the page shows **芯片检查通过** (Chip check passed). The device's system has not been changed at this point.
-
-<CustomCloudImage osSrc="dot/docs/rickyos_2_1791255643905.png" alt="RickyOS installer and device connection options" />
+Select **RickyOS** on the [Read Pico product page](/product/read#system-rickyos) and choose a release channel. If you select **Public testing**, read the notice and click **Continue to beta versions**. Choose a version and read its release notes.
 
 </Step>
 <Step>
 
-### Check your device and choose whether to back up
+### Connect and install
 
-To keep a copy of the current system, select **先备份完整 16 MB Flash** (Back up the full 16 MB Flash first), then click **备份并检查设备** (Back up and check device). The backup downloads automatically when complete. Save the file. It does not include the contents of the microSD card.
+Connect Read Pico with a USB data cable and turn it on. Click **Connect device**, then select Read Pico in the browser’s serial-port dialog. If you are unsure which entry to use, close the dialog, reconnect the device, and look for the newly added port.
 
-If you do not need a backup, click **检查设备** (Check device). The website reads the partition and boot information and selects the installation method:
-
-- If it detects a compatible CrossMux or RickyOS installation, it updates only the application.
-- For the official demo system or another system, it performs a full installation.
-
-Read the installation notes shown on the page and wait for the check to finish before continuing.
-
-<CustomCloudImage osSrc="dot/docs/rickyos_3_1791255643905.png" alt="Check the current system, choose a backup, and confirm RickyOS installation" />
-
-</Step>
-<Step>
-
-### Confirm installation
-
-<Callout type="warn" title="Device data">
-
-A full installation replaces the current system and clears internal files and settings. Back up any data you want to keep first. The website does not access the microSD card, so books on the card are not affected.
-
-</Callout>
-
-Select the installation confirmation checkbox, then click **安装 RickyOS** (Install RickyOS). Keep USB connected and the page open. Do not unplug the cable or let your computer go to sleep.
-
-</Step>
-<Step>
-
-### Wait for installation to finish
-
-The page shows download, flashing, and verification progress. Wait for **校验通过，请确认设备出现 RickyOS 首页。** (Verification passed; check that the device shows the RickyOS home screen), then confirm that Read Pico has restarted and displays the RickyOS home screen.
+Check the device and version, click **Install**, then click **Install system** to confirm. Keep USB connected, the page open, and the computer awake until writing finishes. Wait for the device to restart, or restart it manually if prompted. Check that the device shows the RickyOS home screen.
 
 </Step>
 </Steps>
 
-## Other installation options
+## Project resources
 
-You can also follow the repository's instructions to build and flash the system, or fork the project for further development.
+Visit the [RickyOS website](https://rickyaistudio.com/) to learn about backing up the device’s 16 MB of internal storage and updating just the application on compatible versions of CrossMux or RickyOS. Back up microSD files separately.
+
+The repository below provides source code for RickyOS 1.1.x and earlier under the MIT license. Ricky AI Studio distributes 1.2.0 and later as free downloads for personal use. [RickyOS license terms](https://rickyaistudio.com/licenses.html)
 
 <GithubInfo owner="chinoryunqin" repo="RickyOS" />
 
