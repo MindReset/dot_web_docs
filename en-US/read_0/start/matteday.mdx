@@ -1,0 +1,119 @@
+---
+title: MatteDay
+new: true
+description: An E-Ink desk productivity companion for Read Pico featuring calendar and weather, 14-day multi-calendar schedules, Todoist & TickTick tasks, US market quotes, offline RSS reading, Pomodoro timer, and status signs.
+---
+
+Thank you to independent developer [wuweiping](https://github.com/wuweiping) for providing a system for Read Pico.
+
+[MatteDay](https://matteday.com/en) is a free E-Ink desk productivity system natively adapted for Read Pico's 684×1216 16-level grayscale display and three bottom touch keys. No account registration is required—scan a QR code from your phone to configure calendars, tasks, stocks, and RSS feeds while the screen holds its standby view with minimal power draw.
+
+<Callout type="info" title="Web Flash Installer">
+
+Open [MatteDay Web Flash (Read Pico)](https://matteday.com/en/flash?board=readpico) in desktop Chrome or Edge, make sure **MindReset Read Pico** is selected, and flash directly over USB-C.
+
+</Callout>
+
+## Before you start
+
+Prepare a sufficiently charged Read Pico, a computer running desktop Chrome or Edge, and a data-capable USB-C cable. Close any other browser tabs, flashing tools, or serial terminals using the device's port.
+
+A microSD card is **optional**. MatteDay ships with built-in English, Chinese, and Japanese fonts plus on-device flash cache so it works out of the box without a card. Inserting a FAT32 microSD card expands offline RSS article storage and lets you place a custom `684×1216` standby wallpaper at `matteday/background.jpg` or `.png`.
+
+Switching to MatteDay from the demo firmware or another system replaces the device's partitions and local settings. Back up any data you want to keep beforehand.
+
+## Install through the website
+
+<Steps>
+<Step>
+
+### Open the Web Flasher and select Read Pico
+
+Open [MatteDay Web Flash](https://matteday.com/en/flash?board=readpico) in desktop Chrome or Edge and verify **MindReset Read Pico** is selected at the top.
+
+Because browsers identify the chip as ESP32-S3 and cannot automatically distinguish other ESP32-S3 devices, confirm the selected hardware matches your Read Pico before connecting.
+
+</Step>
+<Step>
+
+### Connect and inspect the device
+
+Connect Read Pico with a USB-C data cable, click **Connect device**, and choose `USB JTAG/serial debug unit` (`COMx` on Windows, `usbmodem` on macOS) in the browser's port prompt.
+
+If the port does not appear, put the device into Boot mode following [Getting started](/docs/read_0/start): keep the device powered on and unplug USB, quickly press Power twice and hold on the third press until the rear LED alternates red/white and turns off, then reconnect USB.
+
+</Step>
+<Step>
+
+### Choose an install mode and wait for completion
+
+Once device inspection succeeds, choose the recommended **Full Install** for first-time setup. When upgrading an existing MatteDay installation over USB later, choose **Standard Upgrade** or **Fast Upgrade** to preserve Wi-Fi credentials and your device ID.
+
+Start writing and keep USB connected, the browser tab open, and your computer awake until finished (~30 seconds to 3 minutes). If the screen still shows the previous image after completion, unplug USB-C and short-press Power once to boot into MatteDay.
+
+</Step>
+<Step>
+
+### Connect Wi-Fi and configure your desk
+
+Follow the on-screen guide on first boot to join the `MatteDay-Setup` hotspot (or scan the QR code) and configure 2.4 GHz Wi-Fi. Then open **Settings → Phone setup** on the device to scan the QR code—or enter the 8-digit pairing code at [matteday.com/en/pair](https://matteday.com/en/pair)—to add calendars, task providers, stock symbols, and RSS feeds.
+
+</Step>
+</Steps>
+
+## Main features
+
+The screenshots below are official UI showcase renders using sample data. Actual 16-level grayscale contrast and refresh behavior reflect the physical Read Pico display.
+
+### Calendar, weather, and 14-day schedule
+
+The home screen combines today's desk calendar, weather, and a 9-tile launcher. Schedule displays the next 14 days grouped by day with pre-meeting screen-flash reminders, supporting multiple feeds from iCloud, Google, WeCom, DingTalk, Feishu, and standard CalDAV / ICS calendars.
+
+<figure className="mx-auto w-full max-w-xs">
+  <img src="https://matteday.com/img/screens/sched-en.webp" alt="MatteDay 14-day schedule view showing grouped events and all-day items" width="1080" height="1920" loading="lazy" className="m-0 h-auto w-full rounded-lg border" />
+  <figcaption>Schedule: multi-calendar 14-day agenda</figcaption>
+</figure>
+
+### Two-way task sync
+
+Connect Todoist, TickTick, or Dida365, or manage manual tasks directly from setup. Checking off or undoing a task on Read Pico writes the completion status back to your upstream app, with overdue and priority tasks highlighted.
+
+<figure className="mx-auto w-full max-w-xs">
+  <img src="https://matteday.com/img/screens/tasks-en.webp" alt="MatteDay tasks view synced with Todoist and TickTick" width="1080" height="1920" loading="lazy" className="m-0 h-auto w-full rounded-lg border" />
+  <figcaption>Tasks: check off items right on the E-Ink screen</figcaption>
+</figure>
+
+### Offline RSS reader, US markets, and focus tools
+
+- **Offline RSS Reader**: Subscribe to up to 10 RSS/Atom feeds with mixed English/Chinese/Japanese typography and offline reading.
+- **US Markets**: Always-ready SPY, QQQ, and DIA index ETFs plus up to 8 watchlist tickers; pauses refreshes when markets are closed to save battery.
+- **Focus Timer & Status Sign**: 15/25/45/60-minute Pomodoro timer and desk status signs (Deep Work, In a Meeting, Be Right Back, Available) with low-power screen updates.
+
+<figure className="mx-auto w-full max-w-xs">
+  <img src="https://matteday.com/img/screens/reader-en.webp" alt="MatteDay offline RSS reader view" width="1080" height="1920" loading="lazy" className="m-0 h-auto w-full rounded-lg border" />
+  <figcaption>Reader: offline RSS with fast partial page turns</figcaption>
+</figure>
+
+### Read Pico bottom keys and standby wallpaper
+
+- **Three bottom touch keys**: Left (`—`) returns to Home, Center (`○`) goes Back, and Right (`—`) triggers a manual full refresh to clear any ghosting.
+- **Standby display**: Shows today's calendar and weather while sleeping, or renders a custom `684×1216` portrait wallpaper from `matteday/background.jpg` or `.png` on a microSD card in 16-level grayscale.
+
+## Updates, offline flashing, and known limitations
+
+- **Wi-Fi OTA updates**: Check and install firmware updates directly from **Settings → Software updates** with SHA-256 verification and automatic boot rollback.
+- **Offline full image**: Download the 16 MB Read Pico full image from the sidebar on [MatteDay Web Flash](https://matteday.com/en/flash?board=readpico) and flash it at offset `0x0` using `esptool`.
+- **Known limitations**: Cloud sync requires 2.4 GHz Wi-Fi (already synced schedules, tasks, and RSS articles remain viewable offline). MatteDay is designed for desk productivity rather than local EPUB/TXT ebook reading.
+
+## Help and feedback
+
+- **FAQ & Help Guides**: [MatteDay Help Center (Read Pico)](https://matteday.com/en/help?board=readpico)
+- **Release Notes**: [MatteDay Changelog](https://matteday.com/en/changelog)
+- **Contact & Feedback**: Email `contact@matteday.com`
+
+## Installation and troubleshooting
+
+<Cards>
+  <Card href="/docs/read_0/faq/firmware_install" title="Installation and usage FAQ">Troubleshoot microSD cards, serial connections, and post-install issues.</Card>
+  <Card href="/docs/read_0/firmware" title="Restore the demo system">Follow the build and flashing guide to restore the official demo firmware.</Card>
+</Cards>
