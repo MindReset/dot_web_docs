@@ -1,0 +1,80 @@
+---
+title: BrightOS
+description: 面向小纸 Pico 的阅读与学习系统，提供应用桌面、电子书阅读、课程提醒、备忘录、图库、AI、时钟、日历和计算器。
+---
+
+BrightOS 是 BrightWeb Dev Team 为小纸 Pico 开发的阅读与学习系统。系统基于 ESP32-S3 硬件设计，以电子书阅读为核心，同时提供课程表、备忘录、图库、时间工具、计算器和 Bright AI。
+
+- **开发者：** 大猫Leopard
+- **团队：** BrightWeb Dev Team
+- **当前版本：** BrightOS 1.0 Developer Beta
+- **支持设备：** MindReset Read Pico（小纸 Pico）
+
+<img src="https://update.brightweb.top/assets/brightos-system-pages.png" alt="BrightOS 系统页面总览，包括书库、阅读、应用桌面、图库、备忘录、计算器、时钟、日历、设置、课程表、存储状态和 Bright AI" />
+
+## 主要功能
+
+- 开机进入应用桌面，主页键可随时返回桌面。
+- 支持 EPUB、TXT 和 XTC 阅读，并提供书库、阅读进度与实体按键翻页。
+- 支持从 SD 卡导入自定义课程表，在上课时间显示课程提醒。
+- 提供图库、备忘录、翻页日历、时钟和计算器。
+- Bright AI 使用独立应用和屏幕键盘；联网后可使用，离线时会显示网络提示。
+- 设置中的“关于本机”显示设备、芯片、版本和 SD 卡容量状态。
+- 支持设备端 OTA 更新和浏览器在线完整刷写。
+
+## 安装
+
+准备一台电脑、桌面版 Chrome 或 Edge 浏览器、一根支持数据传输的 USB-C 数据线，以及一张可正常使用的 microSD 卡。
+
+<Steps>
+<Step>
+
+### 打开在线刷机页面
+
+在电脑浏览器中打开 [BrightOS 在线刷机](https://update.brightweb.top/)。
+
+</Step>
+<Step>
+
+### 连接设备
+
+使用 USB-C 数据线连接小纸 Pico。关机后按住启动键重新连接 USB，使设备进入下载模式。
+
+</Step>
+<Step>
+
+### 开始刷写
+
+点击“连接设备并刷入 BrightOS”，在浏览器弹出的串口窗口中选择小纸 Pico。等待进度达到 100%，期间保持 USB 连接和浏览器页面开启。
+
+</Step>
+<Step>
+
+### 启动系统
+
+刷写完成后设备会自动重启。首次启动后进入应用桌面；将书籍、图片和课程表文件放入 SD 卡即可使用对应功能。
+
+</Step>
+</Steps>
+
+## 课程表导入
+
+将课程表保存为 CSV 文件并放到 SD 卡指定位置。课程名称应填写完整名称，例如“地理”。系统按课程开始时间提醒，不显示课程地点。
+
+## 更新
+
+可在设备的设置中检查 OTA 更新，也可再次打开 [在线刷机页面](https://update.brightweb.top/) 安装完整固件。在线刷机页同时提供完整固件下载和版本校验信息。
+
+## 当前说明
+
+- 当前版本为 Developer Beta，界面和功能仍会持续更新。
+- Bright AI 需要 Wi-Fi 网络；小纸 Pico 未配置麦克风时使用屏幕键盘输入。
+- 在线刷机使用 Web Serial，需要桌面版 Chrome 或 Edge。
+- 刷写完整固件前请备份 SD 卡中的书籍、课程表、图片和个人记录。
+
+## 帮助与反馈
+
+<Cards>
+  <Card href="https://update.brightweb.top/" title="BrightOS 在线刷机与固件下载">查看当前版本、下载完整固件或连接设备在线刷写。</Card>
+  <Card href="/docs/read_0/faq/firmware_install" title="第三方系统安装问题">查看串口连接、SD 卡和安装后启动问题。</Card>
+</Cards>
