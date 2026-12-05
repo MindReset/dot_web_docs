@@ -2,6 +2,7 @@
     "title": "小纸",
     "defaultOpen": false,
     "pages": [
+        "[BrightOS](/docs/read_0/start/brightos)",
         "[CrossMux](/docs/read_0/start/crossmux)",
         "[kiikoread](/docs/read_0/start/kiikoread)",
         "[RickyOS](/docs/read_0/start/rickyos)",

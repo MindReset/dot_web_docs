@@ -2,6 +2,7 @@
   "defaultOpen": true,
   "title": "开始使用",
   "pages": [
+    "brightos",
     "crossmux",
     "kiikoread",
     "rickyos",
