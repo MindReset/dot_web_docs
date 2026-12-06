@@ -2,75 +2,25 @@
 title: デバイスのリセット
 ---
 
-import { DeviceCurrentStatusTypeMap } from '@/dot_platform_share/constants/device/map.ts';
+## Dot アプリで連携を解除してリセットする
 
-## アプリでリセット
+Quote/0 のデバイス設定で「連携を解除してデバイスをリセット」を選びます。デバイスを Dot アカウントから削除し、本体の設定を消去します。ペアリング画面が表示されてから、もう一度ペアリングしてください。
 
-<Callout type="info" title="「アプリでリセット」はいつ使うべき？">
-	デバイスが電源に接続され、現在のネットワークが利用可能な場合です。Dot. アプリのデバイス右上に
-	<LucideIcon icon={DeviceCurrentStatusTypeMap['IDLE_POWER'].icon} /> のアイコンが表示されているとき、アプリからリセットできます。
-</Callout>
+デバイス側の操作をアプリで確認できない場合は、「アカウントからのみ削除」を選べます。再ペアリングの前に、下記のウェブデバイスツールでリセットしてください。
 
-<Steps>
-<Step>
+## ウェブデバイスツールを使う
 
-### 「その他」タブへスワイプ
+アプリでリセットできない場合は、USB データケーブルでウェブデバイスツールに接続します。
 
-<CustomCloudImage osSrc="dot/docs/reset_device_via_app_1.png" alt="「その他」へ移動" />
-
-</Step>
-
-<Step>
-
-### アイコンの下にあるデバイス一覧をタップ
-
-<CustomCloudImage osSrc="dot/docs/reset_device_via_app_2.png" alt="「デバイス一覧」へ" />
-
-</Step>
-
-<Step>
-
-### デバイスを選択
-
-<CustomCloudImage osSrc="dot/docs/reset_device_via_app_3.png" alt="デバイスを選択" />
-
-</Step>
-
-<Step>
-
-### 「リセット」をタップ
-
-<div className="flex flex-col md:flex-row gap-4">
-	<CustomCloudImage osSrc="dot/docs/reset_device_via_app_4.png" alt="「デバイス一覧」へ" />
-	<CustomCloudImage osSrc="dot/docs/reset_device_via_app_5.png" alt="「デバイス一覧」へ" />
-</div>
-
-</Step>
-
-<Step>
-
-### リセットを確認
-
-<CustomCloudImage osSrc="dot/docs/reset_device_via_app_6.png" alt="リセットを確認" />
-
-</Step>
-
-</Steps>
-
-## Webツールでリセット
-
-<Callout type="info" title="「Webツールでリセット」はいつ使うべき？">
-	デバイスが元のネットワークに接続できない場合、Webツールを使用してネットワークをリセットする必要があります。
-</Callout>
-
-### デバイスをWebツールに接続
+### デバイスを接続する
 
 <include>./device_tool_connect.mdx</include>
 
-### 次のステップ
+### 操作を選ぶ
 
-下の「デバイスをリセット」をタップします。デバイス画面に変化が現れたら、Dot. アプリで再度ペアリングを行ってください。
+- 「デバイスをリセット」はデバイスの設定を消去します。アカウントとの連携は保持されます。
+- 自分のアカウントに連携したデバイスは、「連携を解除してデバイスをリセット」でアカウントとの連携も解除できます。
 
-<Callout type="info">
-	画面に変化がない場合は、一度接続を解除し、ページをリロードしてから再接続してください。
-</Callout>
+ペアリング画面が表示されたら、Dot アプリを開いてもう一度ペアリングしてください。
+
+<Callout type="info">画面が変わらない場合は、接続を解除してページを再読み込みし、接続し直してください。</Callout>
