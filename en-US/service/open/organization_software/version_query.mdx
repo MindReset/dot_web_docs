@@ -1,6 +1,6 @@
 ---
 title: Query versions from a device
-description: Query published device software versions, update status, release notes, and OTA download information.
+description: Query published device software, update status, release notes, and download information for the main application and updater packages.
 new: true
 ---
 
@@ -207,8 +207,8 @@ Both query methods use a JSON request body. Identify the device by its ID or by 
 
 - `version` and `updateVersion` identify the selected version.
 - `needUpdate` is `true` only when the selected version is newer than `currentVersion`. Omitting the installed version still returns the version metadata with `needUpdate` set to `false`.
-- `ota` is `null` when the selected version has no OTA file. If `ota` is present, send a GET request to `ota.downloadUrl` and follow the HTTP 302 redirect to a signed URL valid for up to three minutes. See [Download and update](/docs/service/open/organization_software/download).
-- When the selected version includes an updater, `components.updater` contains its `downloadUrl`, `size` in bytes, and `sha256`. Pass the installed main application version as `version` to get its updater even when `needUpdate` is `false`. The response omits `components` when the version has no updater.
+- `ota` is `null` when the selected version has no Main application package. If `ota` is present, send a GET request to `ota.downloadUrl` and follow the HTTP 302 redirect to a signed URL valid for up to three minutes. See [Download and update](/docs/service/open/organization_software/download).
+- When the selected version includes an updater package, `components.updater` contains its `downloadUrl`, `size` in bytes, and `sha256`. Pass the installed main application version as `version` to get its updater package even when `needUpdate` is `false`. The response omits `components` when the version has no updater package.
 
 <TypeTable
   type={{
@@ -229,7 +229,7 @@ Both query methods use a JSON request body. Identify the device by its ID or by 
   }}
 />
 
-To offer a full flash image or split flash package from a website or flashing tool, get the download URL from the [organization version list or details](/docs/service/open/organization_software/organization_versions).
+To offer a combined flash package or split flash package from a website or flashing tool, get the download URL from the [organization version list or details](/docs/service/open/organization_software/organization_versions).
 
 When you omit `firmwareId` to query official software, `ota` includes both the legacy `ota.path` and the authorized `ota.downloadUrl`. Existing devices can continue to resolve the relative `ota.path` against `https://os-cdn.mindreset.tech/`.
 

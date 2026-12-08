@@ -1,157 +1,218 @@
 ---
 title: Mayos
 new: true
-description: 在墨水屏阅读器上阅读本地书籍和在线小说，支持番茄小说、阅读、星瞳传书，自带胶片风格的锁屏与关机画面。
+description: 在小纸 Pico 上阅读 EPUB、TXT 和 PDF，通过手机传书或在线取书，调整阅读排版，并使用胶片风格的书架、锁屏和关机画面。
 ---
 
-Mayos 是一款墨水屏阅读器固件，支持本地阅读、在线阅读和手机推书。界面分为首页、书架、设置三个页签，各页面用左上角箭头或底部页签返回。当前版本 v1.2（内部 1.2.0），硬件平台为 ESP32-S3、16 MB Flash、8 MB PSRAM，屏幕 684 × 1216。
+感谢 Mayos 开发者为小纸 Pico 提供系统。
+
+Mayos 是面向小纸 Pico 的第三方阅读系统。你可以阅读存储卡中的书籍，通过番茄小说、「阅读」手机 Web 服务或「阅星瞳」App 获取和推送书籍，也可以查看阅读统计。书架、目录和锁屏采用胶片风格。
+
+<Callout type="info" title="即刻安装">
+
+在[这里](/product/read#system-mayos)打开 Mayos 安装器，选择版本并通过 USB 完成刷写。
+
+</Callout>
 
 ## 开始之前
 
-准备 Mayos 阅读器、使用桌面版 Chrome 或 Edge 的电脑，以及支持数据传输的 USB-C 数据线。关闭其他占用设备串口的网页、刷写工具或终端。
+准备电量充足的小纸 Pico、使用桌面版 Chrome 或 Edge 的电脑，以及支持数据传输的 USB-C 数据线。关闭其他占用设备串口的网页、刷写工具或终端。
 
-请准备 microSD 存储卡，用于保存书籍、字体和图片，格式为 exFAT 或 FAT32。书、字体与图片放在存储卡上，刷机不会影响它们。
+准备一张最大 2 TB、格式为 exFAT 或 FAT32 的 microSD 存储卡，用于保存书籍、字体和图片。具体支持可能因安装的系统而异。
 
-安装前请确认数据是否需要保留：整片镜像从 `0x0` 写入，用于新设备或恢复出厂，会清空 Wi-Fi、设置和书架缓存；应用包从 `0x10000` 写入，保留设置、Wi-Fi 密码和阅读进度。
+首次安装或从其他系统切换时，请选择完整安装。合并烧录包会重置设备内部的 Wi-Fi、设置、书架缓存和阅读记录等数据，请先保存需要保留的内容。存储卡上的文件不受刷写影响。
 
-## 通过官网安装
+## 即刻安装
 
 <Steps>
 <Step>
 
-### 打开官网并连接设备
+### 选择系统版本
 
-在电脑的 Chrome 或 Edge 中打开 [Mayos 官网](https://mayos.app.workbuddy.host/?sharecode=WGWLOTMU7A)，查看页面提供的版本和安装提示。请完整保留链接中的 `?sharecode=...` 参数，去掉后固件文件无法下载。
-
-用 USB 数据线连接阅读器并开机。页面提供两个按钮：「刷入完整固件」写入整片镜像，「升级应用（保留数据）」只更新应用部分。点击按钮，在浏览器弹出的串口列表中选择设备，再按页面提示开始写入。若无法连接，按住设备 BOOT 键后再点按钮。
+前往[小纸 Pico 产品页](/product/read#system-mayos)，点击 **Mayos** 卡片，选择版本频道和要安装的版本，并查看更新日志。选择「公测」时，请先阅读提示，再点击「继续查看公测版本」。
 
 </Step>
 <Step>
 
-### 等待安装完成
+### 连接设备
 
-保持 USB 连接、网页打开和电脑唤醒，等待页面显示安装完成。全程约 1–2 分钟，取决于电脑与数据线速度。完成后设备会自动重启进入首页。
+用 USB 数据线连接已开机的小纸 Pico，点击「连接设备」，在浏览器弹出的串口列表中选择设备。无法连接时，可按[操作指引](/docs/read_0/start#操作指引)进入刷机（Boot）模式后重试。
+
+</Step>
+<Step>
+
+### 确认并安装
+
+核对系统名称、设备和版本，点击带版本号的「安装」按钮，再按确认窗口的提示开始安装。保持 USB 连接、网页打开和电脑唤醒，直到提示写入完成。等待设备重启，或按安装器提示手动重启。
+
+</Step>
+</Steps>
+
+## 通过 Mayos 官网安装
+
+<Steps>
+<Step>
+
+### 打开官网并选择安装方式
+
+在电脑的 Chrome 或 Edge 中打开 [Mayos 官网](https://mayos.app.workbuddy.host/?sharecode=WGWLOTMU7A)，查看当前版本和安装说明。
+
+首次安装或切换系统时，选择「刷入完整固件」。已安装兼容版本的 Mayos 时，可选择「升级应用（保留数据）」。应用升级不能代替首次完整安装。
+
+</Step>
+<Step>
+
+### 连接设备并安装
+
+用 USB 数据线连接小纸 Pico 并开机。点击对应的安装按钮，在浏览器弹出的串口列表中选择设备，再按页面提示开始安装。
+
+如果找不到串口或无法连接，可按小纸 Pico 的[操作指引](/docs/read_0/start#操作指引)进入刷机（Boot）模式，再重新连接。
+
+<Callout type="warn" title="保留数据升级">
+
+使用「升级应用（保留数据）」时，如果安装器显示「Erase device」，请勿勾选擦除，以保留现有设置和记录。
+
+</Callout>
+
+保持 USB 连接、网页打开和电脑唤醒，等待安装完成。设备会自动重启；如果没有响应，可按操作指引强制关机后重新开机。
 
 </Step>
 <Step>
 
 ### 放入书籍并开始阅读
 
-将 EPUB、TXT、PDF 放入存储卡，从「书架」打开；字体放入 `fonts` 目录，从「设置 → 字体管理」启用。在线取书需要先连接 Wi-Fi：进入「设置 → Wi-Fi 网络」扫描并选网。星瞳传书在设备上显示二维码，用手机「阅星瞳」App 扫码绑定后即可推送书籍。
+将 EPUB、TXT 或 PDF 放入存储卡，从「书架」打开。将外部字体放入 `fonts/` 文件夹，再从「设置 → 字体管理」启用。
+
+在线取书前，进入「设置 → Wi-Fi 网络」连接网络。使用星瞳传书时，在设备上显示二维码，用手机「阅星瞳」App 扫码绑定后推送书籍。
 
 </Step>
 </Steps>
 
 ## 主要功能
 
+以下图片由项目提供，书名、正文和网络名称等内容已做模糊处理。
+
 ### 首页与书架
 
-首页显示正在阅读的书、封面和阅读进度，可直接继续阅读或进入书架。中间三个入口为番茄小说、阅读、星瞳传书；下方是近 28 天阅读时长柱状图，点进任意一天或整块区域可进入阅读日历。
+首页显示正在阅读的书、封面和进度，可直接继续阅读或进入书架。番茄小说、「阅读」和星瞳传书集中在首页；下方展示近 28 天阅读时长，点击可打开阅读日历。
 
-书架每本书一张卡片，显示封面、书名、作者和阅读状态。可按全部、最近、未读筛选，可搜索书名，可重新扫描 TF 卡。
+书架用卡片显示封面、书名、作者和阅读状态，可按全部、最近、未读筛选，搜索书名或重新扫描存储卡。
 
-![Mayos 首页](./images/01-home.png)
+<div className="grid grid-cols-1 items-start gap-6 sm:grid-cols-2">
 
-首页：在读的书、三个服务入口与近 28 天曝光记录。
+<figure className="mx-auto w-full max-w-xs">
+  <CustomCloudImage osSrc="dot/docs/read_0/mayos/01-home-bda9ee29d20b.png" alt="Mayos 首页，展示在读图书、在线服务入口与阅读时长" width={684} height={1216} />
+  <figcaption>首页与阅读记录</figcaption>
+</figure>
 
-![Mayos 书架](./images/02-shelf.png)
+<figure className="mx-auto w-full max-w-xs">
+  <CustomCloudImage osSrc="dot/docs/read_0/mayos/02-shelf-dc8164fd1597.png" alt="Mayos 书架，展示图书卡片与筛选选项" width={684} height={1216} />
+  <figcaption>书架与筛选</figcaption>
+</figure>
 
-书架：印样张卡片与筛选。
+</div>
 
 ### 阅读与排版
 
-支持 TXT、EPUB、PDF 三种格式。点屏幕中间呼出菜单，竖屏为 3 × 2 六格，横屏为一行六格，入口包括目录、书签、排版、字体；底部是「继续阅读」和「返回书架」两个大按钮。
+支持 TXT、EPUB 和 PDF。轻点正文中部打开阅读菜单，可查看目录、书签，调整排版与字体，或返回书架。菜单会随横竖屏调整布局。
 
-章节标题自动放大显示。目录按章节编号排列，当前章用黑底白字标出；书签单独一页。进度条可按百分比跳转，也可用步进键微调。
+章节标题放大显示，目录会突出当前章节。可按百分比跳转阅读位置，也可用步进键微调。
 
-排版可调字号、行距、段距、页边距、字重、首行缩进；显示可调页脚、翻页效果、文字下划线和横竖屏。
+排版可调字号、行距、段距、页边距、字重和首行缩进；显示设置可调整页脚、翻页效果、文字下划线和横竖屏。
 
-![Mayos 目录](./images/03-toc.png)
+<div className="grid grid-cols-1 items-start gap-6 sm:grid-cols-2">
 
-目录：编号卡样式，当前章高亮。
+<figure className="mx-auto w-full max-w-xs">
+  <CustomCloudImage osSrc="dot/docs/read_0/mayos/03-toc-7f54c5f8158e.png" alt="Mayos 目录，当前章节以黑底标出" width={684} height={1216} />
+  <figcaption>章节目录</figcaption>
+</figure>
 
-![Mayos 阅读页](./images/04-read.png)
+<figure className="mx-auto w-full max-w-xs">
+  <CustomCloudImage osSrc="dot/docs/read_0/mayos/04-read-63e3056833ce.png" alt="Mayos 阅读页，展示章节标题与正文" width={684} height={1216} />
+  <figcaption>阅读界面</figcaption>
+</figure>
 
-阅读页：章节标题放大显示。
+<figure className="mx-auto w-full max-w-xs">
+  <CustomCloudImage osSrc="dot/docs/read_0/mayos/10-drawer-b43770174729.png" alt="Mayos 阅读菜单，展示目录、书签与排版入口" width={684} height={1216} />
+  <figcaption>阅读菜单</figcaption>
+</figure>
 
-![Mayos 阅读抽屉](./images/10-drawer.png)
+<figure className="mx-auto w-full max-w-xs">
+  <CustomCloudImage osSrc="dot/docs/read_0/mayos/09-typeset-8c1b5905f5a8.png" alt="Mayos 排版面板，展示字号、行距和字重等设置" width={684} height={1216} />
+  <figcaption>阅读排版</figcaption>
+</figure>
 
-阅读抽屉：目录、书签、排版、字体一屏可达。
+</div>
 
-![Mayos 阅读排版](./images/09-typeset.png)
+### 在线取书与手机传书
 
-阅读排版：字号、间距、字重与首行缩进。
+可在设备上浏览番茄小说的书架、目录与章节正文，点击段落末尾的圆点查看段评。「阅读」通过手机端 Web 服务提供书籍。
 
-### 在线取书
+星瞳传书可用「阅星瞳」App 扫码绑定设备，单本下载或批量同步 EPUB、TXT、PDF、字体与壁纸，下载时显示实时速度。
 
-番茄小说直连官方接口，有书架、目录、章节正文，正文每段末尾带段评圆点，点开抽屉可查看这一段的书评并翻页。阅读走手机上的 Web 服务，界面与番茄一致。星瞳传书用手机「阅星瞳」App 扫码绑定后推送书籍，可单本下载或全部同步，支持 EPUB、TXT、PDF、字体与壁纸，下载时显示实时速度。
+<figure className="mx-auto w-full max-w-xs">
+  <CustomCloudImage osSrc="dot/docs/read_0/mayos/08-wifi-4fb049005bcf.png" alt="Mayos Wi-Fi 页面，展示扫描结果与已保存网络" width={684} height={1216} />
+  <figcaption>Wi-Fi 网络设置</figcaption>
+</figure>
 
-![Mayos Wi-Fi](./images/08-wifi.png)
+### 锁屏与关机画面
 
-Wi-Fi：扫描列表与已保存网络。
+锁屏可选书籍封面、阅读正文或时间显示。时间画面同时显示日期和书架中的前三本书。
 
-### 锁屏与关机
+关机画面可选书籍封面、阅读正文、「今日显影」或图片壁纸。「今日显影」会把当天读过的书名呈现在胶片样式的画面中。
 
-锁屏三种：书籍封面、阅读正文、时间显示。时间显示档是一格大钟加日期，下方三本书联动书架前三本。
+<div className="grid grid-cols-1 items-start gap-6 sm:grid-cols-2">
 
-关机四种：书籍封面、阅读正文、今日显影、图片壁纸。今日显影把今天读过的书名印在右侧胶片上；图片壁纸是独立一档，选了图片会自动切到这一档。
+<figure className="mx-auto w-full max-w-xs">
+  <CustomCloudImage osSrc="dot/docs/read_0/mayos/14-lock-fefcb3e4efb5.png" alt="Mayos 时间锁屏，展示时间、日期与书架图书" width={684} height={1216} />
+  <figcaption>时间锁屏</figcaption>
+</figure>
 
-![Mayos 锁屏](./images/14-lock.png)
+<figure className="mx-auto w-full max-w-xs">
+  <CustomCloudImage osSrc="dot/docs/read_0/mayos/15-off-bc55cfa70a6a.png" alt="Mayos 胶片风格的今日显影关机画面" width={684} height={1216} />
+  <figcaption>今日显影关机画面</figcaption>
+</figure>
 
-锁屏：大钟、日期与书架前三本。
-
-![Mayos 关机胶片](./images/15-off.png)
-
-关机：把今天读过的书显影在胶片上。
+</div>
 
 ### 阅读日历
 
-阅读日历叫「曝光日志」。月历热力图用五档深浅表示每天的阅读时长，点击日期查看当天记录；下方为本月统计和近 12 个月柱状图。
+「曝光日志」用月历热力图显示每天的阅读时长，点击日期可查看当天记录。还可查看本月统计和近 12 个月的阅读情况。
 
-![Mayos 曝光日志](./images/06-log.png)
-
-曝光日志：月历热力图与阅读统计。
+<figure className="mx-auto w-full max-w-xs">
+  <CustomCloudImage osSrc="dot/docs/read_0/mayos/06-log-fb1c81eb6327.png" alt="Mayos 曝光日志，展示阅读日历与统计" width={684} height={1216} />
+  <figcaption>阅读日历与统计</figcaption>
+</figure>
 
 ### 字体与设置
 
-字体管理内置一套宋体，可从 TF 卡的 `fonts` 目录安装最多 31 款外部字体。设置分为界面、阅读、设备三组：界面可调字号和墨迹浓淡；阅读包含阅读排版、阅读显示、刷新与电源；设备包含系统信息、Wi-Fi 网络、字体管理、锁屏画面、关机画面。系统设置内另有日期与时间、文件管理、存储空间、重新扫描书架。
+内置宋体，可从存储卡的 `fonts/` 文件夹安装最多 31 款外部字体。
 
-![Mayos 字体管理](./images/17-fonts.png)
+设置分为界面、阅读和设备三组，可调整界面字号、墨迹浓淡、刷新、锁屏与自动关机，也可管理 Wi-Fi、日期与时间、文件和存储空间，或重新扫描书架。
 
-字体管理：内置宋体加 TF 卡外部字体。
+<div className="grid grid-cols-1 items-start gap-6 sm:grid-cols-2">
 
-![Mayos 显示与电源](./images/16-power.png)
+<figure className="mx-auto w-full max-w-xs">
+  <CustomCloudImage osSrc="dot/docs/read_0/mayos/17-fonts-0b07e9cbb46c.png" alt="Mayos 字体管理，展示内置与外部字体" width={684} height={1216} />
+  <figcaption>字体管理</figcaption>
+</figure>
 
-显示与电源：刷新节奏、锁屏与自动关机。
+<figure className="mx-auto w-full max-w-xs">
+  <CustomCloudImage osSrc="dot/docs/read_0/mayos/16-power-fc18f119b123.png" alt="Mayos 显示与电源设置，展示刷新、锁屏和自动关机选项" width={684} height={1216} />
+  <figcaption>显示与电源设置</figcaption>
+</figure>
 
-以上截图为设备实拍，书名、作者、正文与网络名称已做模糊处理。
+</div>
 
-## 其他安装方式
+## 本地安装与系统更新
 
-除官网网页刷机外，也可使用分离烧录包或完整镜像本地安装。
+官网提供完整安装和单独更新主程序两种方式。合并烧录包从 `0x0` 写入，会重置内部设置和缓存。主程序包从 `0x10000` 写入，供已安装兼容 Mayos 系统的设备升级。
 
-`Mayos-v1.2-20261206-sep.tgz` 是分离包，解包后含现成脚本，Windows 运行 `flash.bat COM8`，macOS / Linux 运行 `./flash.sh`。它只写四处，不碰 NVS 和 storage 分区，因此保留 Wi-Fi、书架、进度和缓存：
-
-| 文件 | 写入地址 |
-| --- | --- |
-| `bootloader.bin` | `0x0` |
-| `partition-table.bin` | `0x8000` |
-| `Mayos.bin` | `0x10000` |
-| `ota_data_initial.bin` | `0x910000` |
-
-`Mayos-v1.2-20261206-full.bin` 是完整镜像，从 `0x0` 写入，用 esptool 一条命令完成：
-
-```bash
-esptool.py --chip esp32s3 -p COM8 -b 460800 write_flash \
-  --flash-mode dio --flash-freq 80m --flash-size 16MB \
-  0x0 Mayos-v1.2-20261206-full.bin
-```
-
-完整镜像中 storage 分区为空白，首机启动会重新格式化 FAT，封面与字体缓存清空。因此完整镜像 = 恢复出厂；升级请用分离包或官网的「升级应用」按钮。
+如使用分段烧录包，请按对应版本发布包内的脚本和说明操作。核对版本与分区布局，不要混用不同版本的文件。需要保留数据时，优先使用官网的「升级应用（保留数据）」，并查看该版本的升级要求。
 
 ## 安装与使用帮助
 
 <Cards>
-  <Card href="https://mayos.app.workbuddy.host/?sharecode=WGWLOTMU7A" title="打开 Mayos 官网刷机">新设备写入完整固件，或保留数据升级应用。</Card>
-  <Card href="https://mayos.app.workbuddy.host/?sharecode=WGWLOTMU7A" title="保留数据的升级入口">在同一页面选择「升级应用（保留数据）」，保留 Wi-Fi、书架与阅读进度。</Card>
+  <Card href="/docs/read_0/faq/firmware_install" title="安装与使用常见问题">查看存储卡、串口连接和安装后卡顿等问题的处理方法。</Card>
+  <Card href="/docs/read_0/firmware" title="恢复官方演示系统">按编译与刷写步骤恢复官方演示系统。</Card>
 </Cards>

@@ -87,16 +87,16 @@ The organization's `disabled_tools` setting leaves upload preparation and confir
 
 ## Upload a device software draft
 
-From the project directory containing the build output, ask the agent to use `dot_org_list_projects` to find the device software project ID (`firmwareId`). Confirm the project, version, channel, and files before running the helper. This example saves an OTA file as a public testing draft.
+From the project directory containing the build output, ask the agent to use `dot_org_list_projects` to find the device software project ID (`firmwareId`). Confirm the project, version, channel, and files before running the helper. This example saves a main application package as a public testing draft.
 
 ```bash
 dot-assistant upload --profile organization --firmware-id SOFTWARE_PROJECT_ID \
   --version 1.2.0-beta.1 --channel TESTING --ota ./build/application.bin
 ```
 
-Use `--merged` for a complete flash image and `--archive` for a segmented flash package. Use `--release-notes` with a JSON file such as `{"en-US": "Update the first-run message"}`. Files must be inside the current project directory. The helper uploads them directly and returns the `uploadId`, version ID (`id`), version number, and state. A new draft has state `draft`. Keep the upload ID if the transfers finish and confirmation is interrupted.
+For a new version, include at least one combined flash package (`--merged`), split flash package (`--archive`), or main application package (`--ota`). Use `--updater ./build/updater.bin` to add an updater package alongside those files.
 
-Add `--updater ./build/updater.bin` to attach an updater alongside the other files. To keep it on resubmission, use `--retain-file updater`.
+Use `--release-notes` with a JSON file such as `{"en-US": "Update the first-run message"}`. Files must be inside the current project directory. The helper uploads them directly and returns the `uploadId`, version ID (`id`), version number, and state. A new draft has state `draft`. Keep the upload ID if the transfers finish and confirmation is interrupted.
 
 ```bash
 dot-assistant upload --profile organization --upload-id UPLOAD_ID
@@ -104,6 +104,6 @@ dot-assistant upload --profile organization --upload-id UPLOAD_ID
 
 Use the same organization profile when resuming confirmation. If a file transfer failed, check the files before starting a new upload. When you are ready to publish or submit for review, call `dot_org_publish_version` with the project `firmwareId` and draft `id`. A published test release has state `published`. A stable release submitted for review has state `pending`.
 
-To resubmit a rejected stable release, use the original version with `--channel RELEASED`, `--revision-version-id`, and the current `--review-id`. Pass `--retain-file` once per file type to keep and include any release notes you want to preserve. Completing this upload resubmits the revision for review. Confirm before running it.
+To resubmit a rejected stable release, use the original version with `--channel RELEASED`, `--revision-version-id`, and the current `--review-id`. Pass `--retain-file` once per file type you want to keep. For the updater package, use `--retain-file updater`. Include any release notes you want to preserve. Completing this upload resubmits the revision for review. Confirm before running it.
 
 [File formats and release channels](https://dot.mindreset.tech/docs/service/open/organization_software/upload) · [Publish a version](https://dot.mindreset.tech/docs/service/open/organization_software/publish) · [Review and resubmission](https://dot.mindreset.tech/docs/service/open/organization_software/review)

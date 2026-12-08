@@ -19,11 +19,13 @@ Sign in to Dot and grant access in the form. From code, send an [organization AP
 
 If a stable version enters the `rejected` state, [get its details](/docs/service/open/organization_software/organization_versions) to read `reviewReason`, `id`, and the current `reviewId`. Prepare another upload with the original `firmwareId` and `version`. Set `revision.versionId` to the version’s `id` and `revision.reviewId` to its current review ID.
 
-Set `revision.retainFiles` to an array of file types to keep, such as `["ota", "merged"]`. Put new and replacement files in `artifacts`. Use `[]` to replace all files. The submitted version must include at least one file. If you only keep existing files, preparation returns an empty `uploads` object and you can go straight to completion.
+Set `revision.retainFiles` to an array of file types to keep, such as `["ota", "merged"]`. Put new and replacement files in `artifacts`. Use `[]` to replace all files. If you only keep existing files, preparation returns an empty `uploads` object and you can go straight to completion.
 
 The request’s `releaseNotes` replaces the entire set of notes. Send the existing text again for any language you want to keep. Completion returns the original version `id`, `state: "pending"`, and a new `reviewId` for the next review.
 
-To keep the updater, include `updater` in `revision.retainFiles`. To replace it, upload `artifacts.updater`. Omit `updater` from both fields to remove it. The resubmitted version still needs a split flash package, full flash image, or OTA application file.
+On resubmission, upload or retain at least one combined flash package, split flash package, or main application package. Keeping the existing legacy single-file package also meets this requirement.
+
+To keep the updater package, include `updater` in `revision.retainFiles`. To replace it, upload `artifacts.updater`. Omit `updater` from both fields to remove it.
 
 <ApiPlayground
   endpoint="/api/authV2/organization/software/upload"
@@ -43,17 +45,17 @@ To keep the updater, include `updater` in `revision.retainFiles`. To replace it,
       example: ["ota", "merged"],
       description: "Select the file types to keep from the existing version. Clear the selection to replace all files.",
       options: [
-        { value: "ota", label: "OTA application file" },
-        { value: "merged", label: "Full flash image" },
+        { value: "ota", label: "Main application package" },
+        { value: "merged", label: "Combined flash package" },
         { value: "archive", label: "Split flash package" },
-        { value: "updater", label: "Updater" },
+        { value: "updater", label: "Updater package" },
         { value: "package", label: "Legacy single-file package" },
       ],
     },
-    "artifacts.ota": { type: "file", name: "OTA application file", accept: ".bin" },
+    "artifacts.ota": { type: "file", name: "Main application package", accept: ".bin" },
     "artifacts.archive": { type: "file", name: "Split flash package", accept: ".tgz,.tar.gz" },
-    "artifacts.merged": { type: "file", name: "Full flash image", accept: ".bin" },
-    "artifacts.updater": { type: "file", name: "Updater (optional)", accept: ".bin" },
+    "artifacts.merged": { type: "file", name: "Combined flash package", accept: ".bin" },
+    "artifacts.updater": { type: "file", name: "Updater package", accept: ".bin" },
     "releaseNotes.zh-Hans-CN": { type: "textarea", name: "Release notes (Simplified Chinese)", example: "提高时钟画面的刷新稳定性。" },
     "releaseNotes.en-US": { type: "textarea", name: "Release notes (English)", example: "Improves the reliability of clock display refreshes." },
     "releaseNotes.ja-JP": { type: "textarea", name: "Release notes (Japanese)", example: "時計表示の更新を安定させました。" },
@@ -138,10 +140,10 @@ Completing the resubmission returns the same version with a pending review.
           items: {
             type: 'string',
             enumValues: {
-              ota: "OTA application file",
-              merged: "Full flash image",
+              ota: "Main application package",
+              merged: "Combined flash package",
               archive: "Split flash package",
-              updater: "Updater",
+              updater: "Updater package",
               package: "Legacy single-file package",
             },
           },

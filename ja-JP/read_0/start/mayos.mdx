@@ -1,0 +1,218 @@
+---
+title: Mayos
+new: true
+description: Read Pico で EPUB、TXT、PDF を読み、スマートフォンからの転送やオンラインでの取得、組版の調整、フィルム風の本棚やロック画面を利用できます。
+---
+
+Read Pico 向けにシステムを提供してくださった Mayos 開発者に感謝します。
+
+Mayos は Read Pico 向けのサードパーティ製読書システムです。microSD カードの本を読み、番茄小说、スマートフォン上の「阅读」Web サービス、「阅星瞳」アプリから本を取得・転送できます。読書記録も確認でき、本棚、目次、ロック画面にはフィルム風のデザインが使われています。
+
+<Callout type="info" title="今すぐインストール">
+
+[こちら](/product/read#system-mayos)から Mayos のインストーラーを開き、バージョンを選んで USB 経由で書き込めます。
+
+</Callout>
+
+## はじめる前に
+
+十分に充電した Read Pico、デスクトップ版 Chrome または Edge を使うパソコン、データ通信対応の USB-C ケーブルを用意してください。端末のシリアルポートを使用している他のページ、書き込みツール、ターミナルは閉じます。
+
+書籍、フォント、画像を保存するため、最大 2 TB、exFAT または FAT32 形式の microSD カードを用意します。対応状況はインストールしたシステムによって異なる場合があります。
+
+初回や他のシステムから切り替える際は、完全インストールを選んでください。一括書き込みパッケージを書き込むと、内部ストレージの Wi-Fi、設定、本棚のキャッシュ、読書記録などが初期化されます。残したい内容は事前に保存してください。microSD カード上のファイルは書き込みの影響を受けません。
+
+## 今すぐインストール
+
+<Steps>
+<Step>
+
+### バージョンを選ぶ
+
+[Read Pico 製品ページ](/product/read#system-mayos)で **Mayos** を選び、リリースチャネルとバージョンを選んで更新内容を確認します。「公開テスト」を選んだ場合は、注意事項を読んで「公開テスト版を見る」を押してください。
+
+</Step>
+<Step>
+
+### 端末を接続する
+
+電源を入れた Read Pico を USB データケーブルで接続します。「デバイスに接続」を押し、ブラウザーのシリアルポート一覧から端末を選んでください。接続できない場合は、[電源ボタンの操作ガイド](/docs/read_0/start#電源ボタンの操作ガイド)に従って書き込み（Boot）モードに入り、再試行してください。
+
+</Step>
+<Step>
+
+### 確認してインストールする
+
+システム名、端末、バージョンを確認します。バージョン付きのインストールボタンを押し、確認画面の案内に従って開始してください。書き込みが完了するまで USB 接続とページを保ち、パソコンをスリープさせないでください。端末の再起動を待ち、手動での再起動を求められた場合は案内に従ってください。
+
+</Step>
+</Steps>
+
+## Mayos の公式サイトからインストールする
+
+<Steps>
+<Step>
+
+### 公式サイトを開き、インストール方法を選ぶ
+
+パソコンの Chrome または Edge で [Mayos 公式サイト](https://mayos.app.workbuddy.host/?sharecode=WGWLOTMU7A)を開き、現在のバージョンとインストール手順を確認します。公式サイトは中国語です。
+
+初回や他のシステムからの切り替えでは「刷入完整固件」（システム全体を書き込む）を選びます。互換性のある Mayos を導入済みの場合は「升级应用（保留数据）」（データを保持してアプリを更新）を選べます。アプリのみの更新は、初回の完全インストールの代わりにはなりません。
+
+</Step>
+<Step>
+
+### 端末を接続してインストールする
+
+USB データケーブルで Read Pico を接続し、電源を入れます。対応するインストールボタンを押し、ブラウザーのシリアルポート一覧から端末を選んで、画面の案内に従ってください。
+
+シリアルポートが見つからない、または接続できない場合は、Read Pico の[電源ボタンの操作ガイド](/docs/read_0/start#電源ボタンの操作ガイド)に従って書き込み（Boot）モードに入り、もう一度接続してください。
+
+<Callout type="warn" title="データを保持して更新する場合">
+
+「升级应用（保留数据）」を使う際、インストーラーに「Erase device」が表示されても、チェックを入れないでください。既存の設定や記録を保持するために必要です。
+
+</Callout>
+
+完了するまで USB 接続とページを保ち、パソコンをスリープさせないでください。端末は自動で再起動します。反応しない場合は、操作ガイドに従って強制的に電源を切り、入れ直してください。
+
+</Step>
+<Step>
+
+### 本を入れて読み始める
+
+EPUB、TXT、PDF を microSD カードに入れ、「书架」（本棚）から開きます。外部フォントは `fonts/` フォルダーに入れ、「设置 → 字体管理」（設定 → フォント管理）で有効にしてください。
+
+オンラインで本を取得する前に、「设置 → Wi-Fi 网络」（設定 → Wi-Fi ネットワーク）で接続します。星瞳传书を使う場合は端末に QR コードを表示し、スマートフォンの「阅星瞳」アプリで読み取って連携し、本を転送してください。
+
+</Step>
+</Steps>
+
+## 主な機能
+
+以下はプロジェクトから提供された画面です。書名、本文、ネットワーク名などにはぼかしが入っています。
+
+### ホームと本棚
+
+ホームには読書中の本、表紙、進捗が表示され、読書の再開や本棚への移動ができます。番茄小说、「阅读」、星瞳传书の入口もまとまっています。下部には直近 28 日間の読書時間が表示され、タップすると読書カレンダーが開きます。
+
+本棚のカードには表紙、書名、著者、読書状況が表示されます。すべて、最近、未読で絞り込み、書名検索やカードの再スキャンもできます。
+
+<div className="grid grid-cols-1 items-start gap-6 sm:grid-cols-2">
+
+<figure className="mx-auto w-full max-w-xs">
+  <CustomCloudImage osSrc="dot/docs/read_0/mayos/01-home-bda9ee29d20b.png" alt="Mayos ホーム。読書中の本、オンラインサービス、読書時間を表示" width={684} height={1216} />
+  <figcaption>ホームと読書記録</figcaption>
+</figure>
+
+<figure className="mx-auto w-full max-w-xs">
+  <CustomCloudImage osSrc="dot/docs/read_0/mayos/02-shelf-dc8164fd1597.png" alt="Mayos 本棚。書籍カードと絞り込みを表示" width={684} height={1216} />
+  <figcaption>本棚と絞り込み</figcaption>
+</figure>
+
+</div>
+
+### 読書と組版
+
+TXT、EPUB、PDF を読めます。本文の中央をタップすると読書メニューが開き、目次やブックマークを表示したり、組版やフォントを調整したり、本棚に戻ったりできます。メニューは縦画面と横画面に合わせて配置が変わります。
+
+章の見出しは大きく表示され、目次では現在の章が強調されます。割合を指定した位置への移動や、ステップ操作による微調整もできます。
+
+文字サイズ、行間、段落間隔、余白、太さ、字下げを調整できます。フッター、ページ送りの効果、下線、画面の向きも設定できます。
+
+<div className="grid grid-cols-1 items-start gap-6 sm:grid-cols-2">
+
+<figure className="mx-auto w-full max-w-xs">
+  <CustomCloudImage osSrc="dot/docs/read_0/mayos/03-toc-7f54c5f8158e.png" alt="Mayos 目次。現在の章を強調表示" width={684} height={1216} />
+  <figcaption>章の目次</figcaption>
+</figure>
+
+<figure className="mx-auto w-full max-w-xs">
+  <CustomCloudImage osSrc="dot/docs/read_0/mayos/04-read-63e3056833ce.png" alt="Mayos 読書画面。章の見出しと本文を表示" width={684} height={1216} />
+  <figcaption>読書画面</figcaption>
+</figure>
+
+<figure className="mx-auto w-full max-w-xs">
+  <CustomCloudImage osSrc="dot/docs/read_0/mayos/10-drawer-b43770174729.png" alt="Mayos 読書メニュー。目次、ブックマーク、組版の入口を表示" width={684} height={1216} />
+  <figcaption>読書メニュー</figcaption>
+</figure>
+
+<figure className="mx-auto w-full max-w-xs">
+  <CustomCloudImage osSrc="dot/docs/read_0/mayos/09-typeset-8c1b5905f5a8.png" alt="Mayos 組版設定。文字サイズ、間隔、太さを表示" width={684} height={1216} />
+  <figcaption>組版設定</figcaption>
+</figure>
+
+</div>
+
+### オンラインでの取得とスマートフォンからの転送
+
+端末で番茄小说の本棚、目次、本文を閲覧できます。段落末尾の丸印をタップすると段落コメントが開きます。「阅读」はスマートフォン上の Web サービスを通じて本を提供します。
+
+端末の QR コードを「阅星瞳」アプリで読み取って連携し、本を 1 冊ずつダウンロードしたり、EPUB、TXT、PDF、フォント、壁紙をまとめて同期したりできます。ダウンロード速度も表示されます。
+
+<figure className="mx-auto w-full max-w-xs">
+  <CustomCloudImage osSrc="dot/docs/read_0/mayos/08-wifi-4fb049005bcf.png" alt="Mayos Wi-Fi 設定。検出されたネットワークと保存済みの接続先" width={684} height={1216} />
+  <figcaption>Wi-Fi 設定</figcaption>
+</figure>
+
+### ロック画面と電源オフ時の画面
+
+ロック画面には表紙、読書中の本文、時計を選べます。時計画面には日付と本棚の先頭 3 冊も表示されます。
+
+電源オフ時は、表紙、本文、「今日显影」（今日の現像）、画像の壁紙から選べます。「今日显影」は、その日に読んだ本の題名をフィルム風の画面に表示します。
+
+<div className="grid grid-cols-1 items-start gap-6 sm:grid-cols-2">
+
+<figure className="mx-auto w-full max-w-xs">
+  <CustomCloudImage osSrc="dot/docs/read_0/mayos/14-lock-fefcb3e4efb5.png" alt="Mayos 時計のロック画面。日付と本棚の本を表示" width={684} height={1216} />
+  <figcaption>時計のロック画面</figcaption>
+</figure>
+
+<figure className="mx-auto w-full max-w-xs">
+  <CustomCloudImage osSrc="dot/docs/read_0/mayos/15-off-bc55cfa70a6a.png" alt="Mayos フィルム風の電源オフ画面。その日に読んだ本を表示" width={684} height={1216} />
+  <figcaption>今日の現像を使った電源オフ画面</figcaption>
+</figure>
+
+</div>
+
+### 読書カレンダー
+
+「曝光日志」（露光ログ）では月間のヒートマップで日々の読書時間を確認できます。日付をタップすると当日の記録が開き、今月の集計や直近 12 か月の読書状況も確認できます。
+
+<figure className="mx-auto w-full max-w-xs">
+  <CustomCloudImage osSrc="dot/docs/read_0/mayos/06-log-fb1c81eb6327.png" alt="Mayos 露光ログ。読書カレンダーと統計を表示" width={684} height={1216} />
+  <figcaption>読書カレンダーと統計</figcaption>
+</figure>
+
+### フォントと設定
+
+宋体フォントを内蔵し、カードの `fonts/` フォルダーから最大 31 種類の外部フォントをインストールできます。
+
+設定は画面、読書、端末の 3 グループに分かれています。画面の文字サイズ、文字の濃さ、リフレッシュ、ロック、自動電源オフを調整でき、Wi-Fi、日時、ファイル、ストレージの管理や本棚の再スキャンもできます。
+
+<div className="grid grid-cols-1 items-start gap-6 sm:grid-cols-2">
+
+<figure className="mx-auto w-full max-w-xs">
+  <CustomCloudImage osSrc="dot/docs/read_0/mayos/17-fonts-0b07e9cbb46c.png" alt="Mayos フォント管理。内蔵フォントと外部フォントを表示" width={684} height={1216} />
+  <figcaption>フォント管理</figcaption>
+</figure>
+
+<figure className="mx-auto w-full max-w-xs">
+  <CustomCloudImage osSrc="dot/docs/read_0/mayos/16-power-fc18f119b123.png" alt="Mayos 画面と電源の設定。リフレッシュ、ロック、自動電源オフを表示" width={684} height={1216} />
+  <figcaption>画面と電源の設定</figcaption>
+</figure>
+
+</div>
+
+## ローカルでのインストールと更新
+
+公式サイトでは、全体のインストールとメインプログラムのみの更新ができます。一括書き込みパッケージは `0x0` に書き込み、内部設定とキャッシュを初期化します。メインプログラムパッケージは `0x10000` に書き込み、互換性のある Mayos を導入済みの端末を更新します。
+
+分割書き込みパッケージを使う場合は、そのバージョンに付属するスクリプトと手順に従ってください。バージョンとパーティション構成を確認し、異なるリリースのファイルを混在させないでください。データを保持するには、公式サイトの「升级应用（保留数据）」を選び、そのバージョンの更新条件を確認してください。
+
+## インストールと使用のヘルプ
+
+<Cards>
+  <Card href="/docs/read_0/faq/firmware_install" title="インストールと使用のよくある質問">カードの認識、シリアル接続、インストール後の動作が遅い場合などの対処方法を確認できます。</Card>
+  <Card href="/docs/read_0/firmware" title="公式デモシステムに戻す">ビルドと書き込みの手順に従って、公式デモシステムに戻します。</Card>
+</Cards>

@@ -5,9 +5,15 @@ description: kiikoread 是面向墨水屏的社区阅读系统，支持 EPUB 与
 
 感谢 [Kiiko厂长](https://github.com/wegooo-cell) 为小纸 Pico 提供系统。kiikoread 原名 Pico Reader。
 
+<Callout type="info" title="即刻安装">
+
+在[这里](/product/read#system-kiikoread)打开 kiikoread 安装器，选择版本并通过 USB 完成刷写。
+
+</Callout>
+
 <Cards>
   <Card href="https://kiikoread.com/" title="kiikoread 官网">查看最新界面设计、特色功能和正式版本。</Card>
-  <Card href="https://dot.mindreset.tech/download/AmsWt5xoyif2ZA2b6gAAAAA" title="下载 Beta 2 完整镜像">小纸 Pico 首次安装使用此 16 MiB 镜像，从 0x0 写入。</Card>
+  <Card href="https://dot.mindreset.tech/download/AmsWt5xoyif2ZA2b6gAAAAA" title="下载 Beta 2 合并烧录包">小纸 Pico 首次安装使用此 16 MiB 镜像，从 0x0 写入。</Card>
   <Card href="https://kiikoread.com/#ota-update" title="小纸 Pico Beta 3 联网更新">从 Beta 1 或 Beta 2 经维护模式升级到 Beta 3，保留机身设置和机内字体。</Card>
   <Card href="https://kiikoread.com/manual.html" title="使用说明">查看传书、字体、按键、升级、备份与恢复的完整说明。</Card>
 </Cards>
@@ -44,11 +50,11 @@ description: kiikoread 是面向墨水屏的社区阅读系统，支持 EPUB 与
 
 ## 小纸 Pico 0.5.0 公测
 
-当前最新公测为 `0.5.0-beta.3`。已安装 Beta 1 或 Beta 2 的设备可以联网升级，首次安装请先刷入 Beta 2 完整镜像。
+当前最新公测为 `0.5.0-beta.3`。已安装 Beta 1 或 Beta 2 的设备可以联网升级，首次安装请先刷入 Beta 2 合并烧录包。
 
 ### 首次完整安装 Beta 2
 
-从 [Dot 下载 Beta 2 的 16 MiB 完整镜像](https://dot.mindreset.tech/download/AmsWt5xoyif2ZA2b6gAAAAA)，用 USB 从 `0x0` 开始整片写入。整片安装会清除机身设置和机内字体，设备已有可用系统时请先备份。首次启动进入维护模式后，选择「返回阅读器」。
+从 [Dot 下载 Beta 2 的 16 MiB 合并烧录包](https://dot.mindreset.tech/download/AmsWt5xoyif2ZA2b6gAAAAA)，用 USB 从 `0x0` 开始整片写入。整片安装会清除机身设置和机内字体，设备已有可用系统时请先备份。首次启动进入维护模式后，选择「返回阅读器」。
 
 也可以在电脑上用 Chrome 或 Edge 打开 [Beta 2 网页刷机](https://kiikoread.com/?device=pico&version=0.5.0-beta.2#flash-action)，用 USB 数据线连接小纸 Pico 并进入 BOOT 模式，按网页提示安装。具体步骤见 [kiikoread 使用说明](https://kiikoread.com/manual/#first-use)。
 
@@ -63,6 +69,34 @@ description: kiikoread 是面向墨水屏的社区阅读系统，支持 EPUB 与
 准备一台电量充足的小纸 Pico、一台使用桌面版 Chrome 或 Edge 的电脑，以及支持数据传输的 USB-C 数据线。仅能充电的线缆无法刷写。关闭其他占用设备串口的网页、刷写工具或终端。
 
 首次安装、修复系统或更换基础包时，使用网页完整刷机；已安装兼容基础包的设备也可使用 TF 卡或联网升级。
+
+## 即刻安装
+
+<Steps>
+<Step>
+
+### 选择系统版本
+
+前往[小纸 Pico 产品页](/product/read#system-kiikoread)，点击 **kiikoread** 卡片，选择版本频道和要安装的版本，并查看更新日志。选择「公测」时，请先阅读提示，再点击「继续查看公测版本」。
+
+</Step>
+<Step>
+
+### 连接设备
+
+用 USB 数据线连接已开机的小纸 Pico，点击「连接设备」，在浏览器弹出的串口列表中选择设备。无法连接时，可按[操作指引](/docs/read_0/start#操作指引)进入刷机（Boot）模式后重试。
+
+</Step>
+<Step>
+
+### 确认并安装
+
+核对系统名称、设备和版本，点击带版本号的「安装」按钮，再按确认窗口的提示开始安装。保持 USB 连接、网页打开和电脑唤醒，直到提示写入完成。等待设备重启，或按安装器提示手动重启。
+
+</Step>
+</Steps>
+
+## 通过 kiikoread 官网安装
 
 <Steps>
 <Step>

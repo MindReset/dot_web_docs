@@ -19,11 +19,13 @@ import { TypeTable } from 'src/shadcn/components/type-table';
 
 正式版进入 `rejected` 状态时，先[查询版本详情](/docs/service/open/organization_software/organization_versions)读取 `reviewReason`、`id` 和本轮 `reviewId`。准备上传时沿用 `firmwareId` 和 `version`，将详情的 `id` 填入 `revision.versionId`，并传入 `revision.reviewId`。
 
-`revision.retainFiles` 是要保留的文件类型数组，例如 `["ota", "merged"]`。在 `artifacts` 中提供新增或替换的文件。传 `[]` 表示全部使用新文件，提交的版本至少需要一个文件。只保留已有文件时，`uploads` 为空对象，直接确认即可。
+`revision.retainFiles` 是要保留的文件类型数组，例如 `["ota", "merged"]`。在 `artifacts` 中提供新增或替换的文件。传 `[]` 表示全部使用新文件。只保留已有文件时，`uploads` 为空对象，直接确认即可。
 
 这次的 `releaseNotes` 会替换原版本的发布说明。需要保留的语言也要随请求提交。确认后，响应以原版本 `id` 返回 `state: "pending"` 和新的 `reviewId`，重新进入正式版审核。
 
-在 `revision.retainFiles` 中加入 `updater` 可保留文件，上传新的 `artifacts.updater` 可替换文件，两处均省略可移除文件。版本仍须保留或上传至少一种分离烧录包、完整烧录镜像或 OTA 应用固件。
+重新提交时，上传或保留的文件中须包含合并烧录包、分段烧录包或主程序包中的至少一种。保留已有的旧版单文件软件包也可满足这一要求。
+
+在 `revision.retainFiles` 中加入 `updater` 可保留更新器包，上传新的 `artifacts.updater` 可替换它，两处均省略可移除它。
 
 <ApiPlayground
   endpoint="/api/authV2/organization/software/upload"
@@ -43,17 +45,17 @@ import { TypeTable } from 'src/shadcn/components/type-table';
       example: ["ota", "merged"],
       description: "选择原版本中要保留的文件类型。清空选择表示替换全部文件。",
       options: [
-        { value: "ota", label: "OTA 应用文件" },
-        { value: "merged", label: "完整烧录镜像" },
-        { value: "archive", label: "分离烧录包" },
-        { value: "updater", label: "Updater" },
+        { value: "ota", label: "主程序包" },
+        { value: "merged", label: "合并烧录包" },
+        { value: "archive", label: "分段烧录包" },
+        { value: "updater", label: "更新器包" },
         { value: "package", label: "旧版单文件软件包" },
       ],
     },
-    "artifacts.ota": { type: "file", name: "OTA 应用文件", accept: ".bin" },
-    "artifacts.archive": { type: "file", name: "分离烧录包", accept: ".tgz,.tar.gz" },
-    "artifacts.merged": { type: "file", name: "完整烧录镜像", accept: ".bin" },
-    "artifacts.updater": { type: "file", name: "Updater（可选）", accept: ".bin" },
+    "artifacts.ota": { type: "file", name: "主程序包", accept: ".bin" },
+    "artifacts.archive": { type: "file", name: "分段烧录包", accept: ".tgz,.tar.gz" },
+    "artifacts.merged": { type: "file", name: "合并烧录包", accept: ".bin" },
+    "artifacts.updater": { type: "file", name: "更新器包", accept: ".bin" },
     "releaseNotes.zh-Hans-CN": { type: "textarea", name: "发布说明（简体中文）", example: "提高时钟画面的刷新稳定性。" },
     "releaseNotes.en-US": { type: "textarea", name: "发布说明（英文）", example: "Improves the reliability of clock display refreshes." },
     "releaseNotes.ja-JP": { type: "textarea", name: "发布说明（日文）", example: "時計表示の更新を安定させました。" },
@@ -138,10 +140,10 @@ import { TypeTable } from 'src/shadcn/components/type-table';
           items: {
             type: 'string',
             enumValues: {
-              ota: "OTA 应用文件",
-              merged: "完整烧录镜像",
-              archive: "分离烧录包",
-              updater: "Updater",
+              ota: "主程序包",
+              merged: "合并烧录包",
+              archive: "分段烧录包",
+              updater: "更新器包",
               package: "旧版单文件软件包",
             },
           },

@@ -38,7 +38,7 @@ Dot. 为第三方设备软件提供云端托管。你可以上传编译好的软
 <Step>
 ### 接入 OTA 和官网下载
 
-在自己的设备软件中[查询正式版](/docs/service/open/organization_software/version_query)，用响应中的 `ota.downloadUrl` 下载 OTA 文件。要在官网提供首次安装或恢复文件，可以从你的服务端查询已发布版本，把返回的下载入口接到下载按钮。参见[下载与更新](/docs/service/open/organization_software/download)。
+在自己的设备软件中[查询正式版](/docs/service/open/organization_software/version_query)，用 `ota.downloadUrl` 下载主程序包。若响应包含 `components.updater`，可通过它的 `downloadUrl` 下载更新器包。要在官网提供首次安装或恢复文件，可以从你的服务端查询已发布版本，把返回的下载入口接到下载按钮。参见[下载与更新](/docs/service/open/organization_software/download)。
 
 </Step>
 </Steps>

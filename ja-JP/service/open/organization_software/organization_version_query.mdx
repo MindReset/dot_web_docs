@@ -1,6 +1,6 @@
 ---
 title: サーバーから公開済みのバージョンを照会する
-description: 組織の認証情報で現在配布しているバージョンを調べ、OTA のダウンロード情報を取得します。
+description: 組織の認証情報で現在配布しているバージョンを調べ、メインプログラムとアップデーターのダウンロード情報を取得します。
 new: true
 ---
 
@@ -101,11 +101,11 @@ import { TypeTable } from 'src/shadcn/components/type-table';
 
 ### レスポンス構造
 
-`POST /query` は[デバイスからの照会](/docs/service/open/organization_software/version_query)と同じ組織ソフトウェアのバージョン情報を返します。`status` を省略すると正式版を照会します。指定の公開済みバージョンを探すには `version`、インストール済みのバージョンと比較するには `currentVersion` を指定します。OTA ファイルがある場合は、`ota.downloadUrl` から[ダウンロードして検証](/docs/service/open/organization_software/download)できます。
+`POST /query` は[デバイスからの照会](/docs/service/open/organization_software/version_query)と同じ組織ソフトウェアのバージョン情報を返します。`status` を省略すると正式版を照会します。指定の公開済みバージョンを探すには `version`、インストール済みのバージョンと比較するには `currentVersion` を指定します。メインプログラムパッケージがある場合は、`ota.downloadUrl` から[ダウンロードして検証](/docs/service/open/organization_software/download)できます。
 
-`components.updater` が返った場合は、`downloadUrl` から取得し、その `size` と `sha256` で検証します。`needUpdate` はメインアプリの更新があるかを示します。
+`components.updater` が返った場合は、`downloadUrl` からアップデーターパッケージを取得し、その `size` と `sha256` で検証します。`needUpdate` はメインプログラムの更新があるかを示します。
 
-一括書き込みイメージや分割書き込みパッケージを取得するには、[バージョン一覧または詳細](/docs/service/open/organization_software/organization_versions)の `downloads` から対応する URL を取得します。[有線書き込み用ファイルのダウンロード](/docs/service/open/organization_software/download)を参照してください。
+一括書き込みパッケージや分割書き込みパッケージを取得するには、[バージョン一覧または詳細](/docs/service/open/organization_software/organization_versions)の `downloads` から対応する URL を取得します。[有線書き込み用ファイルのダウンロード](/docs/service/open/organization_software/download)を参照してください。
 
 ### レスポンスコード
 

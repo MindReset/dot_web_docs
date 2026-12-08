@@ -38,7 +38,7 @@ When testing is complete, upload a `RELEASED` version and [submit it to Dot. for
 <Step>
 ### Add OTA and website downloads
 
-Have your device software [query the stable release](/docs/service/open/organization_software/version_query) and download the OTA file from `ota.downloadUrl`. For first-time installation or recovery on your website, query published versions from your server and use the returned download URL for the download button. See [Download and update](/docs/service/open/organization_software/download).
+Have your device software [query the stable release](/docs/service/open/organization_software/version_query) and download the main application package from `ota.downloadUrl`. If the response includes `components.updater`, use its `downloadUrl` for the updater package. For first-time installation or recovery on your website, query published versions from your server and use the returned download URL for the download button. See [Download and update](/docs/service/open/organization_software/download).
 
 </Step>
 </Steps>

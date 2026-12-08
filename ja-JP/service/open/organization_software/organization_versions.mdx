@@ -287,7 +287,7 @@ import { TypeTable } from 'src/shadcn/components/type-table';
 
 公開済みバージョンのダウンロード URL は、一覧やバージョン詳細の `downloads` に含まれます。同じファイル種別のキーを `artifacts` で参照すると、ファイル名 `name`、バイト数 `size`、チェックサム `sha256` を取得できます。
 
-Updater が含まれる場合は、`artifacts.updater` からファイル情報を、`downloads.updater` から公開済みファイルの URL を取得できます。
+アップデーターパッケージが含まれる場合は、`artifacts.updater` からファイル情報を、`downloads.updater` から公開済みファイルの URL を取得できます。
 
 [有線書き込み用ファイルのダウンロード](/docs/service/open/organization_software/download)を参照してください。デバイスの照会結果と同じバージョンを表示するには、まず[公開済みバージョンを照会](/docs/service/open/organization_software/organization_version_query)し、同じチャネルの一覧で返された `version` に一致する項目を探します。
 

@@ -20,35 +20,58 @@ Prepare a sufficiently charged Read Pico, a computer running desktop Chrome or E
 
 Prepare a microSD card up to 2 TB in exFAT or FAT32 format. Support may vary with the installed system. Installation replaces the current system and may clear settings and data on the device. Save anything you want to keep first. If you already use EDC Book, you can also copy `/config/ebook.ini` from the card to your computer to back up the configuration.
 
-## Install through this website
+## Install now
 
 <Steps>
 <Step>
 
-### Open the installer and choose a version
+### Choose a version
 
-Select **EDC Book** on the [Read Pico product page](/product/read#system-edc_book) and choose a release channel. If you select **Public testing**, read the notice and click **Continue to beta versions**. Choose a version and read its release notes.
+Select **EDC Book** on the [Read Pico product page](/product/read#system-edc_book), choose a release channel and version, and read the release notes. If you select **Public testing**, read the notice and click **Continue to beta versions**.
+
+</Step>
+<Step>
+
+### Connect the device
+
+Connect a powered-on Read Pico with a USB data cable. Click **Connect device** and select the device in the browser’s serial-port dialog. If it does not connect, follow the [power button guide](/docs/read_0/start#power-button-guide) to enter flashing (Boot) mode, then try again.
 
 </Step>
 <Step>
 
-### Connect and install
+### Confirm and install
 
-Connect Read Pico with a USB data cable and turn it on. Click **Connect Device**, then select Read Pico in the browser’s serial-port dialog.
+Check the system name, device, and version. Click the **Install** button showing the version, then follow the confirmation dialog to start. Keep USB connected, the page open, and the computer awake until writing finishes. Wait for the device to restart, or restart it manually if prompted.
 
-Click the **Install** button for your chosen version, read the confirmation, and click **Install system** to start. Keep USB connected, the page open, and the computer awake until writing finishes. Wait for the device to restart, or restart it manually if prompted.
+</Step>
+</Steps>
+
+## Install through the EDC Book website
+
+<Steps>
+<Step>
+
+### Open the website tutorial
+
+Open the [EDC Book website tutorial](https://edcbook.cn/#tutorial) and find the HD system and flashing instructions for Read Pico.
 
 </Step>
 <Step>
+
+### Follow the installation entry provided
+
+The website provides **思维重置在线刷机（小纸 Pico 专用）** (MindReset online installation for Read Pico). Its guide leads to the installer on this website. Select an EDC Book HD version, then follow the **Install now** steps above to connect and install.
+
+</Step>
+</Steps>
+
+## First use
 
 ### Add books and start reading
 
 Copy books to the `book/` folder at the card root. You can add subfolders as needed. The welcome screen appears on the first normal startup. Select 打开书库 (Open Library), choose a book under 目录 (Directory), and tap 打开 (Open).
 
 Two fonts are built in, so you can start reading immediately. To use your own fonts, place TTF, TTC, OTF, or OTC files in the card's `font/` folder and select a font on the device. A built-in quick-start guide is available even without a card inserted.
-
-</Step>
-</Steps>
 
 ## Main features
 

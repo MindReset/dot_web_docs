@@ -287,7 +287,7 @@ import { TypeTable } from 'src/shadcn/components/type-table';
 
 已发布版本的列表项和详情通过 `downloads` 提供下载入口。用相同的文件类型键在 `artifacts` 中读取文件名 `name`、字节数 `size` 和校验值 `sha256`。
 
-版本附带 Updater 时，`artifacts.updater` 提供文件信息，`downloads.updater` 提供该已发布文件的下载地址。
+有更新器包时，`artifacts.updater` 提供文件信息，`downloads.updater` 提供该已发布文件的下载地址。
 
 参见[线刷文件的下载方式](/docs/service/open/organization_software/download)。要与设备查询选中的版本保持一致，可先[查询已发布版本](/docs/service/open/organization_software/organization_version_query)，再在同一渠道的列表中按返回的 `version` 匹配。
 

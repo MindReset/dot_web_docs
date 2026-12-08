@@ -87,16 +87,16 @@ disabled_tools = ["dot_org_prepare_upload", "dot_org_complete_upload"]
 
 ## デバイスソフトウェアを下書きとしてアップロードする
 
-ビルド成果物があるプロジェクトディレクトリで、`dot_org_list_projects` を使ってデバイスソフトウェアのプロジェクト ID（`firmwareId`）を調べるようエージェントに依頼します。プロジェクト、バージョン、チャネル、ファイルを確認してから、ヘルパーを実行します。この例は OTA ファイルを公開テスト版の下書きとして保存します。
+ビルド成果物があるプロジェクトディレクトリで、`dot_org_list_projects` を使ってデバイスソフトウェアのプロジェクト ID（`firmwareId`）を調べるようエージェントに依頼します。プロジェクト、バージョン、チャネル、ファイルを確認してから、ヘルパーを実行します。この例では、メインプログラムパッケージを公開テスト版の下書きとして保存します。
 
 ```bash
 dot-assistant upload --profile organization --firmware-id SOFTWARE_PROJECT_ID \
   --version 1.2.0-beta.1 --channel TESTING --ota ./build/application.bin
 ```
 
-フル書き込みイメージには `--merged`、分割書き込みパッケージには `--archive` を使います。`--release-notes` には `{"ja-JP": "初回起動時のメッセージを更新"}` のような JSON ファイルを指定できます。ファイルは現在のプロジェクトディレクトリ内に置きます。アップロードが成功すると、`uploadId`、バージョン ID（`id`）、バージョン番号、状態が返ります。新しい下書きの状態は `draft` です。ファイルの送信後に完了処理が中断された場合は、アップロード ID を控えてください。
+新しいバージョンをアップロードするには、一括書き込みパッケージ（`--merged`）、分割書き込みパッケージ（`--archive`）、メインプログラムパッケージ（`--ota`）の中から 1 つ以上を指定します。選んだファイルと一緒にアップデーターパッケージを追加するには、`--updater ./build/updater.bin` を指定します。
 
-ほかのファイルと一緒に Updater を追加するには `--updater ./build/updater.bin` を指定します。再提出時に保持するには `--retain-file updater` を指定します。
+`--release-notes` には `{"ja-JP": "初回起動時のメッセージを更新"}` のような JSON ファイルを指定できます。ファイルは現在のプロジェクトディレクトリ内に置きます。アップロードが成功すると、`uploadId`、バージョン ID（`id`）、バージョン番号、状態が返ります。新しい下書きの状態は `draft` です。ファイルの送信後に完了処理が中断された場合は、アップロード ID を控えてください。
 
 ```bash
 dot-assistant upload --profile organization --upload-id UPLOAD_ID
@@ -104,6 +104,6 @@ dot-assistant upload --profile organization --upload-id UPLOAD_ID
 
 完了処理の再開には、同じ組織のプロファイルを使います。ファイル送信に失敗した場合は、ファイルを確認してからアップロードをやり直します。公開または審査申請の準備ができたら、プロジェクトの `firmwareId` と下書きの `id` を指定して `dot_org_publish_version` を実行します。テスト版は公開後に `published`、正式版は審査申請後に `pending` になります。
 
-修正を求められた正式版を再申請するには、元のバージョンと `--channel RELEASED`、`--revision-version-id`、現在の `--review-id` を指定します。残すファイルの種類ごとに `--retain-file` を指定し、残すリリースノートも含めます。このアップロードが完了すると再申請されるため、実行前に内容を確認してください。
+修正を求められた正式版を再申請するには、元のバージョンと `--channel RELEASED`、`--revision-version-id`、現在の `--review-id` を指定します。残すファイルの種類ごとに `--retain-file` を指定します。アップデーターパッケージを保持する場合は `--retain-file updater` を指定します。残すリリースノートも含めます。このアップロードが完了すると再申請されるため、実行前に内容を確認してください。
 
 [ファイル形式とリリースチャネル](https://dot.mindreset.tech/docs/service/open/organization_software/upload) · [バージョンの公開](https://dot.mindreset.tech/docs/service/open/organization_software/publish) · [審査と再申請](https://dot.mindreset.tech/docs/service/open/organization_software/review)

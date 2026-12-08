@@ -87,16 +87,16 @@ disabled_tools = ["dot_org_prepare_upload", "dot_org_complete_upload"]
 
 ## 上传设备软件草稿
 
-在包含构建产物的项目目录中，让 Agent 用 `dot_org_list_projects` 找到设备软件项目 ID（`firmwareId`）。确认项目、版本、渠道和文件后，再运行上传命令。以下示例将 OTA 文件保存为公测版草稿。
+在包含构建产物的项目目录中，让 Agent 用 `dot_org_list_projects` 找到设备软件项目 ID（`firmwareId`）。确认项目、版本、渠道和文件后，再运行上传命令。以下示例将主程序包保存为公测版草稿。
 
 ```bash
 dot-assistant upload --profile organization --firmware-id SOFTWARE_PROJECT_ID \
   --version 1.2.0-beta.1 --channel TESTING --ota ./build/application.bin
 ```
 
-完整烧录镜像用 `--merged`，分离烧录包用 `--archive`。`--release-notes` 可传入 JSON 文件，例如 `{"zh-Hans-CN": "更新首次启动提示"}`。文件需位于当前项目目录内。辅助程序直接上传文件，成功后返回 `uploadId`、版本 ID（`id`）、版本号和状态。新草稿的状态为 `draft`。如果文件已传完但确认中断，保留原上传 ID。
+上传新版本时，从合并烧录包（`--merged`）、分段烧录包（`--archive`）和主程序包（`--ota`）中至少选一种。可用 `--updater ./build/updater.bin` 随所选文件一并提交更新器包。
 
-随现有文件提交 Updater 时，可加 `--updater ./build/updater.bin`。重提时用 `--retain-file updater` 保留已有文件。
+`--release-notes` 可传入 JSON 文件，例如 `{"zh-Hans-CN": "更新首次启动提示"}`。文件需位于当前项目目录内。辅助程序直接上传文件，成功后返回 `uploadId`、版本 ID（`id`）、版本号和状态。新草稿的状态为 `draft`。如果文件已传完但确认中断，保留原上传 ID。
 
 ```bash
 dot-assistant upload --profile organization --upload-id UPLOAD_ID
@@ -104,6 +104,6 @@ dot-assistant upload --profile organization --upload-id UPLOAD_ID
 
 用同一个组织配置恢复确认。如果文件传输失败，请检查文件后重新上传。确认要发布或送审时，再调用 `dot_org_publish_version`，传入项目 `firmwareId` 和草稿返回的 `id`。测试版发布成功后为 `published`，正式版成功送审后为 `pending`。
 
-重新提交被退回的正式版时，沿用原版本号和 `--channel RELEASED`，使用 `--revision-version-id` 和当前 `--review-id`。每种要保留的文件用一次 `--retain-file`，需要保留的发布说明也要随命令提交。完成这次上传会直接重新送审，请在执行前确认。
+重新提交被退回的正式版时，沿用原版本号和 `--channel RELEASED`，使用 `--revision-version-id` 和当前 `--review-id`。每种要保留的文件用一次 `--retain-file`，例如用 `--retain-file updater` 保留更新器包。需要保留的发布说明也要随命令提交。完成这次上传会直接重新送审，请在执行前确认。
 
 [文件格式与发布渠道](https://dot.mindreset.tech/docs/service/open/organization_software/upload) · [发布版本](https://dot.mindreset.tech/docs/service/open/organization_software/publish) · [审核与重新提交](https://dot.mindreset.tech/docs/service/open/organization_software/review)

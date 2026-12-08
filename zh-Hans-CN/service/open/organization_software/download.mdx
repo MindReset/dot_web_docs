@@ -1,10 +1,10 @@
 ---
 title: 下载与更新
-description: 下载并校验 OTA 文件、完整烧录镜像和分离烧录包。
+description: 下载并校验设备软件的烧录包、主程序包和更新器包。
 new: true
 ---
 
-设备可以查询已发布的版本，下载并校验 OTA 文件，再由设备软件安装更新。官网也可以提供首次安装或恢复用的线刷文件。
+设备可以查询已发布的版本，下载并校验 主程序包，再由设备软件安装更新。官网也可以提供首次安装或恢复用的线刷文件。
 
 ## 快速指引
 
@@ -53,7 +53,7 @@ curl --fail --location --output firmware.bin "$OTA_DOWNLOAD_URL"
 
 ### 响应示例
 
-下面是下载 `Desk Clock` 公测版的响应示例。跟随跳转后，HTTP `200 OK` 的响应体是 OTA 文件的二进制内容。
+下面是下载 `Desk Clock` 公测版的响应示例。跟随跳转后，HTTP `200 OK` 的响应体是 主程序包的二进制内容。
 
 ```http
 HTTP/1.1 302 Found
@@ -68,7 +68,7 @@ Content-Disposition: attachment; filename*=UTF-8''desk-clock-1.2.0-beta.1.bin
 
 本例中对应 `1176976` 字节和 SHA-256 `a4b13eb3a234a0446faeed2e1d07a22f52bf06b40b00e22f219e15211eed6b07`。请以实际查询返回的值为准。
 
-## 下载 Updater
+## 下载更新器包
 
 向[版本查询](/docs/service/open/organization_software/version_query)传入已安装主固件的 `version`。如果响应包含 `components.updater`，向它的 `downloadUrl` 发送 GET 并跟随 HTTP 302，再按组件自己的 `size` 和 `sha256` 校验。签名过期后重新请求下载入口。下载入口过期时，重新查询同一版本。
 
@@ -98,19 +98,19 @@ CDN 在收到请求时校验签名。已在有效期内开始且持续传输的�
 - 下载入口返回 HTTP `404` 时，确认版本和组织仍可用。停用、撤销或组织不可用时，入口停止签发下载地址。重新查询同一软件 ID 和渠道，再判断是否更新。
 - HTTP `503` 表示暂时无法获取签名地址，稍后重试。
 
-### 下载线刷文件
+### 从版本列表或详情下载
 
-官网提供首次安装或恢复用的下载时，可以从已发布版本取得完整烧录镜像或分离烧录包。
+已发布版本随附的文件都可以下载。合并烧录包和分段烧录包用于首次烧录或恢复，主程序包和更新器包用于单独更新对应的程序。
 
 - [列出版本](/docs/service/open/organization_software/organization_versions#列出版本)。填写设备软件 ID，发布渠道选择「正式发布」，版本状态选择「已生效」。从所需的 `items` 记录读取 `downloads`。
 - 已知版本 ID 时，直接[查询版本详情](/docs/service/open/organization_software/organization_versions#查询版本和审核结果)。填写设备软件 ID 和版本 ID，从响应读取 `downloads`。
 
 | 下载字段 | 文件 |
 | --- | --- |
-| `downloads.merged` | 完整烧录镜像（`.bin`）。 |
-| `downloads.archive` | 分离烧录包（`.tgz` 或 `.tar.gz`）。 |
-| `downloads.ota` | OTA 应用文件（`.bin`）。 |
-| `downloads.updater` | Updater 文件（`.bin`）。 |
+| `downloads.merged` | 合并烧录包（`.bin`）。 |
+| `downloads.archive` | 分段烧录包（`.tgz` 或 `.tar.gz`）。 |
+| `downloads.ota` | 主程序包（`.bin`）。 |
+| `downloads.updater` | 更新器包（`.bin`）。 |
 
 `downloads` 只包含该版本已提供的文件。用对应 `artifacts` 项的 `size` 和 `sha256` 校验文件，比如 `artifacts.merged`。
 

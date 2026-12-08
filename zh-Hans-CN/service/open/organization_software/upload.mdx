@@ -7,9 +7,7 @@ new: true
 import { ApiPlayground } from 'src/shadcn/components/api-playground';
 import { TypeTable } from 'src/shadcn/components/type-table';
 
-在 Dot. 网页打开「我的组织 → Field Lab → 软件」。你需要是组织成员，并已[创建设备软件 ID](/docs/service/open/organization_software/software_ids)。要运行示例，请准备为项目所绑定设备编译的 OTA `.bin` 文件。
-
-兼容设备可以单独下载 Updater。随同一版本添加 `updater.bin`，并提供至少一种 OTA 应用固件、完整烧录镜像或分离烧录包。
+在 Dot. 网页打开「我的组织 → Field Lab → 软件」。你需要是组织成员，并已[创建设备软件 ID](/docs/service/open/organization_software/software_ids)。
 
 ## 快速指引
 
@@ -21,7 +19,9 @@ import { TypeTable } from 'src/shadcn/components/type-table';
 
 #### 1. 准备上传
 
-在下方 Playground 填写实际的设备软件 ID，选择公测渠道，输入版本号并选取 OTA 文件。软件项目决定适用的设备。表单会读取文件名和字节数，并计算 SHA-256。发布说明可按语言填写。
+在下方 Playground 填写设备软件 ID 和版本号，选择公测渠道。示例使用为项目目标设备编译的主程序包（`.bin`）。表单会读取文件名和字节数，并计算 SHA-256。发布说明可按语言填写。
+
+从合并烧录包、分段烧录包和主程序包中至少选一种，可以同时上传多种。更新器包可随所选文件一并上传。
 
 <ApiPlayground
   endpoint="/api/authV2/organization/software/upload"
@@ -30,10 +30,10 @@ import { TypeTable } from 'src/shadcn/components/type-table';
   bodyParams={{
     firmwareId: { type: "string", name: "设备软件 ID", required: true, example: "000000000000000000000101" },
     version: { type: "version", statusKey: "status", name: "版本号", required: true, default: "1.2.0-beta.1", example: "1.2.0-beta.1" },
-    "artifacts.ota": { type: "file", name: "OTA 应用文件", accept: ".bin" },
-    "artifacts.archive": { type: "file", name: "分离烧录包", accept: ".tgz,.tar.gz" },
-    "artifacts.merged": { type: "file", name: "完整烧录镜像", accept: ".bin" },
-    "artifacts.updater": { type: "file", name: "Updater（可选）", accept: ".bin" },
+    "artifacts.ota": { type: "file", name: "主程序包", accept: ".bin" },
+    "artifacts.archive": { type: "file", name: "分段烧录包", accept: ".tgz,.tar.gz" },
+    "artifacts.merged": { type: "file", name: "合并烧录包", accept: ".bin" },
+    "artifacts.updater": { type: "file", name: "更新器包", accept: ".bin" },
     "releaseNotes.zh-Hans-CN": { type: "textarea", name: "发布说明（简体中文）", example: "提高时钟画面的刷新稳定性。" },
     "releaseNotes.en-US": { type: "textarea", name: "发布说明（英文）", example: "Improves the reliability of clock display refreshes." },
     "releaseNotes.ja-JP": { type: "textarea", name: "发布说明（日文）", example: "時計表示の更新を安定させました。" },
@@ -133,24 +133,24 @@ import { TypeTable } from 'src/shadcn/components/type-table';
     },
     artifacts: {
       type: 'object',
-      description: '软件文件的元数据。至少提供 ota、merged、archive 中的一项。updater 可选。',
+      description: '软件文件的元数据。至少提供 merged、archive、ota 中的一项，可以同时提供多项。updater 可随所选文件一并提交。',
       required: true,
       parameters: {
         ota: {
           type: 'object',
-          description: 'OTA 应用文件的元数据，文件扩展名为 .bin。',
+          description: '主程序包',
         },
         merged: {
           type: 'object',
-          description: '完整烧录镜像的元数据，文件扩展名为 .bin。',
+          description: '合并烧录包',
         },
         archive: {
           type: 'object',
-          description: '分离烧录包的元数据，文件扩展名为 .tgz 或 .tar.gz。',
+          description: '分段烧录包',
         },
         updater: {
           type: 'object',
-          description: '供同一版本单独下载的 Updater（.bin）。',
+          description: '更新器包',
         },
       },
     },
@@ -245,7 +245,7 @@ import { TypeTable } from 'src/shadcn/components/type-table';
 
 | 错误 | 处理方法 |
 | --- | --- |
-| `400 ORGANIZATION_SOFTWARE_FILE_REQUIRED` | 新版本需提供至少一个文件。重新提交时可上传文件或保留已有文件。 |
+| `400 ORGANIZATION_SOFTWARE_FILE_REQUIRED` | 上传或保留合并烧录包、分段烧录包、主程序包中的至少一种。重新提交时也可保留已有的旧版软件包。 |
 | `400 ORGANIZATION_SOFTWARE_INVALID_VERSION` | 按所选渠道填写表中的版本格式。 |
 | `400 ORGANIZATION_SOFTWARE_UPLOAD_EXPIRED` | 确认使用发起上传的同一账号、API 密钥或 OAuth 客户端。已超过 `expiresAt` 时重新准备上传。 |
 | `400 ORGANIZATION_SOFTWARE_FILE_UNAVAILABLE` | 核对保留的文件是否存在于原版本。对新文件，检查 PUT 是否成功及字节数和 SHA-256 是否一致。 |
@@ -258,17 +258,18 @@ import { TypeTable } from 'src/shadcn/components/type-table';
 
 1. 点「上传新版本」，在软件列表中选 `Desk Clock`。
 2. 选择「公测」，填写 `1.2.0-beta.1`。
-3. 在 OTA 一栏选择 `desk-clock-1.2.0-beta.1.bin`。可分别填写简体中文、英文和日文的发布说明，然后点「保存草稿」。
+3. 在「主程序包」一栏选择 `desk-clock-1.2.0-beta.1.bin`。可分别填写简体中文、英文和日文的发布说明，然后点「保存草稿」。
 
 ### 文件和版本号
 
-每个版本至少上传一种软件文件。单个文件最大为 32 MiB，发布说明可选。要让设备取得 OTA 下载信息，请上传 OTA 应用文件。
+单个文件最大为 32 MiB。提交主程序包后，设备版本查询会提供对应下载信息。
 
-| 文件 | 格式 | 用途 |
-| --- | --- | --- |
-| 分离烧录包 | `.tgz`、`.tar.gz` | 将多个镜像分别烧录到指定地址。 |
-| 完整烧录镜像 | `.bin` | 首次烧录或恢复设备。 |
-| OTA 应用文件 | `.bin` | 更新已安装的软件。 |
+| 文件 | API 字段 | 格式 | 用途 |
+| --- | --- | --- | --- |
+| 合并烧录包 | `artifacts.merged` | `.bin` | 将引导程序、分区表和应用等镜像按写入地址合并成一个 `.bin` 文件。适合首次烧录或恢复系统，一次写入即可安装整套软件。 |
+| 分段烧录包 | `artifacts.archive` | `.tgz`、`.tar.gz` | 压缩包内含各个镜像和烧录地址清单。解压后，将引导程序、分区表和应用等镜像分别写入对应地址，便于分步烧录或调试。 |
+| 主程序包 | `artifacts.ota` | `.bin` | 包含设备正常运行时使用的主程序（main）。用于设备完成首次烧录后单独更新主程序，例如通过 OTA 安装新版本。 |
+| 更新器包 | `artifacts.updater` | `.bin` | 包含负责安装主程序的更新器（Updater）。支持独立更新器的设备可由主程序单独更新该组件。 |
 
 版本号使用表中的 SemVer 格式，最多 31 个字符。内测的序号从 `alpha.1` 起，公测从 `beta.1` 起。每个设备软件 ID 的各渠道独立递增，上传前可[检查可用版本号](/docs/service/open/organization_software/organization_versions)。
 

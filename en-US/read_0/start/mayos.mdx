@@ -1,0 +1,218 @@
+---
+title: Mayos
+new: true
+description: Read EPUB, TXT, and PDF on Read Pico, send books from your phone or get them online, adjust reading layouts, and use a film-inspired bookshelf and lock screen.
+---
+
+Thank you to the Mayos developer for providing a system for Read Pico.
+
+Mayos is a third-party reading system for Read Pico. Read books from a microSD card, get or send books through 番茄小说, the phone-hosted 阅读 web service, or the 阅星瞳 app, and review your reading activity. The bookshelf, table of contents, and lock screen use a film-inspired design.
+
+<Callout type="info" title="Install now">
+
+Open the Mayos installer [here](/product/read#system-mayos) to choose a version and install it over USB.
+
+</Callout>
+
+## Before you start
+
+Prepare a sufficiently charged Read Pico, a computer running desktop Chrome or Edge, and a USB-C data cable. Close other webpages, flashing tools, or terminals using the device's serial port.
+
+Prepare a microSD card up to 2 TB in exFAT or FAT32 format for books, fonts, and images. Support may vary with the installed system.
+
+Use a full installation when installing for the first time or switching from another system. The combined flash package resets data in internal storage, including Wi-Fi, settings, bookshelf caches, and reading records. Save anything you want to keep first. Files on the microSD card are not affected by flashing.
+
+## Install now
+
+<Steps>
+<Step>
+
+### Choose a version
+
+Select **Mayos** on the [Read Pico product page](/product/read#system-mayos), choose a release channel and version, and read the release notes. If you select **Public testing**, read the notice and click **Continue to beta versions**.
+
+</Step>
+<Step>
+
+### Connect the device
+
+Connect a powered-on Read Pico with a USB data cable. Click **Connect device** and select the device in the browser’s serial-port dialog. If it does not connect, follow the [power button guide](/docs/read_0/start#power-button-guide) to enter flashing (Boot) mode, then try again.
+
+</Step>
+<Step>
+
+### Confirm and install
+
+Check the system name, device, and version. Click the **Install** button showing the version, then follow the confirmation dialog to start. Keep USB connected, the page open, and the computer awake until writing finishes. Wait for the device to restart, or restart it manually if prompted.
+
+</Step>
+</Steps>
+
+## Install through the Mayos website
+
+<Steps>
+<Step>
+
+### Open the website and choose an installation method
+
+Open the [Mayos website](https://mayos.app.workbuddy.host/?sharecode=WGWLOTMU7A) in desktop Chrome or Edge. Read the current version information and installation instructions. The website is in Chinese.
+
+For a first installation or a switch from another system, select **刷入完整固件** (Install full system). If a compatible Mayos version is already installed, you can choose **升级应用（保留数据）** (Upgrade app and keep data). An app upgrade cannot replace a first full installation.
+
+</Step>
+<Step>
+
+### Connect and install
+
+Connect Read Pico with a USB data cable and turn it on. Click the appropriate installation button, select the device in the browser's serial-port dialog, and follow the installer instructions.
+
+If the serial port is missing or the device does not connect, follow the Read Pico [power button guide](/docs/read_0/start#power-button-guide) to enter flashing (Boot) mode, then connect again.
+
+<Callout type="warn" title="Keep data during an upgrade">
+
+When using **升级应用（保留数据）**, leave **Erase device** unchecked if the installer offers it, so that existing settings and records are kept.
+
+</Callout>
+
+Keep USB connected, the page open, and the computer awake until installation finishes. The device restarts automatically. If it is unresponsive, follow the power button guide to force a shutdown and turn it back on.
+
+</Step>
+<Step>
+
+### Add books and start reading
+
+Copy EPUB, TXT, or PDF books to the microSD card and open them from **书架** (Bookshelf). Put external fonts in the `fonts/` folder and enable them under **设置 → 字体管理** (Settings → Font management).
+
+Before getting books online, connect under **设置 → Wi-Fi 网络** (Settings → Wi-Fi network). For 星瞳传书, display the QR code on the device and scan it with the 阅星瞳 phone app to pair and send books.
+
+</Step>
+</Steps>
+
+## Main features
+
+The project supplied these screenshots. Book titles, text, network names, and other content have been blurred.
+
+### Home and bookshelf
+
+The home screen shows the current book, cover, and progress, with shortcuts to continue reading or open the bookshelf. It also has entries for 番茄小说, 阅读, and 星瞳传书. A chart shows reading time over the past 28 days; tap it to open the reading calendar.
+
+Bookshelf cards show each book's cover, title, author, and reading status. Filter by all, recent, or unread books, search by title, or rescan the card.
+
+<div className="grid grid-cols-1 items-start gap-6 sm:grid-cols-2">
+
+<figure className="mx-auto w-full max-w-xs">
+  <CustomCloudImage osSrc="dot/docs/read_0/mayos/01-home-bda9ee29d20b.png" alt="Mayos home showing the current book, online services, and reading time" width={684} height={1216} />
+  <figcaption>Home and reading activity</figcaption>
+</figure>
+
+<figure className="mx-auto w-full max-w-xs">
+  <CustomCloudImage osSrc="dot/docs/read_0/mayos/02-shelf-dc8164fd1597.png" alt="Mayos bookshelf with book cards and filters" width={684} height={1216} />
+  <figcaption>Bookshelf and filters</figcaption>
+</figure>
+
+</div>
+
+### Reading and layout
+
+Read TXT, EPUB, and PDF. Tap the center of the text to open the reading menu, where you can browse the table of contents and bookmarks, adjust layout and fonts, or return to the bookshelf. The menu adapts to portrait and landscape orientation.
+
+Chapter titles appear in a larger size, and the current chapter is highlighted in the table of contents. Jump to a percentage or fine-tune the position with step controls.
+
+Adjust text size, line and paragraph spacing, margins, weight, and first-line indentation. Display settings include the footer, page-turn effects, underlines, and orientation.
+
+<div className="grid grid-cols-1 items-start gap-6 sm:grid-cols-2">
+
+<figure className="mx-auto w-full max-w-xs">
+  <CustomCloudImage osSrc="dot/docs/read_0/mayos/03-toc-7f54c5f8158e.png" alt="Mayos table of contents with the current chapter highlighted" width={684} height={1216} />
+  <figcaption>Chapter contents</figcaption>
+</figure>
+
+<figure className="mx-auto w-full max-w-xs">
+  <CustomCloudImage osSrc="dot/docs/read_0/mayos/04-read-63e3056833ce.png" alt="Mayos reading screen with a chapter heading and text" width={684} height={1216} />
+  <figcaption>Reading screen</figcaption>
+</figure>
+
+<figure className="mx-auto w-full max-w-xs">
+  <CustomCloudImage osSrc="dot/docs/read_0/mayos/10-drawer-b43770174729.png" alt="Mayos reading menu with contents, bookmarks, and layout controls" width={684} height={1216} />
+  <figcaption>Reading menu</figcaption>
+</figure>
+
+<figure className="mx-auto w-full max-w-xs">
+  <CustomCloudImage osSrc="dot/docs/read_0/mayos/09-typeset-8c1b5905f5a8.png" alt="Mayos layout panel showing text size, spacing, and weight" width={684} height={1216} />
+  <figcaption>Reading layout</figcaption>
+</figure>
+
+</div>
+
+### Online books and phone transfers
+
+Browse the 番茄小说 bookshelf, contents, and chapters on the device. Tap the dot at the end of a paragraph to view its comments. 阅读 supplies books through a web service running on your phone.
+
+Pair with the 阅星瞳 app by scanning the device's QR code. Download individual books or sync EPUB, TXT, PDF, fonts, and wallpapers in batches, with a live download-speed display.
+
+<figure className="mx-auto w-full max-w-xs">
+  <CustomCloudImage osSrc="dot/docs/read_0/mayos/08-wifi-4fb049005bcf.png" alt="Mayos Wi-Fi screen showing scanned and saved networks" width={684} height={1216} />
+  <figcaption>Wi-Fi settings</figcaption>
+</figure>
+
+### Lock and shutdown screens
+
+Choose a book cover, the reading page, or a clock for the lock screen. The clock view also shows the date and the first three books in the bookshelf.
+
+For shutdown, choose a book cover, reading page, **今日显影** (Today's exposure), or an image wallpaper. Today's exposure places the titles you read that day in a film-style composition.
+
+<div className="grid grid-cols-1 items-start gap-6 sm:grid-cols-2">
+
+<figure className="mx-auto w-full max-w-xs">
+  <CustomCloudImage osSrc="dot/docs/read_0/mayos/14-lock-fefcb3e4efb5.png" alt="Mayos clock lock screen with date and bookshelf titles" width={684} height={1216} />
+  <figcaption>Clock lock screen</figcaption>
+</figure>
+
+<figure className="mx-auto w-full max-w-xs">
+  <CustomCloudImage osSrc="dot/docs/read_0/mayos/15-off-bc55cfa70a6a.png" alt="Mayos film-inspired shutdown screen showing today's books" width={684} height={1216} />
+  <figcaption>Today's exposure shutdown screen</figcaption>
+</figure>
+
+</div>
+
+### Reading calendar
+
+**曝光日志** (Exposure log) shows daily reading time as a monthly heatmap. Tap a date to see its records, and review monthly totals and activity over the past 12 months.
+
+<figure className="mx-auto w-full max-w-xs">
+  <CustomCloudImage osSrc="dot/docs/read_0/mayos/06-log-fb1c81eb6327.png" alt="Mayos exposure log with reading calendar and statistics" width={684} height={1216} />
+  <figcaption>Reading calendar and statistics</figcaption>
+</figure>
+
+### Fonts and settings
+
+A Song-style font is built in. Install up to 31 external fonts from the card's `fonts/` folder.
+
+Settings are grouped into interface, reading, and device options. Adjust interface text size, ink intensity, refresh, locking, and automatic shutdown. Manage Wi-Fi, date and time, files, and storage, or rescan the bookshelf.
+
+<div className="grid grid-cols-1 items-start gap-6 sm:grid-cols-2">
+
+<figure className="mx-auto w-full max-w-xs">
+  <CustomCloudImage osSrc="dot/docs/read_0/mayos/17-fonts-0b07e9cbb46c.png" alt="Mayos font manager showing built-in and external fonts" width={684} height={1216} />
+  <figcaption>Font management</figcaption>
+</figure>
+
+<figure className="mx-auto w-full max-w-xs">
+  <CustomCloudImage osSrc="dot/docs/read_0/mayos/16-power-fc18f119b123.png" alt="Mayos display and power settings for refresh, locking, and shutdown" width={684} height={1216} />
+  <figcaption>Display and power settings</figcaption>
+</figure>
+
+</div>
+
+## Local installation and updates
+
+The website offers full installation and main application updates. The combined flash package is written at `0x0` and resets internal settings and caches. The main application package is written at `0x10000` to update devices with a compatible Mayos installation.
+
+For a split flash package, follow the scripts and instructions included with that release. Check the version and partition layout, and do not mix files from different releases. To keep data, prefer the website's **升级应用（保留数据）** option and check the upgrade requirements for that version.
+
+## Installation and usage help
+
+<Cards>
+  <Card href="/docs/read_0/faq/firmware_install" title="Installation and usage FAQ">Find help with memory cards, serial connections, and slow or frozen screens after installation.</Card>
+  <Card href="/docs/read_0/firmware" title="Restore the official demo system">Follow the build and flash instructions to restore the official demo system.</Card>
+</Cards>

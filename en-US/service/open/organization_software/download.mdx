@@ -1,10 +1,10 @@
 ---
 title: Download and update
-description: Download and verify OTA files, full flash images, and split flash packages.
+description: Download and verify flash packages, main application packages, and updater packages.
 new: true
 ---
 
-Devices can query published versions, download and verify an OTA file, and install the update through their device software. Your website can also offer files for first-time wired flashing or recovery.
+Devices can query published versions, download and verify an Main application package, and install the update through their device software. Your website can also offer files for first-time wired flashing or recovery.
 
 ## Quick guide
 
@@ -53,7 +53,7 @@ Once verification passes, install the file through the device software's OTA upd
 
 ### Response example
 
-This example downloads the `Desk Clock` beta. After the redirect, the HTTP `200 OK` response contains the OTA file as binary data.
+This example downloads the `Desk Clock` beta. After the redirect, the HTTP `200 OK` response contains the Main application package as binary data.
 
 ```http
 HTTP/1.1 302 Found
@@ -68,7 +68,7 @@ Content-Disposition: attachment; filename*=UTF-8''desk-clock-1.2.0-beta.1.bin
 
 This example expects `1176976` bytes and SHA-256 `a4b13eb3a234a0446faeed2e1d07a22f52bf06b40b00e22f219e15211eed6b07`. Use the values from your own query.
 
-## Download an updater
+## Download the updater package
 
 Pass the installed main application version as `version` in the [device version query](/docs/service/open/organization_software/version_query). If `components.updater` is present, send a GET to its `downloadUrl`, follow the HTTP 302 redirect, and verify the file using the component’s `size` and `sha256`. If the CDN signature expires, request the download URL again. If the download link itself expires, repeat the version query.
 
@@ -98,19 +98,19 @@ To resume a download, send a `Range` request to the CDN. Append to the partial f
 - If the download endpoint returns HTTP `404`, check whether the release and organization are still available. Disabled or revoked releases and unavailable organizations stop receiving new signed links. Query the same software ID and channel again, then evaluate whether to update.
 - If the download endpoint returns HTTP `503`, retry later.
 
-### Download files for wired flashing
+### Download from the version list or details
 
-Offer a full flash image or split flash package from a published version for first-time installation or recovery.
+You can offer the files attached to a published version. Use the combined or split flash package for initial installation or recovery, and the main application or updater package to update the corresponding program.
 
 - [List versions](/docs/service/open/organization_software/organization_versions#list-versions). Enter the device software ID, select **Stable release** for the release channel and **Live** for the version state, and read `downloads` from the matching record in `items`.
 - If you have the version ID, [get the version details](/docs/service/open/organization_software/organization_versions#check-a-version-and-its-review-status). Enter the device software ID and version ID, then read `downloads` from the response.
 
 | Download field | File |
 | --- | --- |
-| `downloads.merged` | Full flash image (`.bin`). |
+| `downloads.merged` | Combined flash package (`.bin`). |
 | `downloads.archive` | Split flash package (`.tgz` or `.tar.gz`). |
-| `downloads.ota` | OTA application image (`.bin`). |
-| `downloads.updater` | Updater image (`.bin`). |
+| `downloads.ota` | Main application package (`.bin`). |
+| `downloads.updater` | Updater package (`.bin`). |
 
 `downloads` contains the files provided for the version. Verify the file against `size` and `sha256` in the matching `artifacts` entry, such as `artifacts.merged`.
 

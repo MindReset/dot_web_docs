@@ -19,11 +19,13 @@ import { TypeTable } from 'src/shadcn/components/type-table';
 
 正式版が `rejected` になった場合は、[バージョンの詳細](/docs/service/open/organization_software/organization_versions)で `reviewReason`、`id`、今回の `reviewId` を確認します。元の `firmwareId` と `version` でアップロードを準備します。詳細の `id` を `revision.versionId` に、今回の審査 ID を `revision.reviewId` に指定します。
 
-`revision.retainFiles` には保持するファイルの種類を配列で指定します。たとえば `["ota", "merged"]` です。追加・差し替え用のファイルは `artifacts` に指定します。すべて差し替える場合は `[]` を指定します。提出するバージョンにはファイルが一つ以上必要です。既存ファイルだけを使う場合は `uploads` が空のオブジェクトになるので、そのまま完了に進めます。
+`revision.retainFiles` には保持するファイルの種類を配列で指定します。たとえば `["ota", "merged"]` です。追加・差し替え用のファイルは `artifacts` に指定します。すべて差し替える場合は `[]` を指定します。既存ファイルだけを使う場合は `uploads` が空のオブジェクトになるので、そのまま完了に進めます。
 
 今回の `releaseNotes` は元のリリースノート全体を置き換えます。保持する言語の本文も再送してください。完了すると、元のバージョン `id` と `state: "pending"`、新しい `reviewId` が返り、再審査に進みます。
 
-既存の Updater を保持するには `revision.retainFiles` に `updater` を追加し、差し替えるには `artifacts.updater` をアップロードします。削除するには両方で `updater` を省略します。再提出するバージョンには分割書き込み用アーカイブ、完全書き込み用イメージ、OTA アプリファイルのいずれかが必要です。
+再提出時は、一括書き込みパッケージ、分割書き込みパッケージ、メインプログラムパッケージの中から 1 つ以上をアップロードまたは保持してください。既存の旧形式の単一ファイルパッケージを保持した場合も、この条件を満たします。
+
+アップデーターパッケージを保持するには `revision.retainFiles` に `updater` を追加します。差し替えるには `artifacts.updater` をアップロードし、削除するには両方で `updater` を省略します。
 
 <ApiPlayground
   endpoint="/api/authV2/organization/software/upload"
@@ -43,17 +45,17 @@ import { TypeTable } from 'src/shadcn/components/type-table';
       example: ["ota", "merged"],
       description: "元のバージョンから保持するファイルの種類を選びます。選択を解除すると、すべてのファイルを差し替えます。",
       options: [
-        { value: "ota", label: "OTA アプリケーションファイル" },
-        { value: "merged", label: "一括書き込みイメージ" },
+        { value: "ota", label: "メインプログラムパッケージ" },
+        { value: "merged", label: "一括書き込みパッケージ" },
         { value: "archive", label: "分割書き込みパッケージ" },
-        { value: "updater", label: "Updater" },
+        { value: "updater", label: "アップデーターパッケージ" },
         { value: "package", label: "旧形式の単一ファイルパッケージ" },
       ],
     },
-    "artifacts.ota": { type: "file", name: "OTA アプリケーションファイル", accept: ".bin" },
+    "artifacts.ota": { type: "file", name: "メインプログラムパッケージ", accept: ".bin" },
     "artifacts.archive": { type: "file", name: "分割書き込みパッケージ", accept: ".tgz,.tar.gz" },
-    "artifacts.merged": { type: "file", name: "一括書き込みイメージ", accept: ".bin" },
-    "artifacts.updater": { type: "file", name: "Updater（任意）", accept: ".bin" },
+    "artifacts.merged": { type: "file", name: "一括書き込みパッケージ", accept: ".bin" },
+    "artifacts.updater": { type: "file", name: "アップデーターパッケージ", accept: ".bin" },
     "releaseNotes.zh-Hans-CN": { type: "textarea", name: "リリースノート（簡体字中国語）", example: "提高时钟画面的刷新稳定性。" },
     "releaseNotes.en-US": { type: "textarea", name: "リリースノート（英語）", example: "Improves the reliability of clock display refreshes." },
     "releaseNotes.ja-JP": { type: "textarea", name: "リリースノート（日本語）", example: "時計表示の更新を安定させました。" },
@@ -138,10 +140,10 @@ import { TypeTable } from 'src/shadcn/components/type-table';
           items: {
             type: 'string',
             enumValues: {
-              ota: "OTA アプリケーションファイル",
-              merged: "一括書き込みイメージ",
+              ota: "メインプログラムパッケージ",
+              merged: "一括書き込みパッケージ",
               archive: "分割書き込みパッケージ",
-              updater: "Updater",
+              updater: "アップデーターパッケージ",
               package: "旧形式の単一ファイルパッケージ",
             },
           },

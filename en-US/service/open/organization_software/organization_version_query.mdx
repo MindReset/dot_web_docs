@@ -1,6 +1,6 @@
 ---
 title: Query published versions from a server
-description: Use an organization credential to check which software version is live and get its OTA download information.
+description: Check which version your organization is distributing and get the main application and updater package download information.
 new: true
 ---
 
@@ -101,11 +101,11 @@ Use `POST /api/authV2/organization/software/query` in a release script or server
 
 ### Response schema
 
-`POST /query` returns the same organization software version information as the [device query](/docs/service/open/organization_software/version_query). The default `status` is `RELEASED`. Set `version` to look up a specific published version. Pass `currentVersion` to compare with an installed version. If the response has an OTA file, use `ota.downloadUrl` to [download and verify it](/docs/service/open/organization_software/download).
+`POST /query` returns the same organization software version information as the [device query](/docs/service/open/organization_software/version_query). The default `status` is `RELEASED`. Set `version` to look up a specific published version. Pass `currentVersion` to compare with an installed version. If the response has an Main application package, use `ota.downloadUrl` to [download and verify it](/docs/service/open/organization_software/download).
 
-When the response includes `components.updater`, download it from its `downloadUrl` and verify its `size` and `sha256`. `needUpdate` still refers to the main application.
+When the response includes `components.updater`, download the updater package from its `downloadUrl` and verify its `size` and `sha256`. `needUpdate` refers to the main application.
 
-For a full flash image or split flash package, read the corresponding URL from `downloads` in the [version list or details](/docs/service/open/organization_software/organization_versions). See [download files for wired flashing](/docs/service/open/organization_software/download).
+For a combined flash package or split flash package, read the corresponding URL from `downloads` in the [version list or details](/docs/service/open/organization_software/organization_versions). See [download files for wired flashing](/docs/service/open/organization_software/download).
 
 ### Status codes
 

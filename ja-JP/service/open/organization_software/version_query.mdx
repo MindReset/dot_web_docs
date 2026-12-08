@@ -1,6 +1,6 @@
 ---
 title: デバイスからバージョンを照会する
-description: 公開済みのデバイスソフトウェアのバージョン、更新の有無、リリースノート、OTA ダウンロード情報を取得します。
+description: 公開済みのデバイスソフトウェアのバージョン、更新の有無、リリースノート、メインプログラムとアップデーターのダウンロード情報を取得します。
 new: true
 ---
 
@@ -207,8 +207,8 @@ HTTP `200 OK`。この例では `releaseNotes: ["ja-JP"]` を送信し、`1.2.0-
 
 - `version` と `updateVersion` は、今回選ばれたバージョンを示します。
 - `needUpdate` が `true` になるのは、選ばれたバージョンが `currentVersion` より新しい場合です。インストール済みバージョンを省略すると、バージョン情報と `needUpdate: false` が返ります。
-- 選択されたバージョンに OTA ファイルがない場合、`ota` は `null` です。ファイルがある場合は `ota.downloadUrl` に GET リクエストを送り、HTTP 302 リダイレクトをたどります。署名付き URL の有効期間は最長 3 分です。[OTA ファイルのダウンロードと検証](/docs/service/open/organization_software/download)を参照してください。
-- 選択したバージョンに Updater が含まれる場合、`components.updater` に `downloadUrl`、バイト数の `size`、`sha256` が返ります。インストール済みのメインアプリのバージョンを `version` に指定すると、`needUpdate` が `false` の場合も対応する Updater を取得できます。Updater がない場合は `components` が省略されます。
+- 選択されたバージョンに メインプログラムパッケージがない場合、`ota` は `null` です。ファイルがある場合は `ota.downloadUrl` に GET リクエストを送り、HTTP 302 リダイレクトをたどります。署名付き URL の有効期間は最長 3 分です。[メインプログラムパッケージのダウンロードと検証](/docs/service/open/organization_software/download)を参照してください。
+- 選択したバージョンにアップデーターパッケージが含まれる場合、`components.updater` に `downloadUrl`、バイト数の `size`、`sha256` が返ります。インストール済みのメインプログラムのバージョンを `version` に指定すると、`needUpdate` が `false` の場合も対応するパッケージを取得できます。アップデーターパッケージがない場合は `components` が省略されます。
 
 <TypeTable
   type={{
@@ -229,7 +229,7 @@ HTTP `200 OK`。この例では `releaseNotes: ["ja-JP"]` を送信し、`1.2.0-
   }}
 />
 
-Web サイトや書き込みツールで一括書き込みイメージや分割書き込みパッケージを提供する場合は、[組織のバージョン一覧または詳細](/docs/service/open/organization_software/organization_versions)からダウンロード URL を取得できます。
+Web サイトや書き込みツールで一括書き込みパッケージや分割書き込みパッケージを提供する場合は、[組織のバージョン一覧または詳細](/docs/service/open/organization_software/organization_versions)からダウンロード URL を取得できます。
 
 `firmwareId` を省略して公式ソフトウェアを照会すると、`ota` には従来の `ota.path` とダウンロード用の `ota.downloadUrl` の両方が含まれます。既存のデバイスでは、引き続き `https://os-cdn.mindreset.tech/` を基準に相対パス `ota.path` を解決できます。
 

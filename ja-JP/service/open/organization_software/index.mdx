@@ -38,7 +38,7 @@ Dot. では、サードパーティ製のデバイスソフトウェアをクラ
 <Step>
 ### OTA とウェブサイトでのダウンロードを提供する
 
-デバイスソフトウェアから[正式版を照会](/docs/service/open/organization_software/version_query)し、応答の `ota.downloadUrl` で OTA ファイルを取得します。ウェブサイトで初回インストール用や復旧用のファイルを配布する場合は、サーバーから公開済みバージョンを照会し、返されたダウンロード URL をボタンに設定します。詳しくは[ダウンロードと更新](/docs/service/open/organization_software/download)を参照してください。
+デバイスソフトウェアから[正式版を照会](/docs/service/open/organization_software/version_query)し、応答の `ota.downloadUrl` でメインプログラムパッケージを取得します。`components.updater` が含まれる場合は、その `downloadUrl` でアップデーターパッケージを取得できます。ウェブサイトで初回インストール用や復旧用のファイルを配布する場合は、サーバーから公開済みバージョンを照会し、返されたダウンロード URL をボタンに設定します。詳しくは[ダウンロードと更新](/docs/service/open/organization_software/download)を参照してください。
 
 </Step>
 </Steps>
