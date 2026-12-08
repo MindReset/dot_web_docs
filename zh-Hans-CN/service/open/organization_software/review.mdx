@@ -23,6 +23,8 @@ import { TypeTable } from 'src/shadcn/components/type-table';
 
 这次的 `releaseNotes` 会替换原版本的发布说明。需要保留的语言也要随请求提交。确认后，响应以原版本 `id` 返回 `state: "pending"` 和新的 `reviewId`，重新进入正式版审核。
 
+在 `revision.retainFiles` 中加入 `updater` 可保留文件，上传新的 `artifacts.updater` 可替换文件，两处均省略可移除文件。版本仍须保留或上传至少一种分离烧录包、完整烧录镜像或 OTA 应用固件。
+
 <ApiPlayground
   endpoint="/api/authV2/organization/software/upload"
   method="POST"
@@ -44,12 +46,14 @@ import { TypeTable } from 'src/shadcn/components/type-table';
         { value: "ota", label: "OTA 应用文件" },
         { value: "merged", label: "完整烧录镜像" },
         { value: "archive", label: "分离烧录包" },
+        { value: "updater", label: "Updater" },
         { value: "package", label: "旧版单文件软件包" },
       ],
     },
     "artifacts.ota": { type: "file", name: "OTA 应用文件", accept: ".bin" },
     "artifacts.archive": { type: "file", name: "分离烧录包", accept: ".tgz,.tar.gz" },
     "artifacts.merged": { type: "file", name: "完整烧录镜像", accept: ".bin" },
+    "artifacts.updater": { type: "file", name: "Updater（可选）", accept: ".bin" },
     "releaseNotes.zh-Hans-CN": { type: "textarea", name: "发布说明（简体中文）", example: "提高时钟画面的刷新稳定性。" },
     "releaseNotes.en-US": { type: "textarea", name: "发布说明（英文）", example: "Improves the reliability of clock display refreshes." },
     "releaseNotes.ja-JP": { type: "textarea", name: "发布说明（日文）", example: "時計表示の更新を安定させました。" },
@@ -130,13 +134,14 @@ import { TypeTable } from 'src/shadcn/components/type-table';
         },
         retainFiles: {
           type: 'array',
-          description: "要保留的已有文件类型，最多四项。空数组表示全部替换。",
+          description: "指定要保留的文件类型。传空数组可替换全部文件。",
           items: {
             type: 'string',
             enumValues: {
               ota: "OTA 应用文件",
               merged: "完整烧录镜像",
               archive: "分离烧录包",
+              updater: "Updater",
               package: "旧版单文件软件包",
             },
           },
@@ -146,7 +151,7 @@ import { TypeTable } from 'src/shadcn/components/type-table';
     },
     artifacts: {
       type: 'object',
-      description: '新增或替换的文件元数据，可用 ota、merged、archive。保留旧文件时可省略。',
+      description: '新增或替换的文件元数据。可用 ota、merged、archive、updater。只保留已有文件时可省略。',
     },
     releaseNotes: {
       type: 'object',

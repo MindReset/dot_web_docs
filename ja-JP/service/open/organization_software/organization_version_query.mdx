@@ -53,6 +53,13 @@ import { TypeTable } from 'src/shadcn/components/type-table';
     "downloadUrl": "https://dot.mindreset.tech/download/AwAAAAAAAAAAAAABAwAAAAA",
     "size": 1176976,
     "sha256": "a4b13eb3a234a0446faeed2e1d07a22f52bf06b40b00e22f219e15211eed6b07"
+  },
+  "components": {
+    "updater": {
+      "downloadUrl": "https://dot.mindreset.tech/download/BQAAAAAAAAAAAAABAwAAAAA",
+      "size": 262144,
+      "sha256": "8a39d2abd3999ab73c34db2476849cddf303ce389b35826850f9a700589b4a90"
+    }
   }
 }
 ```
@@ -95,6 +102,8 @@ import { TypeTable } from 'src/shadcn/components/type-table';
 ### レスポンス構造
 
 `POST /query` は[デバイスからの照会](/docs/service/open/organization_software/version_query)と同じ組織ソフトウェアのバージョン情報を返します。`status` を省略すると正式版を照会します。指定の公開済みバージョンを探すには `version`、インストール済みのバージョンと比較するには `currentVersion` を指定します。OTA ファイルがある場合は、`ota.downloadUrl` から[ダウンロードして検証](/docs/service/open/organization_software/download)できます。
+
+`components.updater` が返った場合は、`downloadUrl` から取得し、その `size` と `sha256` で検証します。`needUpdate` はメインアプリの更新があるかを示します。
 
 一括書き込みイメージや分割書き込みパッケージを取得するには、[バージョン一覧または詳細](/docs/service/open/organization_software/organization_versions)の `downloads` から対応する URL を取得します。[有線書き込み用ファイルのダウンロード](/docs/service/open/organization_software/download)を参照してください。
 

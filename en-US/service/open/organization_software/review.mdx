@@ -23,6 +23,8 @@ Set `revision.retainFiles` to an array of file types to keep, such as `["ota", "
 
 The request’s `releaseNotes` replaces the entire set of notes. Send the existing text again for any language you want to keep. Completion returns the original version `id`, `state: "pending"`, and a new `reviewId` for the next review.
 
+To keep the updater, include `updater` in `revision.retainFiles`. To replace it, upload `artifacts.updater`. Omit `updater` from both fields to remove it. The resubmitted version still needs a split flash package, full flash image, or OTA application file.
+
 <ApiPlayground
   endpoint="/api/authV2/organization/software/upload"
   method="POST"
@@ -44,12 +46,14 @@ The request’s `releaseNotes` replaces the entire set of notes. Send the existi
         { value: "ota", label: "OTA application file" },
         { value: "merged", label: "Full flash image" },
         { value: "archive", label: "Split flash package" },
+        { value: "updater", label: "Updater" },
         { value: "package", label: "Legacy single-file package" },
       ],
     },
     "artifacts.ota": { type: "file", name: "OTA application file", accept: ".bin" },
     "artifacts.archive": { type: "file", name: "Split flash package", accept: ".tgz,.tar.gz" },
     "artifacts.merged": { type: "file", name: "Full flash image", accept: ".bin" },
+    "artifacts.updater": { type: "file", name: "Updater (optional)", accept: ".bin" },
     "releaseNotes.zh-Hans-CN": { type: "textarea", name: "Release notes (Simplified Chinese)", example: "提高时钟画面的刷新稳定性。" },
     "releaseNotes.en-US": { type: "textarea", name: "Release notes (English)", example: "Improves the reliability of clock display refreshes." },
     "releaseNotes.ja-JP": { type: "textarea", name: "Release notes (Japanese)", example: "時計表示の更新を安定させました。" },
@@ -130,13 +134,14 @@ Completing the resubmission returns the same version with a pending review.
         },
         retainFiles: {
           type: 'array',
-          description: "Up to four existing file types to keep. Use an empty array to replace all files.",
+          description: "File types to keep from the previous submission. Use an empty array to replace all files.",
           items: {
             type: 'string',
             enumValues: {
               ota: "OTA application file",
               merged: "Full flash image",
               archive: "Split flash package",
+              updater: "Updater",
               package: "Legacy single-file package",
             },
           },
@@ -146,7 +151,7 @@ Completing the resubmission returns the same version with a pending review.
     },
     artifacts: {
       type: 'object',
-      description: 'Metadata for new or replacement files. Use ota, merged, or archive. You can omit it when you only keep existing files.',
+      description: 'Metadata for new or replacement files. Use ota, merged, archive, or updater. Omit this field if you only keep existing files.',
     },
     releaseNotes: {
       type: 'object',

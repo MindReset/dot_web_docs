@@ -136,6 +136,13 @@ HTTP `200 OK`. The example requests `releaseNotes: ["en-US"]` and selects `1.2.0
     "downloadUrl": "https://dot.mindreset.tech/download/AwAAAAAAAAAAAAABAwAAAAA",
     "size": 1176976,
     "sha256": "a4b13eb3a234a0446faeed2e1d07a22f52bf06b40b00e22f219e15211eed6b07"
+  },
+  "components": {
+    "updater": {
+      "downloadUrl": "https://dot.mindreset.tech/download/BQAAAAAAAAAAAAABAwAAAAA",
+      "size": 262144,
+      "sha256": "8a39d2abd3999ab73c34db2476849cddf303ce389b35826850f9a700589b4a90"
+    }
   }
 }
 ```
@@ -201,6 +208,7 @@ Both query methods use a JSON request body. Identify the device by its ID or by 
 - `version` and `updateVersion` identify the selected version.
 - `needUpdate` is `true` only when the selected version is newer than `currentVersion`. Omitting the installed version still returns the version metadata with `needUpdate` set to `false`.
 - `ota` is `null` when the selected version has no OTA file. If `ota` is present, send a GET request to `ota.downloadUrl` and follow the HTTP 302 redirect to a signed URL valid for up to three minutes. See [Download and update](/docs/service/open/organization_software/download).
+- When the selected version includes an updater, `components.updater` contains its `downloadUrl`, `size` in bytes, and `sha256`. Pass the installed main application version as `version` to get its updater even when `needUpdate` is `false`. The response omits `components` when the version has no updater.
 
 <TypeTable
   type={{

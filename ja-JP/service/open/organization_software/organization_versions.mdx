@@ -111,12 +111,18 @@ import { TypeTable } from 'src/shadcn/components/type-table';
           "name": "desk-clock-1.2.0-beta.1.bin",
           "size": 1176976,
           "sha256": "a4b13eb3a234a0446faeed2e1d07a22f52bf06b40b00e22f219e15211eed6b07"
+        },
+        "updater": {
+          "name": "updater.bin",
+          "size": 262144,
+          "sha256": "8a39d2abd3999ab73c34db2476849cddf303ce389b35826850f9a700589b4a90"
         }
       },
       "downloads": {
         "merged": "https://dot.mindreset.tech/download/AgAAAAAAAAAAAAABAwAAAAA",
         "archive": "https://dot.mindreset.tech/download/AQAAAAAAAAAAAAABAwAAAAA",
-        "ota": "https://dot.mindreset.tech/download/AwAAAAAAAAAAAAABAwAAAAA"
+        "ota": "https://dot.mindreset.tech/download/AwAAAAAAAAAAAAABAwAAAAA",
+        "updater": "https://dot.mindreset.tech/download/BQAAAAAAAAAAAAABAwAAAAA"
       }
     }
   ],
@@ -279,7 +285,9 @@ import { TypeTable } from 'src/shadcn/components/type-table';
 | `disabled` | 公開配布は停止中です。 |
 | `revoked` | このバージョンの配布は取り消されました。 |
 
-公開済みバージョンのダウンロード URL は、一覧やバージョン詳細の `downloads` に含まれます。同じファイル種別のキーを `artifacts` で参照すると、ファイル名 `name`、バイト数 `size`、チェックサム `sha256` を取得できます。この例のバージョンには 3 種類のファイルがあります。
+公開済みバージョンのダウンロード URL は、一覧やバージョン詳細の `downloads` に含まれます。同じファイル種別のキーを `artifacts` で参照すると、ファイル名 `name`、バイト数 `size`、チェックサム `sha256` を取得できます。
+
+Updater が含まれる場合は、`artifacts.updater` からファイル情報を、`downloads.updater` から公開済みファイルの URL を取得できます。
 
 [有線書き込み用ファイルのダウンロード](/docs/service/open/organization_software/download)を参照してください。デバイスの照会結果と同じバージョンを表示するには、まず[公開済みバージョンを照会](/docs/service/open/organization_software/organization_version_query)し、同じチャネルの一覧で返された `version` に一致する項目を探します。
 

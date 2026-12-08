@@ -96,6 +96,8 @@ dot-assistant upload --profile organization --firmware-id SOFTWARE_PROJECT_ID \
 
 フル書き込みイメージには `--merged`、分割書き込みパッケージには `--archive` を使います。`--release-notes` には `{"ja-JP": "初回起動時のメッセージを更新"}` のような JSON ファイルを指定できます。ファイルは現在のプロジェクトディレクトリ内に置きます。アップロードが成功すると、`uploadId`、バージョン ID（`id`）、バージョン番号、状態が返ります。新しい下書きの状態は `draft` です。ファイルの送信後に完了処理が中断された場合は、アップロード ID を控えてください。
 
+ほかのファイルと一緒に Updater を追加するには `--updater ./build/updater.bin` を指定します。再提出時に保持するには `--retain-file updater` を指定します。
+
 ```bash
 dot-assistant upload --profile organization --upload-id UPLOAD_ID
 ```

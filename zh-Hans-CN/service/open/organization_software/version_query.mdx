@@ -136,6 +136,13 @@ HTTP `200 OK`。示例请求 `releaseNotes: ["zh-Hans-CN"]` 并选中 `1.2.0-bet
     "downloadUrl": "https://dot.mindreset.tech/download/AwAAAAAAAAAAAAABAwAAAAA",
     "size": 1176976,
     "sha256": "a4b13eb3a234a0446faeed2e1d07a22f52bf06b40b00e22f219e15211eed6b07"
+  },
+  "components": {
+    "updater": {
+      "downloadUrl": "https://dot.mindreset.tech/download/BQAAAAAAAAAAAAABAwAAAAA",
+      "size": 262144,
+      "sha256": "8a39d2abd3999ab73c34db2476849cddf303ce389b35826850f9a700589b4a90"
+    }
   }
 }
 ```
@@ -201,6 +208,7 @@ HTTP `200 OK`。示例请求 `releaseNotes: ["zh-Hans-CN"]` 并选中 `1.2.0-bet
 - `version` 和 `updateVersion` 指向本次选中的版本。
 - 只有选中的版本高于 `currentVersion` 时，`needUpdate` 才为 `true`。未提供当前版本时也会返回版本信息，`needUpdate` 为 `false`。
 - `ota` 为 `null` 时，选中的版本未提供 OTA 文件。有 `ota` 时，向 `ota.downloadUrl` 发送 GET 请求并跟随 HTTP 302，获取有效期最长为 3 分钟的签名地址。参见[下载与更新](/docs/service/open/organization_software/download)。
+- 发布版本附带 Updater 时，`components.updater` 提供 `downloadUrl`、字节数 `size` 和 `sha256`。用 `version` 可以查询已安装主固件对应的版本，即使 `needUpdate` 为 `false` 也可以取得 Updater。版本未附带时，响应省略 `components`。
 
 <TypeTable
   type={{

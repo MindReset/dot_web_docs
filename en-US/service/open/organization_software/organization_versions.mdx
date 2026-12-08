@@ -111,12 +111,18 @@ Use the project’s `firmwareId` and the version `id` from the list or upload co
           "name": "desk-clock-1.2.0-beta.1.bin",
           "size": 1176976,
           "sha256": "a4b13eb3a234a0446faeed2e1d07a22f52bf06b40b00e22f219e15211eed6b07"
+        },
+        "updater": {
+          "name": "updater.bin",
+          "size": 262144,
+          "sha256": "8a39d2abd3999ab73c34db2476849cddf303ce389b35826850f9a700589b4a90"
         }
       },
       "downloads": {
         "merged": "https://dot.mindreset.tech/download/AgAAAAAAAAAAAAABAwAAAAA",
         "archive": "https://dot.mindreset.tech/download/AQAAAAAAAAAAAAABAwAAAAA",
-        "ota": "https://dot.mindreset.tech/download/AwAAAAAAAAAAAAABAwAAAAA"
+        "ota": "https://dot.mindreset.tech/download/AwAAAAAAAAAAAAABAwAAAAA",
+        "updater": "https://dot.mindreset.tech/download/BQAAAAAAAAAAAAABAwAAAAA"
       }
     }
   ],
@@ -279,7 +285,9 @@ Send query parameters in the URL and leave the request body empty.
 | `disabled` | Public distribution is paused. |
 | `revoked` | This version record has been withdrawn from distribution. |
 
-For a published version, read its URLs from `downloads` in the list or version details. Use the same file type key in `artifacts` for its `name`, `size` in bytes, and `sha256` checksum. The example version has all three file types.
+For a published version, read its URLs from `downloads` in the list or version details. Use the same file type key in `artifacts` for its `name`, `size` in bytes, and `sha256` checksum.
+
+If the version includes an updater, read its metadata from `artifacts.updater` and its published URL from `downloads.updater`.
 
 See [how to download files for wired flashing](/docs/service/open/organization_software/download). To show the same version that devices receive, [query the published version](/docs/service/open/organization_software/organization_version_query) first, then match its `version` in the list for the same channel.
 

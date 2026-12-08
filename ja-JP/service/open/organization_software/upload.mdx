@@ -9,6 +9,8 @@ import { TypeTable } from 'src/shadcn/components/type-table';
 
 Dot. のウェブサイトで `Field Lab` の「ソフトウェア」を開きます。組織への参加と[デバイスソフトウェア ID](/docs/service/open/organization_software/software_ids)が必要です。この例を試すには、プロジェクトに紐付くデバイス用にビルドした OTA の `.bin` ファイルを用意してください。
 
+対応デバイスは Updater を個別にダウンロードできます。同じバージョンに Updater の `.bin` を追加し、OTA アプリファイル、完全書き込み用イメージ、分割書き込み用アーカイブのいずれかも指定します。
+
 ## クイックガイド
 
 ### 必要条件
@@ -31,6 +33,7 @@ Dot. のウェブサイトで `Field Lab` の「ソフトウェア」を開き�
     "artifacts.ota": { type: "file", name: "OTA アプリケーションファイル", accept: ".bin" },
     "artifacts.archive": { type: "file", name: "分割書き込みパッケージ", accept: ".tgz,.tar.gz" },
     "artifacts.merged": { type: "file", name: "一括書き込みイメージ", accept: ".bin" },
+    "artifacts.updater": { type: "file", name: "Updater（任意）", accept: ".bin" },
     "releaseNotes.zh-Hans-CN": { type: "textarea", name: "リリースノート（簡体字中国語）", example: "提高时钟画面的刷新稳定性。" },
     "releaseNotes.en-US": { type: "textarea", name: "リリースノート（英語）", example: "Improves the reliability of clock display refreshes." },
     "releaseNotes.ja-JP": { type: "textarea", name: "リリースノート（日本語）", example: "時計表示の更新を安定させました。" },
@@ -130,7 +133,7 @@ Dot. のウェブサイトで `Field Lab` の「ソフトウェア」を開き�
     },
     artifacts: {
       type: 'object',
-      description: 'ソフトウェアファイルのメタデータ。新しいバージョンには ota、merged、archive のうち一つ以上を指定します。',
+      description: 'ソフトウェアファイルのメタデータ。ota、merged、archive のいずれかが必要です。updater は任意です。',
       required: true,
       parameters: {
         ota: {
@@ -144,6 +147,10 @@ Dot. のウェブサイトで `Field Lab` の「ソフトウェア」を開き�
         archive: {
           type: 'object',
           description: '個別書き込みパッケージ（.tgz または .tar.gz）のメタデータ。',
+        },
+        updater: {
+          type: 'object',
+          description: 'このバージョンから個別にダウンロードできる Updater イメージ（.bin）。',
         },
       },
     },

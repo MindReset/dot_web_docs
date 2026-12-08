@@ -9,6 +9,8 @@ import { TypeTable } from 'src/shadcn/components/type-table';
 
 On the Dot. website, open **My organizations → Field Lab → Software**. You need organization membership and a [device software ID](/docs/service/open/organization_software/software_ids). Prepare an OTA `.bin` file built for the device bound to your project.
 
+Compatible devices can download an updater separately. Attach its `.bin` to the same version and include at least one OTA application file, full flash image, or split flash package.
+
 ## Quick guide
 
 ### Prerequisites
@@ -31,6 +33,7 @@ In the Playground, enter your device software ID, select the public testing chan
     "artifacts.ota": { type: "file", name: "OTA application file", accept: ".bin" },
     "artifacts.archive": { type: "file", name: "Split flash package", accept: ".tgz,.tar.gz" },
     "artifacts.merged": { type: "file", name: "Full flash image", accept: ".bin" },
+    "artifacts.updater": { type: "file", name: "Updater (optional)", accept: ".bin" },
     "releaseNotes.zh-Hans-CN": { type: "textarea", name: "Release notes (Simplified Chinese)", example: "提高时钟画面的刷新稳定性。" },
     "releaseNotes.en-US": { type: "textarea", name: "Release notes (English)", example: "Improves the reliability of clock display refreshes." },
     "releaseNotes.ja-JP": { type: "textarea", name: "Release notes (Japanese)", example: "時計表示の更新を安定させました。" },
@@ -130,7 +133,7 @@ A draft version after a regular upload is confirmed.
     },
     artifacts: {
       type: 'object',
-      description: 'Software file metadata. A new version requires at least one of ota, merged, or archive.',
+      description: 'Software file metadata. Include at least one of ota, merged, or archive. The updater is optional.',
       required: true,
       parameters: {
         ota: {
@@ -144,6 +147,10 @@ A draft version after a regular upload is confirmed.
         archive: {
           type: 'object',
           description: 'Metadata for the separate flash package (.tgz or .tar.gz).',
+        },
+        updater: {
+          type: 'object',
+          description: 'Updater image (.bin) available as a separate download for this version.',
         },
       },
     },

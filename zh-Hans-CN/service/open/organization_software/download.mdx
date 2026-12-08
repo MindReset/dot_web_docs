@@ -68,11 +68,15 @@ Content-Disposition: attachment; filename*=UTF-8''desk-clock-1.2.0-beta.1.bin
 
 本例中对应 `1176976` 字节和 SHA-256 `a4b13eb3a234a0446faeed2e1d07a22f52bf06b40b00e22f219e15211eed6b07`。请以实际查询返回的值为准。
 
+## 下载 Updater
+
+向[版本查询](/docs/service/open/organization_software/version_query)传入已安装主固件的 `version`。如果响应包含 `components.updater`，向它的 `downloadUrl` 发送 GET 并跟随 HTTP 302，再按组件自己的 `size` 和 `sha256` 校验。签名过期后重新请求下载入口。下载入口过期时，重新查询同一版本。
+
 ## 问题排查
 
 ### 请求路径
 
-`ota.downloadUrl`
+`ota.downloadUrl` / `components.updater.downloadUrl`
 
 ### 请求方法
 
@@ -106,6 +110,7 @@ CDN 在收到请求时校验签名。已在有效期内开始且持续传输的�
 | `downloads.merged` | 完整烧录镜像（`.bin`）。 |
 | `downloads.archive` | 分离烧录包（`.tgz` 或 `.tar.gz`）。 |
 | `downloads.ota` | OTA 应用文件（`.bin`）。 |
+| `downloads.updater` | Updater 文件（`.bin`）。 |
 
 `downloads` 只包含该版本已提供的文件。用对应 `artifacts` 项的 `size` 和 `sha256` 校验文件，比如 `artifacts.merged`。
 

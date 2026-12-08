@@ -68,11 +68,15 @@ Content-Disposition: attachment; filename*=UTF-8''desk-clock-1.2.0-beta.1.bin
 
 この例では `1176976` バイトで、SHA-256 は `a4b13eb3a234a0446faeed2e1d07a22f52bf06b40b00e22f219e15211eed6b07` です。実際の照会で返された値を使ってください。
 
+## Updater をダウンロードする
+
+[デバイスからのバージョン照会](/docs/service/open/organization_software/version_query)で、インストール済みのメインアプリのバージョンを `version` に指定します。`components.updater` が返った場合は、その `downloadUrl` に GET を送信し、HTTP 302 のリダイレクト先から取得して、コンポーネントの `size` と `sha256` で検証します。CDN の署名が期限切れの場合はダウンロード先を再取得します。ダウンロードリンク自体が期限切れの場合は、同じバージョンを再照会します。
+
 ## トラブルシューティング
 
 ### リクエストパス
 
-`ota.downloadUrl`
+`ota.downloadUrl` / `components.updater.downloadUrl`
 
 ### メソッド
 
@@ -106,6 +110,7 @@ CDN はリクエストを受け取った時点で署名を検証します。有�
 | `downloads.merged` | 一括書き込みイメージ（`.bin`）。 |
 | `downloads.archive` | 分割書き込みパッケージ（`.tgz` または `.tar.gz`）。 |
 | `downloads.ota` | OTA アプリケーションイメージ（`.bin`）。 |
+| `downloads.updater` | Updater イメージ（`.bin`）。 |
 
 `downloads` には、そのバージョンで提供されているファイルが含まれます。`artifacts.merged` など、対応する `artifacts` 項目の `size` と `sha256` でダウンロードしたファイルを検証します。
 

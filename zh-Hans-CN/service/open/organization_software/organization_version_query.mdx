@@ -53,6 +53,13 @@ import { TypeTable } from 'src/shadcn/components/type-table';
     "downloadUrl": "https://dot.mindreset.tech/download/AwAAAAAAAAAAAAABAwAAAAA",
     "size": 1176976,
     "sha256": "a4b13eb3a234a0446faeed2e1d07a22f52bf06b40b00e22f219e15211eed6b07"
+  },
+  "components": {
+    "updater": {
+      "downloadUrl": "https://dot.mindreset.tech/download/BQAAAAAAAAAAAAABAwAAAAA",
+      "size": 262144,
+      "sha256": "8a39d2abd3999ab73c34db2476849cddf303ce389b35826850f9a700589b4a90"
+    }
   }
 }
 ```
@@ -95,6 +102,8 @@ import { TypeTable } from 'src/shadcn/components/type-table';
 ### 响应结构
 
 `POST /query` 返回与[设备查询](/docs/service/open/organization_software/version_query)相同的组织软件版本信息。省略 `status` 时查询正式版，传入 `version` 可查指定的已发布版本。需要比较设备上的版本时，传入 `currentVersion`。有 OTA 文件时，可用响应的 `ota.downloadUrl` [下载和校验](/docs/service/open/organization_software/download)。
+
+返回 `components.updater` 时，使用其中的 `downloadUrl` 下载 Updater，并用 `size` 和 `sha256` 校验。`needUpdate` 继续表示主固件是否有更新。
 
 要获取完整烧录镜像或分离烧录包，请从[版本列表或详情](/docs/service/open/organization_software/organization_versions)的 `downloads` 读取对应链接。参见[下载线刷文件](/docs/service/open/organization_software/download)。
 

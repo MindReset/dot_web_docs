@@ -111,12 +111,18 @@ import { TypeTable } from 'src/shadcn/components/type-table';
           "name": "desk-clock-1.2.0-beta.1.bin",
           "size": 1176976,
           "sha256": "a4b13eb3a234a0446faeed2e1d07a22f52bf06b40b00e22f219e15211eed6b07"
+        },
+        "updater": {
+          "name": "updater.bin",
+          "size": 262144,
+          "sha256": "8a39d2abd3999ab73c34db2476849cddf303ce389b35826850f9a700589b4a90"
         }
       },
       "downloads": {
         "merged": "https://dot.mindreset.tech/download/AgAAAAAAAAAAAAABAwAAAAA",
         "archive": "https://dot.mindreset.tech/download/AQAAAAAAAAAAAAABAwAAAAA",
-        "ota": "https://dot.mindreset.tech/download/AwAAAAAAAAAAAAABAwAAAAA"
+        "ota": "https://dot.mindreset.tech/download/AwAAAAAAAAAAAAABAwAAAAA",
+        "updater": "https://dot.mindreset.tech/download/BQAAAAAAAAAAAAABAwAAAAA"
       }
     }
   ],
@@ -279,7 +285,9 @@ import { TypeTable } from 'src/shadcn/components/type-table';
 | `disabled` | 已停用，暂停公开分发。 |
 | `revoked` | 已撤销，当前记录退出分发。 |
 
-已发布版本的列表项和详情通过 `downloads` 提供下载入口。用相同的文件类型键在 `artifacts` 中读取文件名 `name`、字节数 `size` 和校验值 `sha256`。下面的示例版本提供了三种软件文件。
+已发布版本的列表项和详情通过 `downloads` 提供下载入口。用相同的文件类型键在 `artifacts` 中读取文件名 `name`、字节数 `size` 和校验值 `sha256`。
+
+版本附带 Updater 时，`artifacts.updater` 提供文件信息，`downloads.updater` 提供该已发布文件的下载地址。
 
 参见[线刷文件的下载方式](/docs/service/open/organization_software/download)。要与设备查询选中的版本保持一致，可先[查询已发布版本](/docs/service/open/organization_software/organization_version_query)，再在同一渠道的列表中按返回的 `version` 匹配。
 

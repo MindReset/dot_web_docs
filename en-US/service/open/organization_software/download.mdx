@@ -68,11 +68,15 @@ Content-Disposition: attachment; filename*=UTF-8''desk-clock-1.2.0-beta.1.bin
 
 This example expects `1176976` bytes and SHA-256 `a4b13eb3a234a0446faeed2e1d07a22f52bf06b40b00e22f219e15211eed6b07`. Use the values from your own query.
 
+## Download an updater
+
+Pass the installed main application version as `version` in the [device version query](/docs/service/open/organization_software/version_query). If `components.updater` is present, send a GET to its `downloadUrl`, follow the HTTP 302 redirect, and verify the file using the component’s `size` and `sha256`. If the CDN signature expires, request the download URL again. If the download link itself expires, repeat the version query.
+
 ## Troubleshooting
 
 ### Endpoint
 
-`ota.downloadUrl`
+`ota.downloadUrl` / `components.updater.downloadUrl`
 
 ### Method
 
@@ -106,6 +110,7 @@ Offer a full flash image or split flash package from a published version for fir
 | `downloads.merged` | Full flash image (`.bin`). |
 | `downloads.archive` | Split flash package (`.tgz` or `.tar.gz`). |
 | `downloads.ota` | OTA application image (`.bin`). |
+| `downloads.updater` | Updater image (`.bin`). |
 
 `downloads` contains the files provided for the version. Verify the file against `size` and `sha256` in the matching `artifacts` entry, such as `artifacts.merged`.
 

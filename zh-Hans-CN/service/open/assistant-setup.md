@@ -96,6 +96,8 @@ dot-assistant upload --profile organization --firmware-id SOFTWARE_PROJECT_ID \
 
 完整烧录镜像用 `--merged`，分离烧录包用 `--archive`。`--release-notes` 可传入 JSON 文件，例如 `{"zh-Hans-CN": "更新首次启动提示"}`。文件需位于当前项目目录内。辅助程序直接上传文件，成功后返回 `uploadId`、版本 ID（`id`）、版本号和状态。新草稿的状态为 `draft`。如果文件已传完但确认中断，保留原上传 ID。
 
+随现有文件提交 Updater 时，可加 `--updater ./build/updater.bin`。重提时用 `--retain-file updater` 保留已有文件。
+
 ```bash
 dot-assistant upload --profile organization --upload-id UPLOAD_ID
 ```

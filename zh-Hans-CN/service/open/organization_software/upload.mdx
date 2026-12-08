@@ -9,6 +9,8 @@ import { TypeTable } from 'src/shadcn/components/type-table';
 
 在 Dot. 网页打开「我的组织 → Field Lab → 软件」。你需要是组织成员，并已[创建设备软件 ID](/docs/service/open/organization_software/software_ids)。要运行示例，请准备为项目所绑定设备编译的 OTA `.bin` 文件。
 
+兼容设备可以单独下载 Updater。随同一版本添加 `updater.bin`，并提供至少一种 OTA 应用固件、完整烧录镜像或分离烧录包。
+
 ## 快速指引
 
 ### 必要条件
@@ -31,6 +33,7 @@ import { TypeTable } from 'src/shadcn/components/type-table';
     "artifacts.ota": { type: "file", name: "OTA 应用文件", accept: ".bin" },
     "artifacts.archive": { type: "file", name: "分离烧录包", accept: ".tgz,.tar.gz" },
     "artifacts.merged": { type: "file", name: "完整烧录镜像", accept: ".bin" },
+    "artifacts.updater": { type: "file", name: "Updater（可选）", accept: ".bin" },
     "releaseNotes.zh-Hans-CN": { type: "textarea", name: "发布说明（简体中文）", example: "提高时钟画面的刷新稳定性。" },
     "releaseNotes.en-US": { type: "textarea", name: "发布说明（英文）", example: "Improves the reliability of clock display refreshes." },
     "releaseNotes.ja-JP": { type: "textarea", name: "发布说明（日文）", example: "時計表示の更新を安定させました。" },
@@ -130,7 +133,7 @@ import { TypeTable } from 'src/shadcn/components/type-table';
     },
     artifacts: {
       type: 'object',
-      description: '软件文件的元数据。新版本至少提供 ota、merged、archive 中的一项。',
+      description: '软件文件的元数据。至少提供 ota、merged、archive 中的一项。updater 可选。',
       required: true,
       parameters: {
         ota: {
@@ -144,6 +147,10 @@ import { TypeTable } from 'src/shadcn/components/type-table';
         archive: {
           type: 'object',
           description: '分离烧录包的元数据，文件扩展名为 .tgz 或 .tar.gz。',
+        },
+        updater: {
+          type: 'object',
+          description: '供同一版本单独下载的 Updater（.bin）。',
         },
       },
     },

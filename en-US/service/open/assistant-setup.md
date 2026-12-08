@@ -96,6 +96,8 @@ dot-assistant upload --profile organization --firmware-id SOFTWARE_PROJECT_ID \
 
 Use `--merged` for a complete flash image and `--archive` for a segmented flash package. Use `--release-notes` with a JSON file such as `{"en-US": "Update the first-run message"}`. Files must be inside the current project directory. The helper uploads them directly and returns the `uploadId`, version ID (`id`), version number, and state. A new draft has state `draft`. Keep the upload ID if the transfers finish and confirmation is interrupted.
 
+Add `--updater ./build/updater.bin` to attach an updater alongside the other files. To keep it on resubmission, use `--retain-file updater`.
+
 ```bash
 dot-assistant upload --profile organization --upload-id UPLOAD_ID
 ```

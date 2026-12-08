@@ -136,6 +136,13 @@ HTTP `200 OK`。この例では `releaseNotes: ["ja-JP"]` を送信し、`1.2.0-
     "downloadUrl": "https://dot.mindreset.tech/download/AwAAAAAAAAAAAAABAwAAAAA",
     "size": 1176976,
     "sha256": "a4b13eb3a234a0446faeed2e1d07a22f52bf06b40b00e22f219e15211eed6b07"
+  },
+  "components": {
+    "updater": {
+      "downloadUrl": "https://dot.mindreset.tech/download/BQAAAAAAAAAAAAABAwAAAAA",
+      "size": 262144,
+      "sha256": "8a39d2abd3999ab73c34db2476849cddf303ce389b35826850f9a700589b4a90"
+    }
   }
 }
 ```
@@ -201,6 +208,7 @@ HTTP `200 OK`。この例では `releaseNotes: ["ja-JP"]` を送信し、`1.2.0-
 - `version` と `updateVersion` は、今回選ばれたバージョンを示します。
 - `needUpdate` が `true` になるのは、選ばれたバージョンが `currentVersion` より新しい場合です。インストール済みバージョンを省略すると、バージョン情報と `needUpdate: false` が返ります。
 - 選択されたバージョンに OTA ファイルがない場合、`ota` は `null` です。ファイルがある場合は `ota.downloadUrl` に GET リクエストを送り、HTTP 302 リダイレクトをたどります。署名付き URL の有効期間は最長 3 分です。[OTA ファイルのダウンロードと検証](/docs/service/open/organization_software/download)を参照してください。
+- 選択したバージョンに Updater が含まれる場合、`components.updater` に `downloadUrl`、バイト数の `size`、`sha256` が返ります。インストール済みのメインアプリのバージョンを `version` に指定すると、`needUpdate` が `false` の場合も対応する Updater を取得できます。Updater がない場合は `components` が省略されます。
 
 <TypeTable
   type={{
