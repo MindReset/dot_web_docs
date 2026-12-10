@@ -5,7 +5,8 @@
         "demo_firmware",
         "firmware",
         "submit",
-        "faq"
+        "faq",
+        "repair_pricing"
     ],
     "defaultOpen": true
 }

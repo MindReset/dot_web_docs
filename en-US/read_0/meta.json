@@ -1,5 +1,5 @@
 {
     "title": "Read Pico",
-    "pages": ["start", "demo_firmware", "firmware", "submit", "faq"],
+    "pages": ["start", "demo_firmware", "firmware", "submit", "faq", "repair_pricing"],
     "defaultOpen": true
 }
