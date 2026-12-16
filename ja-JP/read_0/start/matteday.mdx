@@ -1,20 +1,20 @@
 ---
 title: MatteDay
 new: true
-description: Read Pico 向けの電子ペーパーデスク効率化システム。カレンダー・天気、14日間予定、Todoist／TickTick タスク、米国株、オフライン RSS、タイマー、ステータスボードを 1 台に集約。
+description: Read Pico 向けの電子ペーパー読書＆デスク効率化システム。ローカル EPUB・TXT 電子書籍と Wi-Fi 転送に加え、カレンダー・天気、14 日間の予定、Todoist／TickTick タスク、米国株、オフライン RSS、タイマー、在席ボードを 1 台に集約。
 ---
 
 Read Pico 向けシステムを提供してくださった [wuweiping](https://github.com/wuweiping) 氏に感謝します。
 
-[MatteDay](https://matteday.com/ja) は、無料の電子ペーパーデスク効率化システムです。Read Pico でカレンダー、タスク、株価、RSS 記事を確認できます。アカウント登録は不要で、スマートフォンから QR コードを読み取って設定できます。
+[MatteDay](https://matteday.com/ja/read-pico) は、無料の電子ペーパー読書＆デスク効率化システムです。Read Pico でローカルの EPUB・TXT 電子書籍をオフラインで読めるほか、カレンダー、タスク、米国株、RSS フィードを確認できます。アカウント登録は不要で、スマートフォンから QR コードを読み取って設定できます。
 
 ## はじめる前に
 
 十分に充電した Read Pico、デスクトップ版 Chrome または Edge が使えるパソコン、データ通信対応の USB-C ケーブルを用意してください。シリアルポートを使用する他のページ、書き込みツール、ターミナルは事前に閉じてください。
 
-microSD カードは**任意**です。MatteDay は日本語・英語・中国語フォントと本体キャッシュを内蔵しているため、カードなしでも全機能を利用できます。FAT32 形式の microSD カードを挿入すると、オフライン RSS 記事の保存容量を拡張でき、`matteday/background.jpg` または `.png`（推奨 `684×1216` 縦長）を待機壁紙として表示できます。
+microSD カードはデスク機能のみなら不要、お手持ちの電子書籍を読む場合に必要です。MatteDay は日本語・英語・中国語フォント、本体キャッシュ、内蔵待機壁紙、および「本棚」内の「読書ガイド」を内蔵しているため、カードなしでもデスク機能やページ送りの試用ができます。お手持ちの EPUB・TXT 書籍（`/books`）やカスタム `.ttf` フォントを利用したり、オフライン RSS キャッシュを最大 8 MB に拡張したり、カスタム待機壁紙（`matteday/background.jpg` または `.png`、推奨 `684×1216` 縦長）を表示するには、FAT32 形式の microSD カードを挿入してください。
 
-公式デモシステムや他システムから MatteDay へ切り替えると、パーティションと本体の設定が置き換わります。残しておきたいデータは事前にバックアップしてください。
+公式デモシステムや他システムから MatteDay へ切り替えると、パーティションと本体の設定が置き換わります。残しておきたい本・メモ・設定は事前にバックアップしてください。
 
 ## 公式サイトからインストールする
 
@@ -41,7 +41,7 @@ USB-C データケーブルで Read Pico を接続し、「端末を接続」を
 
 ### インストール方式を選んで完了を待つ
 
-端末の確認が完了したら、初回は推奨の「MatteDay をインストール（プログラム＋フォント）」を選択します。導入後は「標準アップグレード」で Wi-Fi と設定を保持したまま更新できます。フォントが最新の場合は、プログラムのみを更新する「高速アップグレード」も選べます。
+端末の確認が完了したら、初回は推奨の「MatteDay をインストール（プログラム＋フォント・内蔵データ）」を選択します。v4.x からパソコン経由で v5.0 へ更新する場合は、新しい読書データと追加フォントを書き込むため「標準アップグレード（プログラム＋フォント・内蔵データ）」を選択してください（Wi-Fi・設定・microSD の内容はそのまま保持されます）。v5.0 以降は、小規模更新に「高速アップグレード（プログラムのみ）」も選べます。
 
 書き込み開始後は USB 接続とページを保ち、パソコンをスリープさせずに完了まで待ちます（約 30 秒〜3 分）。端末が起動するまで待ち、反応しない場合は[電源ボタンの操作ガイド](/docs/read_0/start#電源ボタンの操作ガイド)に従って強制的に電源を切ってから入れ直してください。
 
@@ -50,60 +50,72 @@ USB-C データケーブルで Read Pico を接続し、「端末を接続」を
 
 ### Wi-Fi 設定とデータ連携
 
-初回起動時は画面の案内に従い `MatteDay-Setup` または QR コードから 2.4 GHz Wi-Fi に接続します。続いて本体の「設定 → スマホ設定」を開き、スマートフォンで QR コードを読み取るか、パソコンで [matteday.com/ja/pair](https://matteday.com/ja/pair) に 8 桁のコードを入力して、地域・カレンダー・タスク・ウォッチリスト・RSS を設定します。
+初回起動時は画面の案内に従い `MatteDay-Setup` または QR コードから 2.4 GHz Wi-Fi に接続して初回認証を完了します。続いて本体の「設定 → スマホ設定」を開き、スマートフォンで QR コードを読み取るか、パソコンで [matteday.com/ja/pair](https://matteday.com/ja/pair) に 8 桁のコードを入力して、地域・カレンダー・タスク・ウォッチリスト・RSS を設定します。
 
 </Step>
 </Steps>
 
 ## 主な機能
 
-以下の画像は公式サイトの機能紹介用イメージ（デモデータ使用）です。実際の 16 階調表現や更新挙動は Read Pico 実機をご確認ください。
+以下の画像は公式サイトの Read Pico ネイティブ解像度（`684×1216`）紹介用イメージ（サンプルデータ使用）です。実際の 16 階調表現や更新挙動は実機をご確認ください。
+
+### ローカル本棚と Wi-Fi 転送（5.0 新機能）
+
+- **EPUB・TXT オフライン読書**：FAT32 形式の microSD カードの `/books` フォルダに本を入れるか、「本棚 → Wi-Fi 転送」からスマホ・パソコンのブラウザで送信できます（同じ Wi-Fi 経由のほか、初回認証後は「本体のアクセスポイントを使う」でルーターなし転送にも対応、10 分無操作で自動終了）。EPUB および TXT（UTF-8・UTF-16・GBK）に対応し、目次、しおり、章ごとの進捗表示、スリープ復帰時の直前ページ再開を備えています。
+- **カスタムフォントとライブプレビュー**：内蔵の「源ノ角ゴシック」（サイズ 22 固定）に加え、対応する `.ttf` フォントを Wi-Fi 転送すると 26・30・34・40 の 4 段階サイズを選べます。本文の上部をタップしてメニューを開くと、余白（狭い・標準・広い）、段落スタイル（字下げ・段落間に空行）、5・10・20 頁ごとの全画面更新を下の本文を見ながら調整できます。日本語・中国語の禁則処理と英語のワードラップ・ハイフネーションにも対応します。
+
+<figure className="mx-auto w-full max-w-xs">
+  <img src="https://matteday.com/img/screens/v3/readpico/ja/tools.webp" alt="MatteDay 5.0 本棚の読書メニュー画面（目次、しおり、文字サイズ、カスタムフォント、余白、段落、全画面更新と本文プレビュー）" width="684" height="1216" loading="lazy" className="m-0 h-auto w-full rounded-lg border" />
+  <figcaption>本棚：上部メニューからフォントや余白を本文を見ながら調整</figcaption>
+</figure>
 
 ### カレンダー・天気と 14 日間の予定
 
-ホーム画面に日めくりカレンダー、天気、9 つの機能タイルを配置。予定ページでは今後 14 日間のスケジュールを日付ごとに表示し、開始前の点滅通知にも対応します。iCloud、Google、WeCom、DingTalk、Feishu、および標準 CalDAV / ICS カレンダーを複数連携できます。
+ホーム画面に日めくりカレンダー、天気、9 つの機能タイルを配置。最大 5 つのカレンダーをまとめて今後 14 日間の予定を日ごとに確認でき、会議前のリマインダーにも対応します（オフラインでも最後に同期した予定をもとに通知）。iCloud、Google、WeCom、DingTalk、Feishu / Lark、Fastmail、Nextcloud、および標準 CalDAV / ICS に対応します。
 
 <figure className="mx-auto w-full max-w-xs">
-  <img src="https://matteday.com/img/screens/sched-ja.webp" alt="MatteDay の 14 日間予定画面" width="1080" height="1920" loading="lazy" className="m-0 h-auto w-full rounded-lg border" />
+  <img src="https://matteday.com/img/screens/v3/readpico/ja/sched.webp" alt="MatteDay の 14 日間予定画面" width="684" height="1216" loading="lazy" className="m-0 h-auto w-full rounded-lg border" />
   <figcaption>予定：複数カレンダーの 14 日間スケジュール</figcaption>
 </figure>
 
 ### タスク双方向同期
 
-Todoist、TickTick、Dida365 との連携および手動タスク管理に対応。Read Pico の画面上で完了チェックや取り消しを行うと、元のアプリにも同期されます。
+Todoist、TickTick、Dida365 との連携に加え、スマホ設定やクイックパネルからの手動タスク管理に対応。Read Pico の画面上で完了チェックや取り消しを行うと元のアプリにも反映されます（オフライン時の変更は次の接続時に同期）。
 
 <figure className="mx-auto w-full max-w-xs">
-  <img src="https://matteday.com/img/screens/tasks-ja.webp" alt="MatteDay のタスク一覧画面" width="1080" height="1920" loading="lazy" className="m-0 h-auto w-full rounded-lg border" />
+  <img src="https://matteday.com/img/screens/v3/readpico/ja/tasks.webp" alt="MatteDay のタスク一覧画面" width="684" height="1216" loading="lazy" className="m-0 h-auto w-full rounded-lg border" />
   <figcaption>タスク：電子ペーパー上で完了チェックして元アプリへ反映</figcaption>
 </figure>
 
-### オフライン RSS・米国株・集中ツール
+### フィード（オフライン RSS）・米国株・集中ツール
 
-- **オフライン RSS リーダー**：最大 10 件の RSS / Atom フィードを登録でき、日本語・英語・中国語混在の記事をオフラインで閲覧可能。
-- **米国株マーケット**：SPY・QQQ・DIA の主要 ETF と最大 8 銘柄のウォッチリストを表示。休場中は更新を止めて節電します。
-- **タイマー＆ステータスボード**：15 / 25 / 45 / 60 分のポモドーロタイマーと、集中・会議中・離席中・対応可能などのデスク表示ボードを備えます。
+- **フィード（旧「リーダー」）**：プリセットを含め最大 10 件の RSS / Atom フィードを購読でき、日本語・英語・中国語混在の記事をオフラインで閲覧可能。5.0 では一覧右上の一括「すべて既読」や左右スワイプ操作を追加し、microSD 利用時は最大 8 MB のオフラインキャッシュに対応します。
+- **米国株マーケット**：SPY・QQQ・DIA の主要 ETF と最大 10 銘柄の米国株・ETF ウォッチリストを表示。取引時間中はクラウド側で 1 時間ごとに更新し、休場中は更新を止めて節電します。
+- **集中タイマー＆在席ボード**：タスクと連動できる 15 / 25 / 45 / 60 分のポモドーロタイマーと、選んだカレンダーに合わせて「会議中」を自動表示できる在席ボードを搭載。初期設定はスマホ設定から管理できます。
 
 <figure className="mx-auto w-full max-w-xs">
-  <img src="https://matteday.com/img/screens/reader-ja.webp" alt="MatteDay のオフライン RSS 読書画面" width="1080" height="1920" loading="lazy" className="m-0 h-auto w-full rounded-lg border" />
-  <figcaption>リーダー：部分更新による快適なオフライン RSS 閲覧</figcaption>
+  <img src="https://matteday.com/img/screens/v3/readpico/ja/feeds.webp" alt="MatteDay 5.0 フィード記事一覧画面（一括既読とページ送り対応）" width="684" height="1216" loading="lazy" className="m-0 h-auto w-full rounded-lg border" />
+  <figcaption>フィード：一括既読とオフライン RSS 閲覧に対応</figcaption>
 </figure>
 
-### Read Pico 下部 3 キーと待機壁紙
+### Read Pico 下部 3 キー・待機画面・復帰再開
 
-- **下部 3 つのタッチキー**：左（`—`）で 1 つ前の画面へ戻り、中央（`○`）でホームへ戻ります。ホーム画面で中央キーを押すと全体をリフレッシュして残像を消します。右（`—`）はリストや記事の次のページに進みます。
-- **待機画面**：スリープ中に日めくりカレンダーと天気を表示するほか、microSD カード内の `matteday/background.jpg` / `.png`（推奨 `684×1216`）を 16 階調で待機壁紙として表示できます。
+- **下部 3 つのタッチキー**：本棚・一覧・記事では左（`—`）で前のページへ（1 ページ目では戻る）、右（`—`）で次のページへ、中央（`○`）で読んだ位置を保存してホームへ戻ります。ホーム画面で中央キーを押すと全体をリフレッシュして残像を消します。読書中は画面左右タップでのページ送りや上部タップでのメニュー表示にも対応します。
+- **5 種類の待機画面**：「今日のカレンダー」「今日の概要」「予定」「マーケット」「壁紙」から選択できます。壁紙は内蔵壁紙に加え、microSD カード内の `matteday/background.jpg` / `.png`（推奨 `684×1216`）を 16 階調で表示できます。
+- **スリープ復帰再開**：電源ボタンで復帰すると、スリープ直前に開いていた本のページや画面をそのまま再開します。
 
 ## アップデート・その他の導入方法・制限事項
 
-- **Wi-Fi OTA アップデート**：本体の「設定 → ソフトウェア更新」から SHA-256 検証および自動ロールバック付きで更新できます。
+- **Wi-Fi OTA アップデート**：本体の「設定 → ソフトウェア更新」から SHA-256 検証および自動ロールバック付きで更新できます。Wi-Fi・設定・microSD 上の本と読書位置はそのまま保持されます。
 - **オフライン完全イメージ**：[MatteDay Web 書き込みページ](https://matteday.com/ja/flash?board=readpico)のサイドバーから 16 MB 完全イメージをダウンロードし、`esptool` でオフセット `0x0` へ書き込むことも可能です。
-- **既知の制限**：クラウド同期は 2.4 GHz Wi-Fi のみ対応（同期済みの予定・タスク・RSS はオフライン閲覧可能）。デスク効率化ツールとして設計されており、ローカルの EPUB / TXT 電子書籍リーダー機能は搭載していません。
+- **既知の制限**：初回認証とクラウド同期は 2.4 GHz Wi-Fi のみ対応し、5 GHz Wi-Fi には非対応です（同期済みの予定・タスク・記事と microSD の本はオフラインで利用可能）。本棚は PDF、MOBI、注釈、および端末間の読書進捗同期には対応していません。
 
 ## ガイドとお問い合わせ
 
+- **Read Pico 専用ページ**：[MatteDay for Read Pico](https://matteday.com/ja/read-pico)
 - **FAQ・端末ガイド**：[MatteDay ガイド（Read Pico）](https://matteday.com/ja/help?board=readpico)
-- **更新履歴**：[MatteDay 更新履歴](https://matteday.com/ja/changelog)
-- **お問い合わせ・フィードバック**：`contact@matteday.com`
+- **更新履歴**：[MatteDay 更新履歴](https://matteday.com/ja/changelog?board=readpico)
+- **フィードバック・お問い合わせ**：[MatteDay フィードバック](https://matteday.com/ja/feedback) または `contact@matteday.com`
 
 ## インストールとサポート
 

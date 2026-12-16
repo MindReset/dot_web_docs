@@ -1,20 +1,20 @@
 ---
 title: MatteDay
 new: true
-description: 面向小纸 Pico 的墨水屏桌面效率系统：集台历天气、14 天多源日程、Todoist 与滴答清单任务、美股行情、离线 RSS 阅读、番茄钟与桌面状态牌于一屏。
+description: 面向小纸 Pico 的墨水屏阅读与桌面效率系统：支持本地 EPUB / TXT 电子书与无线传书，以及台历天气、14 天多源日程、Todoist 与滴答清单任务、美股行情、离线 RSS 订阅、番茄钟与桌面状态牌。
 ---
 
 感谢 [wuweiping](https://github.com/wuweiping) 为小纸 Pico 提供系统。
 
-[MatteDay](https://matteday.com/zh) 是一款免费的墨水屏桌面效率系统。你可以在小纸 Pico 上查看日历、待办、自选股与 RSS 文章，无需注册账号，通过手机扫码即可配置。
+[MatteDay](https://matteday.com/zh/read-pico) 是一款免费的墨水屏阅读与桌面效率系统。你可以在小纸 Pico 上离线阅读本地 EPUB / TXT 电子书，并查看日历、待办、自选股与 RSS 订阅文章，无需注册账号，通过手机扫码即可配置。
 
 ## 开始之前
 
 准备电量充足的小纸 Pico、使用桌面版 Chrome 或 Edge 的电脑，以及支持数据传输的 USB-C 数据线。刷写前请关闭其他占用设备串口的网页、刷写工具或终端。
 
-microSD 存储卡为**可选**配置。MatteDay 内置中、英、日三语字库与本机离线缓存，不插卡即可完整使用；插入 FAT32 格式的 microSD 卡后，可扩展离线 RSS 文章缓存空间，并支持将 `684×1216` 竖图放到 `matteday/background.jpg` 或 `.png` 作为待机壁纸。
+microSD 存储卡按需准备：MatteDay 内置中、英、日三语字库、本机离线缓存、内置待机壁纸与书架内的《阅读说明》，不插卡即可完整使用桌面功能并体验电子书翻页；如需阅读自己的 EPUB / TXT 电子书、使用自定义 `.ttf` 字体、将离线 RSS 缓存扩展至 8 MB，或显示自定义 `684×1216` 待机壁纸（`matteday/background.jpg` 或 `.png`），请插入 FAT32 格式的 microSD 卡。
 
-首次从官方演示系统或其他系统切换到 MatteDay 会替换整机分区与数据，请先备份需要保留的内容。
+首次从官方演示系统或其他系统切换到 MatteDay 会替换整机分区与数据，请先备份需要保留的书籍、笔记与设置。
 
 ## 通过官网安装
 
@@ -41,7 +41,7 @@ microSD 存储卡为**可选**配置。MatteDay 内置中、英、日三语字�
 
 ### 选择安装方式并等待完成
 
-设备检测通过后，首次安装选择推荐的「安装 MatteDay（程序 + 字库）」。后续通过网页升级 MatteDay 时，可选择保留 Wi-Fi 与配置的「标准升级」；字库已是最新时，也可选择仅更新程序的「极速升级」。
+设备检测通过后，首次安装选择推荐的「安装 MatteDay（程序 + 字库与资源）」。从 v4.x 通过网页升级至 v5.0 时，请选择「标准升级（程序 + 字库与资源）」以写入新增阅读资源与补充字库，同时保留 Wi-Fi、全部配置与 microSD 卡内容；升至 v5.0 后，小版本更新也可选择仅更新程序的「极速升级（仅更新程序）」。
 
 点击开始写入，等待进度走完（约 30 秒至 3 分钟）。期间请保持 USB 连接、网页打开且电脑不进入睡眠。写入完成后等待设备启动；如果没有响应，可按[操作指引](/docs/read_0/start#操作指引)强制关机后重新开机。
 
@@ -50,60 +50,72 @@ microSD 存储卡为**可选**配置。MatteDay 内置中、英、日三语字�
 
 ### 配网并绑定桌面数据
 
-首次开机按屏幕提示用手机扫码或连接 `MatteDay-Setup` 热点完成 2.4 GHz Wi-Fi 配网。随后在设备中打开「设置 → 手机配置」，扫码或在电脑访问 [matteday.com/zh/pair](https://matteday.com/zh/pair) 输入 8 位配对码，即可免注册配置城市、日历、任务清单、自选股与 RSS 订阅源。
+首次开机按屏幕提示用手机扫码或连接 `MatteDay-Setup` 热点完成 2.4 GHz Wi-Fi 配网并激活。随后在设备中打开「设置 → 手机配置」，扫码或在电脑访问 [matteday.com/zh/pair](https://matteday.com/zh/pair) 输入 8 位配对码，即可免注册配置城市、日历、任务清单、自选股与 RSS 订阅源。
 
 </Step>
 </Steps>
 
 ## 主要功能
 
-以下界面图片来自官网功能展示图（数据为演示数据），实际 16 级灰阶与刷新效果以小纸 Pico 实机为准。
+以下界面图片来自官网小纸 Pico 原生分辨率（`684×1216`）功能展示图（数据为演示数据），实际 16 级灰阶与刷新效果以实机为准。
+
+### 本地书架与无线传书（5.0 新增）
+
+- **离线阅读 EPUB 与 TXT**：将电子书放入 FAT32 microSD 卡的 `/books` 目录，或在「书架 → 无线传书」通过手机／电脑浏览器发送（支持同 Wi-Fi 传输，首次联网激活后也可切换「设备热点」无路由器传书，10 分钟无操作自动关闭）。支持 UTF-8、UTF-16 与 GBK 编码 TXT，以及目录、书签、章节进度与休眠按键唤醒续读。
+- **自定义字体与实时排版预览**：内置思源黑体（22 号），通过「无线传书」上传兼容 `.ttf` 字体后可选 26 / 30 / 34 / 40 四档字号。点击阅读页顶部可打开菜单，直接调整窄／标准／宽页边、首行缩进／段间空行与每 5 / 10 / 20 页自动全刷，并在菜单下方实时预览正文效果。中、日文自动优化标点避头尾，英文支持按词换行与长词连字符断行。
+
+<figure className="mx-auto w-full max-w-xs">
+  <img src="https://matteday.com/img/screens/v3/readpico/zh/tools.webp" alt="MatteDay 5.0 书架阅读菜单与排版实时预览界面展示，包含目录、书签、字号、字体、页边、段落与全刷设置" width="684" height="1216" loading="lazy" className="m-0 h-auto w-full rounded-lg border" />
+  <figcaption>书架阅读：顶部菜单支持目录、书签与自定义字体实时预览</figcaption>
+</figure>
 
 ### 日历天气与 14 天多源日程
 
-主页整合今日台历、天气与九宫格应用入口，日程页按天展示未来 14 天安排并支持会前屏幕闪烁提醒。支持同时订阅 iCloud、Google、企业微信、钉钉、飞书或任意标准 CalDAV / ICS 日历。
+主页整合今日台历、天气与九宫格应用入口，日程页按天展示未来 14 天安排并支持会前提醒（断网时按上次同步的日程照常提醒）。支持同时连接最多 5 个日历，覆盖 iCloud、Google、企业微信、钉钉、飞书、Fastmail、Nextcloud 及标准 CalDAV / ICS 订阅。
 
 <figure className="mx-auto w-full max-w-xs">
-  <img src="https://matteday.com/img/screens/sched-zh.webp" alt="MatteDay 14 天日程界面展示，按天分组列出会议与全天事项" width="1080" height="1920" loading="lazy" className="m-0 h-auto w-full rounded-lg border" />
+  <img src="https://matteday.com/img/screens/v3/readpico/zh/sched.webp" alt="MatteDay 14 天日程界面展示，按天分组列出会议与全天事项" width="684" height="1216" loading="lazy" className="m-0 h-auto w-full rounded-lg border" />
   <figcaption>14 天日程：支持多日历聚合与全天事项</figcaption>
 </figure>
 
 ### 待办任务双向同步
 
-支持连接 Todoist、滴答清单（Dida365）与 TickTick，也支持在配置页手动添加待办。在墨水屏上直接勾选完成或撤销，状态会同步回原 App，逾期与重点任务会突出标示。
+支持连接 Todoist、滴答清单（Dida365）与 TickTick，也支持在手机配置页或快捷面板手动添加待办。在墨水屏上直接勾选完成或撤销，联网后会自动同步回原 App（离线状态先暂存本机，恢复联网后同步）。
 
 <figure className="mx-auto w-full max-w-xs">
-  <img src="https://matteday.com/img/screens/tasks-zh.webp" alt="MatteDay 任务列表界面展示，支持直接勾选完成并与 Todoist 和滴答清单同步" width="1080" height="1920" loading="lazy" className="m-0 h-auto w-full rounded-lg border" />
+  <img src="https://matteday.com/img/screens/v3/readpico/zh/tasks.webp" alt="MatteDay 任务列表界面展示，支持直接勾选完成并与 Todoist 和滴答清单同步" width="684" height="1216" loading="lazy" className="m-0 h-auto w-full rounded-lg border" />
   <figcaption>待办任务：直接在墨水屏勾选并回写原 App</figcaption>
 </figure>
 
-### 离线 RSS 阅读、美股行情与专注工具
+### 订阅（离线 RSS）、美股行情与专注工具
 
-- **离线 RSS 阅读**：支持最多 10 个 RSS / Atom 订阅源，支持中、英、日混排与离线阅读。
-- **美股行情**：常驻 SPY、QQQ、DIA 三大指数 ETF，支持最多 8 只自选股，休市期间不刷屏省电。
-- **番茄钟与桌面状态牌**：提供 15 / 25 / 45 / 60 分钟专注计时，以及「专注中 / 开会中 / 暂离 / 欢迎交流」等桌面状态牌；计时与状态牌期间仅按需低频刷新。
+- **订阅（原「阅读」）**：支持最多 10 个 RSS / Atom 订阅源（含预置源），支持中、英、日混排与离线阅读；5.0 新增列表顶栏一键「全部已读」与左右滑动翻页，插入 microSD 卡后离线缓存可扩展至 8 MB。
+- **美股行情**：常驻 SPY、QQQ、DIA 三大指数 ETF，支持最多 10 只自选美股或 ETF，交易时段内云端每小时更新，休市期间停止刷新省电。
+- **番茄钟与桌面状态牌**：提供 15 / 25 / 45 / 60 分钟专注计时并可关联待办，以及「专注中 / 开会中 / 暂离 / 欢迎交流」等状态牌，支持根据所选日历在会议期间自动显示「开会中」；休息时长、提示音与状态牌默认选项均可在手机配置页管理。
 
 <figure className="mx-auto w-full max-w-xs">
-  <img src="https://matteday.com/img/screens/reader-zh.webp" alt="MatteDay 离线 RSS 阅读界面展示" width="1080" height="1920" loading="lazy" className="m-0 h-auto w-full rounded-lg border" />
-  <figcaption>离线阅读：支持中英日混排与局部翻页</figcaption>
+  <img src="https://matteday.com/img/screens/v3/readpico/zh/feeds.webp" alt="MatteDay 5.0 订阅文章列表界面展示，支持一键全部已读与翻页" width="684" height="1216" loading="lazy" className="m-0 h-auto w-full rounded-lg border" />
+  <figcaption>订阅：支持顶栏一键全部已读与离线缓存阅读</figcaption>
 </figure>
 
-### 小纸 Pico 底部三键与待机壁纸
+### 小纸 Pico 底部三键、待机画面与休眠续读
 
-- **底部三颗触控键**：左键（`—`）返回，中键（`○`）回到主页，在主页按中键可全屏刷新清除残影；右键（`—`）在列表与正文页翻到下一页。
-- **待机画面**：休眠时可显示今日台历天气，或自动加载 microSD 卡 `matteday/background.jpg` / `.png`（推荐 `684×1216` 竖图，支持 16 级灰阶渲染）。
+- **底部三颗触控键**：在书架、列表与文章页中，左键（`—`）往前翻页（第 1 页时返回上一级），右键（`—`）往后翻页，中键（`○`）保存阅读进度并回到主页；在主页按中键可全屏刷新清除残影。阅读电子书时也支持轻触屏幕左右两侧翻页、轻触顶部打开菜单。
+- **五种待机画面**：休眠时可选「今日台历」「今日概览」「日程」「行情」或「壁纸」（支持内置壁纸，或自动加载 microSD 卡 `matteday/background.jpg` / `.png`，推荐 `684×1216` 竖图，16 级灰阶渲染）。
+- **休眠续读**：按键唤醒时直接回到休眠前正在阅读的书页或模块，无需重新进入。
 
 ## 更新方式、其他安装与已知限制
 
-- **在线 OTA 更新**：联网后可在设备端「设置 → 软件更新」直接检查并升级固件，内置 SHA-256 校验与启动失败自动回滚保护。
-- **离线完整包安装**：如需本地命令行刷写，可在 [MatteDay 在线烧录页](https://matteday.com/zh/flash?board=readpico) 右侧下载 Read Pico 16 MB 完整镜像，通过 `esptool` 写入偏移 `0x0`。
-- **已知限制**：云端同步仅支持 2.4 GHz Wi-Fi（已同步的日程、待办与 RSS 文章可离线查看）；系统定位为桌面日程与效率工具，不提供本地 EPUB / TXT 电子书阅读器功能。
+- **在线 OTA 更新**：联网后可在设备端「设置 → 软件更新」检查并升级固件，内置 SHA-256 校验与启动失败自动回滚保护；升级会完整保留 Wi-Fi、配置与 microSD 卡上的书籍和进度。
+- **离线完整包安装**：如需本地命令行刷写，可在 [MatteDay 在线烧录页](https://matteday.com/zh/flash?board=readpico) 侧栏下载 Read Pico 16 MB 完整镜像，通过 `esptool` 写入偏移 `0x0`。
+- **已知限制**：首次激活与云端同步仅支持 2.4 GHz Wi-Fi，不支持 5 GHz Wi-Fi（已同步的日程、待办、订阅文章与存储卡上的电子书均可离线查看）；书架暂不支持 PDF、MOBI 与批注，阅读进度保存在本地 microSD 卡，不跨设备同步。
 
 ## 使用帮助与问题反馈
 
+- **小纸 Pico 专题页**：[MatteDay for Read Pico](https://matteday.com/zh/read-pico)
 - **使用帮助与常见问题**：[MatteDay 帮助中心（Read Pico）](https://matteday.com/zh/help?board=readpico)
-- **版本更新说明**：[MatteDay 更新日志](https://matteday.com/zh/changelog)
-- **问题反馈与联系开发者**：发送邮件至 `contact@matteday.com`
+- **版本更新说明**：[MatteDay 更新日志](https://matteday.com/zh/changelog?board=readpico)
+- **在线反馈与联系开发者**：访问 [MatteDay 问题反馈](https://matteday.com/zh/feedback) 或发送邮件至 `contact@matteday.com`
 
 ## 安装与使用帮助
 

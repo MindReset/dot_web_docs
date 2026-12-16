@@ -1,20 +1,20 @@
 ---
 title: MatteDay
 new: true
-description: An E-Ink desk productivity companion for Read Pico featuring calendar and weather, 14-day multi-calendar schedules, Todoist & TickTick tasks, US market quotes, offline RSS reading, Pomodoro timer, and status signs.
+description: An E-Ink reading and desk productivity system for Read Pico featuring local EPUB & TXT books with Wi-Fi Transfer, calendar and weather, 14-day multi-calendar schedules, Todoist & TickTick tasks, US market quotes, offline RSS feeds, Pomodoro timer, and status signs.
 ---
 
 Thank you to [wuweiping](https://github.com/wuweiping) for providing a system for Read Pico.
 
-[MatteDay](https://matteday.com/en) is a free E-Ink desk productivity system. You can view calendars, tasks, stocks, and RSS articles on Read Pico. Scan a QR code from your phone to configure it without registering an account.
+[MatteDay](https://matteday.com/en/read-pico) is a free E-Ink reading and desk productivity system. You can read local EPUB and TXT books offline on Read Pico and check calendars, tasks, US stocks, and RSS feeds—configure it by scanning a QR code from your phone with no account required.
 
 ## Before you start
 
 Prepare a sufficiently charged Read Pico, a computer running desktop Chrome or Edge, and a data-capable USB-C cable. Close any other browser tabs, flashing tools, or serial terminals using the device's port.
 
-A microSD card is **optional**. MatteDay ships with built-in English, Chinese, and Japanese fonts plus on-device flash cache so it works out of the box without a card. Inserting a FAT32 microSD card expands offline RSS article storage and lets you place a custom `684×1216` standby wallpaper at `matteday/background.jpg` or `.png`.
+A microSD card is optional for desk features and required for your own ebooks. MatteDay ships with built-in English, Chinese, and Japanese fonts, on-device flash cache, a built-in standby wallpaper, and a built-in Reading Guide inside Books so you can try page turns without a card. Insert a FAT32 microSD card to read local EPUB and TXT books (`/books`), install custom `.ttf` fonts, expand offline RSS cache up to 8 MB, or display a custom `684×1216` standby wallpaper at `matteday/background.jpg` or `.png`.
 
-Switching to MatteDay from the demo firmware or another system replaces the device's partitions and local settings. Back up any data you want to keep beforehand.
+Switching to MatteDay from the demo firmware or another system replaces the device's partitions and local settings. Back up any books, notes, or data you want to keep beforehand.
 
 ## Install through the website
 
@@ -41,7 +41,7 @@ If the port does not appear, follow Read Pico's [power button guide](/docs/read_
 
 ### Choose an install mode and wait for completion
 
-Once device inspection succeeds, choose the recommended **Install MatteDay (app + fonts)** for first-time setup. For later USB updates, **Standard Upgrade** preserves Wi-Fi credentials and your configuration. If the fonts are already up to date, you can also choose **Fast Upgrade** to update only the app.
+Once device inspection succeeds, choose the recommended **Install MatteDay (App + Fonts & Assets)** for first-time setup. When upgrading over USB from v4.x to v5.0, use **Standard Upgrade (App + Fonts & Assets)** to write the new reading assets and font glyphs while keeping your Wi-Fi credentials, settings, and microSD card intact. Once on v5.0+, you can use **Fast Upgrade (App only)** for minor app updates.
 
 Start writing and keep USB connected, the browser tab open, and your computer awake until finished (~30 seconds to 3 minutes). Wait for the device to start. If it is unresponsive, follow the [power button guide](/docs/read_0/start#power-button-guide) to force a shutdown and turn it back on.
 
@@ -50,60 +50,72 @@ Start writing and keep USB connected, the browser tab open, and your computer aw
 
 ### Connect Wi-Fi and configure your desk
 
-Follow the on-screen guide on first boot to join the `MatteDay-Setup` hotspot (or scan the QR code) and configure 2.4 GHz Wi-Fi. Then open **Settings → Phone setup** on the device to scan the QR code—or enter the 8-digit pairing code at [matteday.com/en/pair](https://matteday.com/en/pair)—to add calendars, task providers, stock symbols, and RSS feeds.
+Follow the on-screen guide on first boot to join the `MatteDay-Setup` hotspot (or scan the QR code) to connect 2.4 GHz Wi-Fi and activate. Then open **Settings → Phone setup** on the device to scan the QR code—or enter the 8-digit pairing code at [matteday.com/en/pair](https://matteday.com/en/pair)—to add calendars, task providers, stock symbols, and RSS feeds.
 
 </Step>
 </Steps>
 
 ## Main features
 
-The screenshots below are official UI showcase renders using sample data. Actual 16-level grayscale contrast and refresh behavior reflect the physical Read Pico display.
+The screenshots below are official native-resolution (`684×1216`) Read Pico showcase renders using sample data. Actual 16-level grayscale contrast and refresh behavior reflect the physical display.
+
+### Local Books & Wi-Fi Transfer (New in 5.0)
+
+- **Offline EPUB & TXT reading**: Copy books to `/books` on a FAT32 microSD card or send them from your phone or computer browser via **Books → Wi-Fi Transfer** over the same Wi-Fi—or switch to **Use device hotspot** after initial online activation to transfer without a router (turns off automatically after 10 minutes of inactivity). Supports EPUB and TXT (`UTF-8`, `UTF-16`, `GBK`), table of contents, bookmarks, chapter progress, and automatic wake-from-sleep resume.
+- **Custom fonts & live layout preview**: Ships with Source Han Sans at size 22; upload compatible `.ttf` fonts via Wi-Fi Transfer to unlock 4 font sizes (`26 / 30 / 34 / 40`). Tap the top of any book page to open the reading menu and preview narrow/normal/wide margins, first-line indent or blank-line paragraphs, and 5/10/20-page full refresh live on the text below. Supports CJK punctuation handling and English word-wrap with hyphenation.
+
+<figure className="mx-auto w-full max-w-xs">
+  <img src="https://matteday.com/img/screens/v3/readpico/en/tools.webp" alt="MatteDay 5.0 Books reading menu with live preview for contents, bookmarks, font size, custom TTF font, margins, paragraphs, and full refresh" width="684" height="1216" loading="lazy" className="m-0 h-auto w-full rounded-lg border" />
+  <figcaption>Books: top reading menu with custom fonts and live layout preview</figcaption>
+</figure>
 
 ### Calendar, weather, and 14-day schedule
 
-The home screen combines today's desk calendar, weather, and a 9-tile launcher. Schedule displays the next 14 days grouped by day with pre-meeting screen-flash reminders, supporting multiple feeds from iCloud, Google, WeCom, DingTalk, Feishu, and standard CalDAV / ICS calendars.
+The home screen combines today's desk calendar, weather, and a 9-tile launcher. Schedule displays the next 14 days grouped by day from up to 5 calendars with pre-meeting reminders (which continue to work offline using your last synced schedule), supporting iCloud, Google, WeCom, DingTalk, Feishu / Lark, Fastmail, Nextcloud, and standard CalDAV / ICS feeds.
 
 <figure className="mx-auto w-full max-w-xs">
-  <img src="https://matteday.com/img/screens/sched-en.webp" alt="MatteDay 14-day schedule view showing grouped events and all-day items" width="1080" height="1920" loading="lazy" className="m-0 h-auto w-full rounded-lg border" />
+  <img src="https://matteday.com/img/screens/v3/readpico/en/sched.webp" alt="MatteDay 14-day schedule view showing grouped events and all-day items" width="684" height="1216" loading="lazy" className="m-0 h-auto w-full rounded-lg border" />
   <figcaption>Schedule: multi-calendar 14-day agenda</figcaption>
 </figure>
 
 ### Two-way task sync
 
-Connect Todoist, TickTick, or Dida365, or manage manual tasks directly from setup. Checking off or undoing a task on Read Pico writes the completion status back to your upstream app, with overdue and priority tasks highlighted.
+Connect Todoist, TickTick, or Dida365, or add manual tasks from Phone setup or the Quick Panel. Checking off or undoing a task on Read Pico syncs the status back to your upstream app (offline changes are queued and synced once reconnected).
 
 <figure className="mx-auto w-full max-w-xs">
-  <img src="https://matteday.com/img/screens/tasks-en.webp" alt="MatteDay tasks view synced with Todoist and TickTick" width="1080" height="1920" loading="lazy" className="m-0 h-auto w-full rounded-lg border" />
+  <img src="https://matteday.com/img/screens/v3/readpico/en/tasks.webp" alt="MatteDay tasks view synced with Todoist and TickTick" width="684" height="1216" loading="lazy" className="m-0 h-auto w-full rounded-lg border" />
   <figcaption>Tasks: check off items right on the E-Ink screen</figcaption>
 </figure>
 
-### Offline RSS reader, US markets, and focus tools
+### Feeds (offline RSS), US markets, and focus tools
 
-- **Offline RSS Reader**: Subscribe to up to 10 RSS/Atom feeds with mixed English/Chinese/Japanese typography and offline reading.
-- **US Markets**: Always-ready SPY, QQQ, and DIA index ETFs plus up to 8 watchlist tickers; pauses refreshes when markets are closed to save battery.
-- **Focus Timer & Status Sign**: 15/25/45/60-minute Pomodoro timer and desk status signs (Deep Work, In a Meeting, Be Right Back, Available) with low-power screen updates.
+- **Feeds (formerly Reader)**: Follow up to 10 RSS/Atom feeds (including built-in sources) with mixed English/Chinese/Japanese typography and offline reading. Version 5.0 adds one-tap **Mark all read** in the header, horizontal swipe paging, and up to 8 MB offline cache on microSD.
+- **US Markets**: Always-ready SPY, QQQ, and DIA index ETFs plus up to 10 watchlist US stocks or ETFs; updates hourly during market hours and pauses when closed to save battery.
+- **Focus Timer & Status Sign**: 15/25/45/60-minute Pomodoro timer with optional linked task, plus desk status signs (Deep Work, In a Meeting, Be Right Back, Available) with automatic calendar-based "In a meeting" display; default options are managed in Phone setup.
 
 <figure className="mx-auto w-full max-w-xs">
-  <img src="https://matteday.com/img/screens/reader-en.webp" alt="MatteDay offline RSS reader view" width="1080" height="1920" loading="lazy" className="m-0 h-auto w-full rounded-lg border" />
-  <figcaption>Reader: offline RSS with fast partial page turns</figcaption>
+  <img src="https://matteday.com/img/screens/v3/readpico/en/feeds.webp" alt="MatteDay 5.0 Feeds list view with Mark all read and paging" width="684" height="1216" loading="lazy" className="m-0 h-auto w-full rounded-lg border" />
+  <figcaption>Feeds: one-tap Mark all read and offline RSS reading</figcaption>
 </figure>
 
-### Read Pico bottom keys and standby wallpaper
+### Read Pico bottom keys, standby modes, and wake resume
 
-- **Three bottom touch keys**: Left (`—`) goes Back. Center (`○`) returns to Home; pressing it on Home triggers a full refresh to clear ghosting. Right (`—`) advances to the next page in lists and articles.
-- **Standby display**: Shows today's calendar and weather while sleeping, or renders a custom `684×1216` portrait wallpaper from `matteday/background.jpg` or `.png` on a microSD card in 16-level grayscale.
+- **Three bottom touch keys**: In Books, lists, and articles, Left (`—`) turns to the previous page (or goes Back on page 1), Right (`—`) advances to the next page, and Center (`○`) saves reading progress and returns to Home. Pressing Center on Home triggers a full refresh to clear ghosting. Inside Books, you can also tap the left/right edges to turn pages or the top to open the menu.
+- **Five standby modes**: Choose Today, Overview (weather, next event, and tasks), Schedule, Markets, or Wallpaper (uses the built-in wallpaper out of the box, or renders a custom `684×1216` portrait image from `matteday/background.jpg` or `.png` on microSD in 16-level grayscale).
+- **Wake resume**: Pressing the power button returns directly to the active book page or module you were viewing before sleep.
 
 ## Updates, offline flashing, and known limitations
 
-- **Wi-Fi OTA updates**: Check and install firmware updates directly from **Settings → Software updates** with SHA-256 verification and automatic boot rollback.
+- **Wi-Fi OTA updates**: Check and install firmware updates directly from **Settings → Software updates** with SHA-256 verification and automatic boot rollback. Updates preserve Wi-Fi, settings, and microSD books and progress.
 - **Offline full image**: Download the 16 MB Read Pico full image from the sidebar on [MatteDay Web Flash](https://matteday.com/en/flash?board=readpico) and flash it at offset `0x0` using `esptool`.
-- **Known limitations**: Cloud sync requires 2.4 GHz Wi-Fi (already synced schedules, tasks, and RSS articles remain viewable offline). MatteDay is designed for desk productivity rather than local EPUB/TXT ebook reading.
+- **Known limitations**: Initial activation and cloud sync require 2.4 GHz Wi-Fi (5 GHz is not supported; already synced schedules, tasks, saved articles, and local books remain available offline). Books does not support PDF, MOBI, annotations, or cross-device reading progress sync.
 
 ## Help and feedback
 
+- **Read Pico Overview**: [MatteDay for Read Pico](https://matteday.com/en/read-pico)
 - **FAQ & Help Guides**: [MatteDay Help Center (Read Pico)](https://matteday.com/en/help?board=readpico)
-- **Release Notes**: [MatteDay Changelog](https://matteday.com/en/changelog)
-- **Contact & Feedback**: Email `contact@matteday.com`
+- **Release Notes**: [MatteDay Changelog](https://matteday.com/en/changelog?board=readpico)
+- **Feedback & Contact**: Submit via [MatteDay Feedback](https://matteday.com/en/feedback) or email `contact@matteday.com`
 
 ## Installation and troubleshooting
 
