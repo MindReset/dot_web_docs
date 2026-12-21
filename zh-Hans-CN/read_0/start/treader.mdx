@@ -1,0 +1,126 @@
+---
+title: Treader
+new: true
+description: 小纸 Pico 的本地阅读系统：TXT、EPUB、MOBI、AZW3 书库和 CBZ 漫画，Wi-Fi / USB 传书、OPDS 网上书源、阅读统计和锁屏壁纸，不需要服务器，刷完插卡即可使用。
+---
+
+感谢 [bidabrain](https://github.com/bidabrain) 为小纸 Pico 提供系统。
+
+Treader 2.0 是只做本地阅读的系统，基于官方的 [Read Pico 示例固件](https://github.com/MindReset/read_pico_firmware)，把演示页换成了完整的书库、阅读器和漫画。所有功能都在设备上完成，不需要宿主或服务器；书、漫画、图片和缓存都存在 TF 卡上。界面有中文、英文和韩文。
+
+<Callout type="info" title="和 TreaderOS 的区别">Treader 是功能编进固件的本地阅读系统，刷完即用；同一作者的 [TreaderOS](/docs/read_0/start/treaderos) 是按需安装应用的开放系统，网络小说、阅读平台和社区内容等联网功能在 TreaderOS 里，需要自建宿主。两者任选其一安装。</Callout>
+
+<iframe
+	src="//player.bilibili.com/player.html?isOutside=true&aid=117819895193217&bvid=BV1YXU9zjE4K&cid=44624576660&p=1&high_quality=1&autoplay=0"
+	border="0"
+	allowFullScreen
+	className="aspect-video w-full rounded-2xl bg-gray-200 my-6"
+/>
+
+## 开始之前
+
+准备电量充足的小纸 Pico、使用桌面版 Chrome 或 Edge 的电脑，以及支持数据传输的 USB-C 数据线。关闭其他占用设备串口的网页、刷写工具或终端。
+
+准备一张 microSD 存储卡，格式为 FAT32 或 exFAT，用于保存书籍、漫画、字体和拼音词库。
+
+<Callout type="warn" title="第一次安装用「完整安装」">Treader 使用自己的分区表。第一次安装要用全量包（`-full.bin`）做「完整安装」。从官方演示系统换过来不用擦除，设置会保留；从其他第三方系统换过来时，勾选「擦除设备」，设备上的设置会被清除，存储卡内容不受影响。</Callout>
+
+## 通过官网安装
+
+<Steps>
+<Step>
+
+### 下载系统和存储卡文件
+
+在电脑的 Chrome 或 Edge 中打开 [Treader 刷机页](https://bidabrain.github.io/treader-eink/flash.html)，下载全量包（`-full.bin`）和存储卡文件（`-sdcard.zip`）。
+
+把 `-sdcard.zip` 解压，将里面的全部内容复制到存储卡根目录。其中有中文字体、拼音词库和 `books/`、`comics/` 等文件夹。
+
+</Step>
+<Step>
+
+### 写入全量包
+
+用 USB 数据线连接小纸 Pico 并保持亮屏。把全量包拖进刷机页，选择「完整安装」，点击开始，在浏览器弹出的串口列表中选择设备。需要保留原系统时，可以先用页面上的「备份整片」读出设备的完整内容。
+
+保持 USB 连接、网页打开和电脑唤醒，等待页面显示完成。设备会自动重启。
+
+</Step>
+<Step>
+
+### 插入存储卡并开始使用
+
+插入已复制文件的存储卡并开机，第一次开机先选择界面语言。把书放进存储卡的 `books/`、漫画放进 `comics/`，或在「设置 → 传书」里用手机、电脑浏览器上传。
+
+</Step>
+</Steps>
+
+## 主要功能
+
+<div className="my-6 grid grid-cols-2 items-start gap-3 sm:grid-cols-4">
+  <figure>
+    <img src="https://raw.githubusercontent.com/bidabrain/treader-eink/1c309715e52674b9b4ca79ba2799026236b57a3c/docs/images/gallery/zh/home.webp" alt="Treader 阅读首页：大号时钟、继续阅读卡片、这一周的阅读时长和最近阅读的书" width="640" height="1124" loading="lazy" className="m-0 h-auto w-full rounded-lg border" />
+    <figcaption>阅读首页</figcaption>
+  </figure>
+  <figure>
+    <img src="https://raw.githubusercontent.com/bidabrain/treader-eink/1c309715e52674b9b4ca79ba2799026236b57a3c/docs/images/gallery/zh/stats.webp" alt="Treader 阅读统计详情：今天和本月的阅读时长、连续天数、全年热力图和读得最久的书" width="640" height="1124" loading="lazy" className="m-0 h-auto w-full rounded-lg border" />
+    <figcaption>阅读统计</figcaption>
+  </figure>
+  <figure>
+    <img src="https://raw.githubusercontent.com/bidabrain/treader-eink/1c309715e52674b9b4ca79ba2799026236b57a3c/docs/images/gallery/zh/comic-reader.webp" alt="Treader 看漫画的页面，一屏显示一页黑白漫画" width="640" height="1124" loading="lazy" className="m-0 h-auto w-full rounded-lg border" />
+    <figcaption>看漫画</figcaption>
+  </figure>
+  <figure>
+    <img src="https://raw.githubusercontent.com/bidabrain/treader-eink/1c309715e52674b9b4ca79ba2799026236b57a3c/docs/images/gallery/zh/opds.webp" alt="Treader 网上书源页，浏览 OPDS 书源的书目列表" width="640" height="1124" loading="lazy" className="m-0 h-auto w-full rounded-lg border" />
+    <figcaption>网上书源（OPDS）</figcaption>
+  </figure>
+</div>
+
+### 书库与阅读
+
+书库支持 TXT（UTF-8、GBK 等编码）、EPUB、MOBI 和 AZW3，列表或封面网格两种排法，按书名或最近阅读排序，可以用拼音首字母搜索。阅读器有目录、字号和逐书进度，行距、段距、页边距、首行缩进可调；EPUB 按书里的样式排版标题、粗体斜体、居中、引用、列表和插图，点脚注弹出注释。正文超长的章节第一次打开时会自动整理，之后正常翻页。
+
+
+### 阅读首页与统计
+
+开机进入阅读首页：大号时钟、继续阅读、这一周的阅读时长和最近读过的书。统计详情里有今天、本月和累计的阅读时长、连续天数和全年热力图。
+
+
+### 漫画
+
+漫画和书库分开管理，读取存储卡 `comics/` 里的 CBZ，一个文件夹算一部系列。封面网格、继续看、系列话列表，一屏一页，看完一话自动接下一话，可切换从右往左翻。用传书网页上传时，浏览器先把图片转成适合墨水屏的灰度和尺寸。
+
+
+
+### 传书与网上书源
+
+- Wi-Fi 传书：设备开热点或连已有 Wi-Fi，用浏览器上传书、漫画和字体。
+- USB 传书：数据线连电脑，存储卡当 U 盘直接拷贝。
+- 网上书源（OPDS）：添加 Calibre、Kavita、Komga 等 OPDS 书源，浏览目录、搜索，把书下载进书库，漫画按系列存进漫画书架。
+
+### 锁屏、输入与系统
+
+锁屏可以显示在读的书或存储卡里的壁纸，可选今日塔罗和 4 位锁屏密码。系统提供拼音输入法、三档显示大小、文字深浅调节、多个保存的 Wi-Fi 和局域网代理。
+
+## 系统更新
+
+在「设置 → 在线升级」中检查新版本，下载到存储卡、校验通过后写入，新版本起不来会自动退回旧版本。也可以把升级包（`-upgrade.bin`）放进存储卡的 `update/` 文件夹在设备上升级，或在刷机页拖入升级包并选择「升级」，设置都会保留。
+
+## 已知限制
+
+- 只做本地阅读，没有网络小说、阅读平台等联网内容。
+- 有 DRM 的 MOBI / AZW3 书打不开。
+- 这是非官方系统，与 MindReset 没有隶属关系。
+
+## 其他安装方式
+
+可从项目 Releases 下载各版本文件，也可以克隆或 Fork 源码，使用 ESP-IDF v6.1 自行编译和刷写。具体步骤见项目 [README](https://github.com/bidabrain/treader-eink#readme)。
+
+<GithubInfo owner="bidabrain" repo="treader-eink" />
+
+## 安装与使用帮助
+
+<Cards>
+  <Card href="/docs/read_0/faq/firmware_install" title="安装与使用常见问题">查看存储卡、串口连接和安装后卡顿等问题的处理方法。</Card>
+  <Card href="/docs/read_0/firmware" title="恢复官方演示系统">按编译与刷写步骤恢复官方演示系统。</Card>
+</Cards>
