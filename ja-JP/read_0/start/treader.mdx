@@ -1,0 +1,122 @@
+---
+title: Treader
+new: true
+description: Read Pico 向けのオフライン読書システムです。TXT、EPUB、MOBI、AZW3 の書籍や CBZ 漫画を読めるほか、Wi-Fi や USB で転送し、OPDS 書棚の閲覧、読書統計、ロック画面の壁紙設定もできます。
+---
+
+Read Pico 向けのシステムを提供してくれた [bidabrain](https://github.com/bidabrain) に感謝します。
+
+Treader 2.0 は、公式の [Read Pico デモファームウェア](https://github.com/MindReset/read_pico_firmware)をベースにしたローカル読書システムです。デモ画面を、書棚、リーダー、漫画ビューアを備えたシステムに置き換えます。すべての機能は端末上で動作し、ホストやサーバーは必要ありません。書籍、漫画、画像、キャッシュは microSD カードに保存されます。画面表示は中国語、英語、韓国語に対応しています。
+
+<Callout type="info" title="Treader と TreaderOS の違い">Treader は読書機能をファームウェアに内蔵しており、書き込み後すぐに使えるローカル読書システムです。同じ開発者の [TreaderOS](/docs/read_0/start/treaderos) は、必要なアプリを追加して使うオープンシステムです。ウェブ小説、読書プラットフォーム、コミュニティコンテンツなどのオンライン機能は TreaderOS で利用でき、セルフホストのサーバーが必要です。どちらか一方を選んでインストールしてください。</Callout>
+
+<iframe
+	src="//player.bilibili.com/player.html?isOutside=true&aid=117819895193217&bvid=BV1YXU9zjE4K&cid=44624576660&p=1&high_quality=1&autoplay=0"
+	border="0"
+	allowFullScreen
+	className="aspect-video w-full rounded-2xl bg-gray-200 my-6"
+/>
+
+## はじめる前に
+
+十分に充電した Read Pico、デスクトップ版 Chrome または Edge を使えるパソコン、データ転送に対応した USB-C ケーブルを用意します。端末のシリアルポートを使用しているほかのウェブページ、書き込みツール、ターミナルは終了してください。
+
+最大 2 TB の microSD カードを用意し、exFAT または FAT32 でフォーマットします。対応状況はインストールするシステムによって異なる場合があります。書籍、漫画、フォント、ピンイン辞書の保存に使用します。
+
+<Callout type="warn" title="初回インストールでは「完全インストール」を選択">Treader は独自のパーティションテーブルを使用します。初回インストールでは全量パッケージ（`-full.bin`）を使い、「完整安装」（完全インストール）を選択してください。公式デモファームウェアから切り替える場合は「擦除设备」（端末を消去）を選択しなくても設定が保持されます。ほかのサードパーティーシステムから切り替える場合は「擦除设备」を選択してください。端末内の設定は消去されますが、microSD カードの内容には影響しません。</Callout>
+
+## 公式サイトからインストール
+
+<Steps>
+<Step>
+
+### ファームウェアと microSD 用ファイルをダウンロード
+
+デスクトップ版 Chrome または Edge で [Treader の書き込みページ](https://bidabrain.github.io/treader-eink/flash.html)を開き、全量パッケージ（`-full.bin`）と microSD 用ファイル（`-sdcard.zip`）をダウンロードします。
+
+`-sdcard.zip` を展開し、中身をすべて microSD カードのルートにコピーします。中国語フォント、ピンイン辞書、`books/` や `comics/` などのフォルダーが含まれています。
+
+</Step>
+<Step>
+
+### 全量パッケージを書き込む
+
+USB データケーブルで Read Pico を接続し、電源を入れたままにします。全量パッケージを書き込みページにドラッグし、「完整安装」（完全インストール）を選んで開始します。ブラウザーに表示されるシリアルポート一覧から端末を選択してください。現在のシステムを保存したい場合は、先にページの「备份整片」（フラッシュ全体をバックアップ）を使ってください。
+
+完了と表示されるまで USB 接続を保ち、ページを開いたままにして、パソコンがスリープしないようにします。端末は自動的に再起動します。
+
+</Step>
+<Step>
+
+### microSD カードを挿入して読書を始める
+
+ファイルをコピーした microSD カードを挿入して端末の電源を入れます。初回起動時に画面の表示言語を選択してください。書籍は `books/`、漫画は `comics/` に保存します。または、「设置 → 传书」（設定 → ファイル転送）からスマートフォンやパソコンのブラウザーでアップロードできます。
+
+</Step>
+</Steps>
+
+## 主な機能
+
+<div className="my-6 grid grid-cols-2 items-start gap-3 sm:grid-cols-4">
+  <figure>
+    <img src="https://raw.githubusercontent.com/bidabrain/treader-eink/1c309715e52674b9b4ca79ba2799026236b57a3c/docs/images/gallery/zh/home.webp" alt="大きな時計、読書再開カード、週間読書時間、最近読んだ本を表示する Treader のホーム画面" width="640" height="1124" loading="lazy" className="m-0 h-auto w-full rounded-lg border" />
+    <figcaption>読書ホーム</figcaption>
+  </figure>
+  <figure>
+    <img src="https://raw.githubusercontent.com/bidabrain/treader-eink/1c309715e52674b9b4ca79ba2799026236b57a3c/docs/images/gallery/zh/stats.webp" alt="日別と月別の読書時間、連続読書日数、年間の活動、よく読んだ本を表示する Treader の読書統計" width="640" height="1124" loading="lazy" className="m-0 h-auto w-full rounded-lg border" />
+    <figcaption>読書統計</figcaption>
+  </figure>
+  <figure>
+    <img src="https://raw.githubusercontent.com/bidabrain/treader-eink/1c309715e52674b9b4ca79ba2799026236b57a3c/docs/images/gallery/zh/comic-reader.webp" alt="白黒の漫画を1ページずつ表示する Treader の漫画ビューア" width="640" height="1124" loading="lazy" className="m-0 h-auto w-full rounded-lg border" />
+    <figcaption>漫画ビューア</figcaption>
+  </figure>
+  <figure>
+    <img src="https://raw.githubusercontent.com/bidabrain/treader-eink/1c309715e52674b9b4ca79ba2799026236b57a3c/docs/images/gallery/zh/opds.webp" alt="オンライン書棚の書籍一覧を表示する Treader の OPDS ページ" width="640" height="1124" loading="lazy" className="m-0 h-auto w-full rounded-lg border" />
+    <figcaption>OPDS 書棚</figcaption>
+  </figure>
+</div>
+
+### 書棚と読書
+
+書棚は TXT（UTF-8、GBK などの文字コード）、EPUB、MOBI、AZW3 に対応しています。リスト表示と表紙グリッド表示を選べるほか、タイトル順または最近読んだ順に並べ替え、ピンインの頭文字で検索できます。リーダーには目次と書籍ごとの読書位置があり、行間、段落間隔、余白、段落の字下げを調整できます。EPUB の見出し、太字・斜体、配置、引用、リスト、画像などの書式も反映されます。脚注をタップするとポップアップで確認できます。長い章は初回表示時に自動で準備されます。
+
+### ホーム画面と読書統計
+
+ホーム画面には大きな時計、読書再開、週間読書時間、最近読んだ本が表示されます。統計画面では、今日、今月、累計の読書時間、連続して読んだ日数、年間の読書状況を確認できます。
+
+### 漫画
+
+漫画は書籍とは別に管理します。microSD カードの `comics/` フォルダーにある CBZ を読み込み、サブフォルダーごとにシリーズとして扱います。表紙一覧から選ぶ、続きを読む、各話の一覧を開くといった操作ができます。1画面に1ページずつ表示し、読み終えた後に次の話を自動で開くこともできます。右から左へのページ送りにも切り替えられます。転送ページからアップロードすると、ブラウザーが画像を画面向けのグレースケールとサイズに変換します。
+
+### ファイル転送と OPDS 書棚
+
+- **Wi-Fi 転送**：端末のホットスポットを起動するか、既存の Wi-Fi に接続し、ブラウザーから書籍、漫画、フォントをアップロードします。
+- **USB 転送**：端末をパソコンに接続すると、microSD カードがドライブとして表示され、直接ファイルをコピーできます。
+- **OPDS 書棚**：Calibre、Kavita、Komga などの書棚を追加できます。目録を閲覧、検索し、書籍をダウンロードできます。漫画はシリーズとして保存されます。
+
+### ロック画面、入力、システム設定
+
+ロック画面には読書中の本または microSD カード内の壁紙を表示できます。毎日のタロットカードや4桁のロック画面パスコードも設定できます。ピンイン入力、3段階の表示サイズ、文字の濃さ、複数の Wi-Fi 設定の保存、ローカルネットワーク用プロキシにも対応しています。
+
+## システムアップデート
+
+「设置 → 在线升级」（設定 → オンラインアップデート）で新しいバージョンを確認します。アップデートは microSD カードにダウンロードされ、検証後に適用されます。新しいバージョンが起動しない場合は、端末が自動的に以前のバージョンへ戻します。アップデートパッケージ（`-upgrade.bin`）をカードの `update/` フォルダーに入れて端末から適用するか、書き込みページに読み込んで「升级」（アップグレード）を選ぶ方法もあります。いずれの方法でも設定は保持されます。
+
+## 既知の制限
+
+- Treader はローカル読書向けで、ウェブ小説や読書プラットフォームなどのオンラインコンテンツは含まれていません。
+- DRM で保護された MOBI / AZW3 ファイルは開けません。
+- Treader はサードパーティーシステムであり、MindReset とは関係ありません。
+
+## そのほかのインストール方法
+
+プロジェクトの Releases から各バージョンをダウンロードできます。ソースコードを clone または fork し、ESP-IDF v6.1 で自分でビルドして書き込むこともできます。詳しくはプロジェクトの [README](https://github.com/bidabrain/treader-eink#readme) をご覧ください。
+
+<GithubInfo owner="bidabrain" repo="treader-eink" />
+
+## インストールと使用方法のヘルプ
+
+<Cards>
+  <Card href="/docs/read_0/faq/firmware_install" title="インストールと使用方法のよくある質問">microSD カード、シリアル接続、インストール後に画面が反応しない場合の対処方法を確認できます。</Card>
+  <Card href="/docs/read_0/firmware" title="公式デモファームウェアに戻す">ビルドと書き込みの手順に沿って、公式デモファームウェアを復元します。</Card>
+</Cards>
